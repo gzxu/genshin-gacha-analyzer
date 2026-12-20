@@ -6375,643 +6375,639 @@ window.LOCALES_DATA = {
 window.DATA_INFO = {
 	"aether": {
 		"type": "character",
-		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_PlayerBoy.png"
+		"rarity": 5
 	},
 	"aino": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Aino.png"
+		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/159985/6fd3066d0123d76a9d25bca8cc9264c2_2815137925317185870.png"
 	},
 	"albedo": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Albedo.png"
+		"icon": "https://uploadstatic.mihoyo.com/contentweb/20201216/2020121617552012082.png"
 	},
 	"alhaitham": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Alhatham.png"
+		"icon": "https://webstatic.mihoyo.com/upload/contentweb/2023/01/10/bfd6f03d6e5057f0ea946bd5c8490f88_864998469933466014.png"
 	},
 	"aloy": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Aloy.png"
+		"icon": "https://uploadstatic.mihoyo.com/contentweb/20210825/2021082511163174110.png"
 	},
 	"alyosha": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Alyosha.png"
+		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/165469/5f8d8ba1068e3eb3a875464875b45c0d_4727096501856370212.png"
 	},
 	"amber": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Ambor.png"
+		"icon": "https://uploadstatic.mihoyo.com/contentweb/20220127/2022012718350213870.png"
 	},
 	"anastasya": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Anastasya.png"
+		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/167556/527db5e2a2a3808373ea71034f54a942_9215258931045006198.png"
 	},
 	"aratakiitto": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Itto.png"
+		"icon": "https://uploadstatic.mihoyo.com/contentweb/20211130/2021113011275394620.png"
 	},
 	"arlecchino": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Arlecchino.png"
+		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/123214/002a7e54d3b70ac98b5aef6d9be471f7_1553980919875153435.png"
 	},
 	"baizhu": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Baizhuer.png"
+		"icon": "https://webstatic.mihoyo.com/upload/contentweb/2023/03/15/91d73bb4468762e12179ee84cebed661_3161005390131117182.png"
 	},
 	"barbara": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Barbara.png"
+		"icon": "https://uploadstatic.mihoyo.com/contentweb/20200306/2020030617005720579.png"
 	},
 	"beidou": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Beidou.png"
+		"icon": "https://uploadstatic.mihoyo.com/contentweb/20200306/2020030617043374251.png"
 	},
 	"bennett": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Bennett.png"
+		"icon": "https://uploadstatic.mihoyo.com/contentweb/20200312/2020031219222320482.png"
 	},
 	"candace": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Candace.png"
+		"icon": "https://webstatic.mihoyo.com/upload/contentweb/2022/09/22/4199ac7c190fe49d64215345c1c04f30_767621913108456368.png"
 	},
 	"charlotte": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Charlotte.png"
+		"icon": "https://act-webstatic.mihoyo.com/upload/contentweb/hk4e/72bd4cb919b45738bf71817d2670ed34_5842617070511413222.png"
 	},
 	"chasca": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Chasca.png"
+		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/126888/4074c30639ab8bd3c3e949038c55c889_7985757713221276229.png"
 	},
 	"chevreuse": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Chevreuse.png"
+		"icon": "https://act-webstatic.mihoyo.com/upload/contentweb/hk4e/64fe10ded54cecbe6255163a11727f4c_8737437011054981966.png"
 	},
 	"chiori": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Chiori.png"
+		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/122706/82831308dc78c0f0b07d3fc63b3b7458_2925875741205054732.png"
 	},
 	"chongyun": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Chongyun.png"
+		"icon": "https://uploadstatic.mihoyo.com/contentweb/20200602/2020060218324180299.png"
 	},
 	"citlali": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Citlali.png"
+		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/127616/e0ea0a8d21fbbc785914e4d2c69c15f2_4804360565785840410.png"
 	},
 	"clorinde": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Clorinde.png"
+		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/123893/0bd854ede1c0879aacb3514d8a045c93_6247000454784019266.png"
 	},
 	"collei": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Collei.png"
+		"icon": "https://webstatic.mihoyo.com/upload/contentweb/2022/08/15/3677cbc063b7ab3887ceb7f9a77287ac_1039229097287658400.png"
 	},
 	"columbina": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Columbina.png"
+		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/162064/4e8138f314c65807b63808848bcfe6f7_6847272269006518173.png"
 	},
 	"cyno": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Cyno.png"
+		"icon": "https://webstatic.mihoyo.com/upload/contentweb/2022/09/21/377cfb0cf754a873c864e92208e540f0_2617971490404602601.png"
 	},
 	"dahlia": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Dahlia.png"
+		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/156957/4a49ee18bfac5eb9523e76fe77ae91c2_802481060601011231.png"
 	},
 	"danica": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Danica.png"
+		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/167551/27199bdcb7187b0ca623397ef5542f2a_6882809374571829195.png"
 	},
 	"dehya": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Dehya.png"
+		"icon": "https://webstatic.mihoyo.com/upload/contentweb/2023/02/03/2926f9b9e00ac8443a660bab7333e996_1234439353888963053.png"
 	},
 	"diluc": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Diluc.png"
+		"icon": "https://uploadstatic.mihoyo.com/contentweb/20200306/2020030617015669833.png"
 	},
 	"diona": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Diona.png"
+		"icon": "https://uploadstatic.mihoyo.com/contentweb/20201106/2020110614164694989.png"
 	},
 	"dori": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Dori.png"
+		"icon": "https://webstatic.mihoyo.com/upload/contentweb/2022/08/29/b8a367991017a9f3c6bb445c5c8b68e6_1191967378101363412.png"
 	},
 	"durin": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Durin.png"
+		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/161117/12bd5d770accc4cdef5230ae9230e284_8173333462424624414.png"
 	},
 	"emilie": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Emilie.png"
+		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/124975/cfefe228a0419b0b3a24663c5536024c_1043244422480491576.png"
 	},
 	"escoffier": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Escoffier.png"
+		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/155766/16418e9de1cb6681723c6002234bc27f_7701212555215823781.png"
 	},
 	"eula": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Eula.png"
+		"icon": "https://uploadstatic.mihoyo.com/contentweb/20210508/2021050817091079399.png"
 	},
 	"faruzan": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Faruzan.png"
+		"icon": "https://webstatic.mihoyo.com/upload/contentweb/2022/12/02/5efdda38074033b2a60003917c44a407_2254575992495654598.png"
 	},
 	"fischl": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Fischl.png"
+		"icon": "https://uploadstatic.mihoyo.com/contentweb/20200330/2020033019074664412.png"
 	},
 	"flins": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Flins.png"
+		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/159856/78026b4939a74349cfec212c99c38b7a_998176157385692587.png"
 	},
 	"freminet": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Freminet.png"
+		"icon": "https://act-webstatic.mihoyo.com/upload/contentweb/hk4e/5d33262b4a7de7b0be0ac08b859a8442_2143832214208786446.png"
 	},
 	"furina": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Furina.png"
+		"icon": "https://act-webstatic.mihoyo.com/upload/contentweb/hk4e/6b3e34fb09616b569998330b968cd2a0_7412056999317051015.png"
 	},
 	"gaming": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Gaming.png"
+		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/119433/55246234a19233fcb97b0188aae1ae87_2452464298189101184.png"
 	},
 	"ganyu": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Ganyu.png"
+		"icon": "https://uploadstatic.mihoyo.com/contentweb/20210105/2021010518424084444.png"
 	},
 	"gorou": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Gorou.png"
+		"icon": "https://uploadstatic.mihoyo.com/contentweb/20211130/2021113011485830826.png"
 	},
 	"hutao": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Hutao.png"
+		"icon": "https://uploadstatic.mihoyo.com/contentweb/20210222/2021022210584218038.png"
 	},
 	"iansan": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Iansan.png"
+		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/155127/c0b6c5da8b76973b5af32019b32d3294_2984355906515357653.png"
 	},
 	"ifa": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Ifa.png"
+		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/155783/29699b14bbfaeacb283ac09444ac5d32_2018882069360857026.png"
 	},
 	"illuga": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Illuga.png"
+		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/163024/e3115d7070b944ac8770383f18d0a3f6_3508434476340664465.png"
 	},
 	"ineffa": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Ineffa.png"
+		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/157824/bcbd2761b4a6d3cef8030190c8f223f1_4271792812021254758.png"
 	},
 	"jahoda": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Jahoda.png"
+		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/161254/297e76a4007915f7b45b86a8282e9fe0_8565573165485339803.png"
 	},
 	"jean": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Qin.png"
+		"icon": "https://uploadstatic.mihoyo.com/contentweb/20220127/2022012718344593599.png"
 	},
 	"kachina": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Kachina.png"
+		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/125372/dcb5792bc05e58821d605507ff0b8db0_7294348797889643745.png"
 	},
 	"kaedeharakazuha": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Kazuha.png"
+		"icon": "https://uploadstatic.mihoyo.com/contentweb/20210617/2021061716564818668.png"
 	},
 	"kaeya": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Kaeya.png"
+		"icon": "https://uploadstatic.mihoyo.com/contentweb/20200306/2020030617001674227.png"
 	},
 	"kamisatoayaka": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Ayaka.png"
+		"icon": "https://uploadstatic.mihoyo.com/contentweb/20210720/2021072011085576262.png"
 	},
 	"kamisatoayato": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Ayato.png"
+		"icon": "https://webstatic.mihoyo.com/upload/contentweb/2022/03/14/6713b70c875d723eb22c9effda407377_2979852309102536594.png"
 	},
 	"kaveh": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Kaveh.png"
+		"icon": "https://webstatic.mihoyo.com/upload/contentweb/2023/03/15/db3834416088a151c71b3bbce8f8ed60_4163662997412179228.png"
 	},
 	"keqing": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Keqing.png"
+		"icon": "https://uploadstatic.mihoyo.com/contentweb/20200828/2020082814015644368.png"
 	},
 	"kinich": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Kinich.png"
+		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/125706/05a63a2a78f89f0c033bbd77e6dfa54b_2985143624371104657.png"
 	},
 	"kirara": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Momoka.png"
+		"icon": "https://webstatic.mihoyo.com/upload/contentweb/2023/05/11/968ccf69c47165ea873b948f3b03d06c_6946501208081322342.png"
 	},
 	"klee": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Klee.png"
+		"icon": "https://uploadstatic.mihoyo.com/contentweb/20200306/2020030617033181769.png"
 	},
 	"kujousara": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Sara.png"
+		"icon": "https://uploadstatic.mihoyo.com/contentweb/20210817/2021081714514765929.png"
 	},
 	"kukishinobu": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Shinobu.png"
+		"icon": "https://webstatic.mihoyo.com/upload/contentweb/2022/06/15/d9e1610f9201fd4d5e8ca93c21380485_2031480174215672233.png"
 	},
 	"lanyan": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Lanyan.png"
+		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/127666/b426464fc7f1b760b37946dca23f85f9_7613123317131424662.png"
 	},
 	"lauma": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Lauma.png"
+		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/159322/dcee48c7948ddc590bf928bd76c0af0e_8177994517604796342.png"
 	},
 	"layla": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Layla.png"
+		"icon": "https://webstatic.mihoyo.com/upload/contentweb/2022/10/20/f5b95c8f39180f0bf83303c6316439c4_2737625808068154153.png"
 	},
 	"linnea": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Linnea.png"
+		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/163332/7bd12ca1ea7e74f8592e41f9b60059b2_1693676926526794197.png"
 	},
 	"lisa": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Lisa.png"
+		"icon": "https://uploadstatic.mihoyo.com/contentweb/20200306/2020030617000181697.png"
 	},
 	"lohen": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Lohen.png"
+		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/163966/2c0c3a653bd4f8042f02e41a589f5711_635146643431880028.png"
 	},
 	"lumine": {
 		"type": "character",
-		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_PlayerGirl.png"
+		"rarity": 5
 	},
 	"lynette": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Linette.png"
+		"icon": "https://act-webstatic.mihoyo.com/upload/contentweb/hk4e/c2759cdfc8206689f137d38ca5c6fe98_1943079451542028396.png"
 	},
 	"lyney": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Liney.png"
+		"icon": "https://act-webstatic.mihoyo.com/upload/contentweb/hk4e/7b47aa8ac8e2a35ae5e7d37d264dcb93_8832500935181332478.png"
 	},
 	"manekin": {
 		"type": "character",
-		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_MannequinBoy.png"
+		"rarity": 5
 	},
 	"manekina": {
 		"type": "character",
-		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_MannequinGirl.png"
+		"rarity": 5
 	},
 	"mavuika": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Mavuika.png"
+		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/127622/147a22ef8d2be797225611dd75f89544_3524164967491316719.png"
 	},
 	"mika": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Mika.png"
+		"icon": "https://webstatic.mihoyo.com/upload/contentweb/2023/02/06/d1bd63a9d2f41a7bfa927811e219493d_6450551595359459959.png"
 	},
 	"mitya": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Mitya.png"
+		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/167064/0225793f586925d1e25f24d482517701_2963981459643214841.png"
 	},
 	"mona": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Mona.png"
+		"icon": "https://uploadstatic.mihoyo.com/contentweb/20220127/2022012718352334387.png"
 	},
 	"mualani": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Mualani.png"
+		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/125367/61b24fd8f87c161b924e42a1c02655bf_6784098904729395654.png"
 	},
 	"nahida": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Nahida.png"
+		"icon": "https://webstatic.mihoyo.com/upload/contentweb/2022/10/20/62cb7fb1815d9d05d3ece2e0d8e85c7d_8731082942818264376.png"
 	},
 	"navia": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Navia.png"
+		"icon": "https://act-webstatic.mihoyo.com/upload/contentweb/hk4e/9050fcca1dec27019d07fa0b6e963167_5969912828240491970.png"
 	},
 	"nefer": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Nefer.png"
+		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/160313/c1ded96f90f71c66f5c5a8eab3df0efe_8021809664668784195.png"
 	},
 	"neuvillette": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Neuvillette.png"
+		"icon": "https://act-webstatic.mihoyo.com/upload/contentweb/hk4e/9ee54053e4b710d163fd828c7d60c7e8_8925976294680302563.png"
 	},
 	"nicole": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Nicole.png"
+		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/163962/c2d4665dcd3021aaa9ba71e40afa8395_4080425519533462063.png"
 	},
 	"nilou": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Nilou.png"
+		"icon": "https://webstatic.mihoyo.com/upload/contentweb/2022/09/27/a5f2a564298709911b3ceef0289d183c_1572553848866085675.png"
 	},
 	"ningguang": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Ningguang.png"
+		"icon": "https://uploadstatic.mihoyo.com/contentweb/20200306/2020030617042023125.png"
 	},
 	"noelle": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Noel.png"
+		"icon": "https://uploadstatic.mihoyo.com/contentweb/20200315/2020031516092797889.png"
 	},
 	"odette": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Odette.png"
+		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/165468/64cc802a006f1989a184ece6001b3809_5857048476168018888.png"
 	},
 	"ororon": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Olorun.png"
+		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/126889/2a247e0e85ce8d3b8090183b9f75cb5e_8153831234503981247.png"
 	},
 	"prune": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Prune.png"
+		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/163963/7c9a1413c308d090e82c8e786f2206f9_8915345222954852239.png"
 	},
 	"qiqi": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Qiqi.png"
+		"icon": "https://uploadstatic.mihoyo.com/contentweb/20200828/2020082814265912018.png"
 	},
 	"raidenshogun": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Shougun.png"
+		"icon": "https://uploadstatic.mihoyo.com/contentweb/20210817/2021081714114216212.png"
 	},
 	"razor": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Razor.png"
+		"icon": "https://uploadstatic.mihoyo.com/contentweb/20200306/2020030617025961375.png"
 	},
 	"rosaria": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Rosaria.png"
+		"icon": "https://uploadstatic.mihoyo.com/contentweb/20220127/2022012718290075546.png"
 	},
 	"sandrone": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_MarionetteNew.png"
+		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/164627/765eb21a90ca3d608d437e03810bbd8a_8447687443987477821.png"
 	},
 	"sangonomiyakokomi": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Kokomi.png"
+		"icon": "https://uploadstatic.mihoyo.com/contentweb/20210914/2021091414024724995.png"
 	},
 	"sayu": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Sayu.png"
+		"icon": "https://uploadstatic.mihoyo.com/contentweb/20210802/2021080211352035312.png"
 	},
 	"sethos": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Sethos.png"
+		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/123895/be909232b7ab3924affe5524b58bfa68_5389910610082045425.png"
 	},
 	"shenhe": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Shenhe.png"
+		"icon": "https://uploadstatic.mihoyo.com/contentweb/20211221/2021122118121612158.png"
 	},
 	"shikanoinheizou": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Heizo.png"
+		"icon": "https://webstatic.mihoyo.com/upload/contentweb/2022/07/07/8cb39b11a39045288b7ef800b9c8a085_4905643200701802462.png"
 	},
 	"sigewinne": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Sigewinne.png"
+		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/123896/c70a894a0ffe472765493fdef81583a9_8791418509207304542.png"
 	},
 	"skirk": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_SkirkNew.png"
+		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/156926/bbd771829b4de9a04c07234c53dd46ce_6000805505770513362.png"
 	},
 	"sucrose": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Sucrose.png"
+		"icon": "https://uploadstatic.mihoyo.com/contentweb/20200724/2020072414340926231.png"
 	},
 	"tartaglia": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Tartaglia.png"
+		"icon": "https://uploadstatic.mihoyo.com/contentweb/20201103/2020110314190784136.png"
 	},
 	"thoma": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Tohma.png"
+		"icon": "https://uploadstatic.mihoyo.com/contentweb/20211021/2021102110372681510.png"
 	},
 	"tighnari": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Tighnari.png"
+		"icon": "https://webstatic.mihoyo.com/upload/contentweb/2022/08/15/1f88bdae2e99307e68a0bbfedf6cc74f_2882938237707913291.png"
 	},
 	"valeriy": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Valeriy.png"
+		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/167065/cc404f993d85e2fc83c6e8a581cb04d9_8539687707181816789.png"
 	},
 	"varesa": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Varesa.png"
+		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/155075/d4e4a6c1fe878143009605262fe0c098_5615065300555858529.png"
 	},
 	"varka": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Varka.png"
+		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/162783/422d8dc0745db889efabea29390fd3d8_2380182087633455267.png"
 	},
 	"venti": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Venti.png"
+		"icon": "https://uploadstatic.mihoyo.com/contentweb/20200306/2020030617031747812.png"
 	},
 	"vesna": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Vesna.png"
+		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/166127/651402e92b7a6ed9b84b4e37551726d2_807052621220072001.png"
 	},
 	"vodyanitsa": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Vodyanitsa.png"
+		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/166128/102590e4ea6a7f92d2217855416eec11_4730636873982290167.png"
 	},
 	"wanderer": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Wanderer.png"
+		"icon": "https://webstatic.mihoyo.com/upload/contentweb/2022/11/29/e6f9e89c89330b23573400fff27905c0_3365269422927792583.png"
 	},
 	"wriothesley": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Wriothesley.png"
+		"icon": "https://act-webstatic.mihoyo.com/upload/contentweb/hk4e/c096289444775cca45d9a582c2251751_2269727048272096048.png"
 	},
 	"xiangling": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Xiangling.png"
+		"icon": "https://uploadstatic.mihoyo.com/contentweb/20200316/2020031618192613355.png"
 	},
 	"xianyun": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Liuyun.png"
+		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/119432/796395c5d6e8db88d96d841f3688e5d1_4724765006036447968.png"
 	},
 	"xiao": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Xiao.png"
+		"icon": "https://uploadstatic.mihoyo.com/contentweb/20200306/2020030617035787693.png"
 	},
 	"xilonen": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Xilonen.png"
+		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/126200/de28e561e90adfefc7dc0b07363e9b84_5399504452962509974.png"
 	},
 	"xingqiu": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Xingqiu.png"
+		"icon": "https://uploadstatic.mihoyo.com/contentweb/20200324/2020032419030350146.png"
 	},
 	"xinyan": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Xinyan.png"
+		"icon": "https://uploadstatic.mihoyo.com/contentweb/20201125/2020112515344362241.png"
 	},
 	"yaemiko": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Yae.png"
+		"icon": "https://uploadstatic.mihoyo.com/contentweb/20220208/2022020813481182336.png"
 	},
 	"yanfei": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Feiyan.png"
+		"icon": "https://uploadstatic.mihoyo.com/contentweb/20210420/2021042014093440786.png"
 	},
 	"yaoyao": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Yaoyao.png"
+		"icon": "https://webstatic.mihoyo.com/upload/contentweb/2023/01/13/676ae3ebfbb61c724eae558e88cc731d_2601869312625208755.png"
 	},
 	"yelan": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Yelan.png"
+		"icon": "https://webstatic.mihoyo.com/upload/contentweb/2022/05/18/76cfc9a21e196fd316070196c1396950_2919759828280177295.png"
 	},
 	"yoimiya": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Yoimiya.png"
+		"icon": "https://uploadstatic.mihoyo.com/contentweb/20210802/2021080210195390130.png"
 	},
 	"yumemizukimizuki": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Mizuki.png"
+		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/129667/f2d25033c05685ef81ead5d61f8f3748_5477665563261234894.png"
 	},
 	"yunjin": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Yunjin.png"
+		"icon": "https://uploadstatic.mihoyo.com/contentweb/20211221/2021122117591771295.png"
 	},
 	"zhongli": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Zhongli.png"
+		"icon": "https://uploadstatic.mihoyo.com/contentweb/20201120/2020112010371210769.png"
 	},
 	"zibai": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Zibai.png"
+		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/162515/a35765dea0bcf932774c269352bb2ec8_5168948168741627454.png"
 	},
 	"absolution": {
 		"type": "weapon",

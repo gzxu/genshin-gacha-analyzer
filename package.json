@@ -16,7 +16,9 @@
     "typecheck": "tsc --noEmit",
     "test": "playwright test",
     "compressFont": "node scripts/compressFont.js",
-    "generateData": "node scripts/generateData.js"
+    "generateData": "node scripts/generateData.js",
+    "updateCharacterIcons": "node scripts/updateCharacterIcons.js && yarn generateData",
+    "updateCharacterIcons:os": "node scripts/updateCharacterIcons.js os && yarn generateData"
   },
   "dependencies": {
     "@ant-design/icons": "^4.4.0",

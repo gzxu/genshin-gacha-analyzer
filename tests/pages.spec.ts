@@ -31,12 +31,13 @@ const allPools = wishes('mixed.json', [
 
 test.beforeEach(async ({ page }) => {
   // CI 中用本地图片模拟图标服务，避免依赖外部网络。
-  await page.route('https://upload-os-bbs.mihoyo.com/**', (route) =>
-    route.fulfill({
+  await page.route('https://*.{mihoyo,hoyoverse}.com/**', (route) => {
+    if (route.request().resourceType() !== 'image') return route.fallback();
+    return route.fulfill({
       path: 'src/resource/rarity_5_background.png',
       headers: { 'access-control-allow-origin': '*' },
-    }),
-  );
+    });
+  });
   await page.goto('./');
 });
 
@@ -55,6 +56,18 @@ test('Pages 子路径只加载本地脚本，首页和合并页指向本仓库',
   await page.getByRole('button', { name: '合并多个抽卡记录文件' }).click();
   await expect(page.getByText('导入 xlsx 文件或 json 文件')).toBeVisible();
   await expect(link).toHaveAttribute('href', repo);
+});
+
+test('赛索斯使用所选官网的角色头像', async ({ page }) => {
+  const { locale } = JSON.parse(await readFile('scripts/character-icons.json', 'utf8'));
+  const expected = locale === 'English'
+    ? 'https://fastcdn.hoyoverse.com/content-v2/hk4e/123866/be909232b7ab3924affe5524b58bfa68_4552096941827253763.png'
+    : 'https://fastcdn.mihoyo.com/content-v2/hk4e/123895/be909232b7ab3924affe5524b58bfa68_5389910610082045425.png';
+  await page.locator('input[type=file]').setInputFiles(wishes('sethos.json', [
+    { name: '赛索斯', time: '2024-06-06 12:00:00', gacha_type: '301' },
+  ]));
+  await page.getByText('原数据', { exact: true }).click();
+  await expect(page.getByAltText('赛索斯')).toHaveAttribute('src', expected);
 });
 
 test('合并后导出 Excel，再从首页导入', async ({ page }) => {
@@ -202,6 +215,7 @@ test('同一工作簿按各表的列名解析，集录与角色祈愿分别计�
 });
 
 for (const [sheetName, headers, values] of [
+  ['集录祈愿与溯光祈愿', ['时间', '名称', '类别', '星级'], ['2025-03-01 10:00:00', '新角色', '角色', 5]],
   ['Chronicled Wish', ['Type', 'Name', '⭐', 'Time'], ['Character', '新角色', 5, '2025-03-01 10:00:00']],
   ['集錄祈願', ['時間', '名稱', '類別', '星級'], ['2025-03-01 10:00:00', '新角色', '角色', 5]],
   ['500', ['日期', '物品', 'Type', 'Rarity'], ['2025-03-01 10:00:00', '新角色', 'Character', 5]],

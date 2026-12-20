@@ -101,9 +101,9 @@
     }
   }
 
-  async function getGachaLogs(baseParams, type, label) {
+  async function getGachaLogs(baseParams, key, label) {
     const params = new URLSearchParams(baseParams);
-    params.set('gacha_type', type.key);
+    params.set('gacha_type', key);
     params.set('size', config.pageSize);
     const seen = new Set();
     const records = [];
@@ -219,12 +219,20 @@
       throw new ExportError('卡池列表为空或格式异常，请重新打开祈愿记录页面。');
     }
 
+    // 官方记录页用 500 一起查询集录与溯光。配置可能漏掉它，表名沿用分析器识别的「集录祈愿」。
+    const pools = new Map(types.map(({ key, name }) => [String(key), name]));
+    if (!pools.has('500')) {
+      console.warn('卡池列表未包含集录祈愿（500），将直接查询该卡池。');
+    }
+    pools.set('500', '集录祈愿');
+
     const workbook = new ExcelJS.Workbook();
     let total = 0;
-    for (const [index, type] of types.entries()) {
-      const label = `[${index + 1}/${types.length}] ${type.name}`;
-      const records = await getGachaLogs(params, type, label);
-      addSheet(workbook, type.name, records);
+    let index = 0;
+    for (const [key, name] of pools) {
+      const label = `[${++index}/${pools.size}] ${name}${key === '500' ? '（500，含溯光祈愿）' : ''}`;
+      const records = await getGachaLogs(params, key, label);
+      addSheet(workbook, name, records);
       total += records.length;
       console.log(`${label} 完成，共 ${records.length} 抽`);
     }

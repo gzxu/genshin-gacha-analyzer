@@ -11,7 +11,10 @@ const sheetNames: Record<TPoolType, string[]> = {
   ],
   permanent: ['200', '常驻祈愿', '常駐祈願', 'Standard', 'Permanent Wish', '通常祈願'],
   novice: ['100', '新手祈愿', '新手祈願', "Beginners' Wish", 'Novice Wishes', '初心者向け祈願'],
-  chronicled: ['500', '集录祈愿', '集錄祈願', 'Chronicled Wish', 'Chronicled', '集録祈願'],
+  chronicled: [
+    '500', '集录祈愿', '集錄祈願', 'Chronicled Wish', 'Chronicled', '集録祈願',
+    '集录祈愿与溯光祈愿', '集錄祈願與溯光祈願', '集録祈願と遡光祈願',
+  ],
 };
 
 export function getSheetPool(name: string) {

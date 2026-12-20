@@ -1,4 +1,5 @@
 const { data: database, image } = require('genshin-db/src/min/data.min.json');
+const { locale: iconLocale, icons: characterIcons } = require('./character-icons.json');
 const _ = require('lodash');
 const fs = require('fs');
 const path = require('path');
@@ -106,11 +107,13 @@ function generatePoolsV2() {
     }),
   );
 
+  const iconNames = getLocaleData(iconLocale).characters;
   const dataInfo = _.merge(
     _.mapValues(characters, (character, key) => ({
       type: 'character',
       rarity: parseInt(character.rarity),
-      icon: image.characters[key]?.mihoyo_icon,
+      icon: characterIcons[iconNames[key].name] ??
+        (key === 'columbina' ? characterIcons['Columbina Hyposelenia'] : undefined),
     })),
     _.mapValues(weapons, (weapon, key) => ({
       type: 'weapon',

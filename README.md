@@ -56,9 +56,17 @@ yarn start
 
 ## 更新角色与卡池
 
-编辑 [public/pools.js](public/pools.js)，更新卡池记录。需要新角色时同步更新 `genshin-db`。运行 `yarn generateData` 后检查并提交生成的 [public/pools-v2.js](public/pools-v2.js)。
+编辑 [public/pools.js](public/pools.js) 更新卡池记录。新增角色时同步更新 `genshin-db`，它提供角色名称、星级和武器数据。
 
-页面从本站加载卡池脚本，从米哈游图片服务加载角色和武器图标，从 GitHub 加载 gzxu 的头像作为网站图标。
+| 命令 | 用途 |
+| --- | --- |
+| `yarn generateData` | 使用本地[角色头像列表](scripts/character-icons.json)离线生成卡池数据 |
+| `yarn updateCharacterIcons` | 从[国服官网](https://ys.mihoyo.com/main/character)刷新头像列表并生成卡池数据（默认） |
+| `yarn updateCharacterIcons:os` | 从[国际服官网](https://genshin.hoyoverse.com/en/character/liyue?char=0)刷新头像列表并生成卡池数据 |
+
+每次刷新只请求所选官网。脚本分页获取角色名和头像地址，覆盖本地列表。后续离线生成沿用上次选择的来源，官网未收录的角色不设置头像。检查并提交 [public/pools-v2.js](public/pools-v2.js) 和有变动的头像列表。
+
+页面从本站加载卡池脚本，从所选官网的图片服务加载角色头像。武器图标仍使用 `genshin-db` 提供的地址，网站图标使用 gzxu 的 GitHub 头像。
 
 ## 发布到 GitHub Pages
 
