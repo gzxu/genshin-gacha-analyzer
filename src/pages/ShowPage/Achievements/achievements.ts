@@ -3,7 +3,7 @@ import maxBy from 'lodash/maxBy';
 import minBy from 'lodash/minBy';
 import max from 'lodash/max';
 import { AchievementCardProps } from 'components/AchievementCard';
-import { CHARACTER_POOLS } from 'const';
+import { CHARACTER_POOLS, DATA_INFO } from 'const';
 import { isWeapon } from 'utils';
 
 /**
@@ -48,6 +48,7 @@ type Show = {
       weapon: DataItem[]; // 武器up池数据
       novice: DataItem[]; //  新手池数据
       permanent: DataItem[]; // 常驻池数据
+      chronicled: DataItem[]; // 集录祈愿数据
     };
   };
 };
@@ -58,7 +59,7 @@ function toPercent(point: number) {
 const defaultFormatter = (name: string, count: number) =>
   `「${name}」` + (count === 1 ? '' : `×${count}`);
 function formatByName(data: Data, format = defaultFormatter) {
-  const cache: any = {};
+  const cache: Record<string, number> = Object.create(null);
   data.forEach((item) => {
     if (item.name in cache) cache[item.name] += 1;
     else cache[item.name] = 1;
@@ -144,18 +145,17 @@ export const achievements: Array<
   // 人物Up池歪的比例
   function upWrong({ pools }) {
     const data = pools.character.filter((data) => data.rarity === 5);
-    if (data.length === 0) return;
-    // 是否是Up角色
-    function isHitUp(item: DataItem) {
-      const date = item.date;
+    if (!data.length) return;
+    // 缺少物品或档期时，无法判断是否命中 UP，也无法推断后续保底。
+    const hits = data.map(({ date, key }) => {
       const pool = CHARACTER_POOLS.find((pool) => date >= pool.from && date <= pool.to);
-      if (!pool) return false;
-      return pool.five.includes(item.key);
-    }
+      return DATA_INFO[key] ? pool?.five.includes(key) : undefined;
+    });
+    if (hits.includes(undefined)) return;
     let notHitCount = 0,
       hitCount = 0;
     for (let i = 0; i < data.length; i++) {
-      if (isHitUp(data[i])) {
+      if (hits[i]) {
         hitCount++;
       } else {
         i++;
@@ -194,6 +194,7 @@ export const achievements: Array<
     const _day = maxBy(Object.values(day), (today) => today.data.length);
     if (!_day) return false;
     const result = _day.data.filter((item) => item.rarity === 5);
+    if (!result.length && _day.data.some((item) => item.rarity === null)) return;
     if (result.length === 0)
       return {
         // from nga @carry_tu (https://ngabbs.com/nuke.php?func=ucp&uid=41767591)
@@ -215,9 +216,9 @@ export const achievements: Array<
     };
   },
   function CangshuExpert({ pools }) {
-    const { character, weapon } = pools;
+    const { character, weapon, chronicled } = pools;
     const data = character
-      .concat(weapon)
+      .concat(weapon, chronicled)
       .sort((a, b) => (a.date === b.date ? a.total - b.total : a.date - b.date));
     const waitTime = data.slice(1).map((v, index) => v.date - data[index].date);
     if (waitTime.length === 0) return;
@@ -309,7 +310,7 @@ export const achievements: Array<
   function gacha10getMoreThanFive({ gacha }) {
     // github issue #5  @zhsitao (https://github.com/zhsitao)
     if (gacha[10].length === 0) return;
-    const isFit = (item: DataItem) => item.rarity >= 4;
+    const isFit = (item: DataItem) => item.rarity === 4 || item.rarity === 5;
     function getFourFiveStarCount(data: DataItem[]) {
       let count = 0;
       for (let i = 0; i < data.length; i++) {
@@ -352,7 +353,7 @@ export const achievements: Array<
       return count;
     }
     const list = gacha[10].filter(({ data }) => {
-      return getWeaponCount(data) <= 5;
+      return data.every((item) => item.type !== 'unknown') && getWeaponCount(data) <= 5;
     });
     if (list.length === 0) return;
     const maxData = minBy(list, ({ data }) => getWeaponCount(data))!;

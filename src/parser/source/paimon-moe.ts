@@ -1,36 +1,15 @@
-import _ from 'lodash';
-import { getItemKeyFromName, getItemNameByKey } from 'utils';
-import { TSourceConfig } from '../type';
+import { TXlsxSourceConfig } from '../type';
+import { readRow } from './sheets';
 
-export default <TSourceConfig>{
+const paimon: TXlsxSourceConfig = {
   type: 'xlsx',
   name: 'paimon-moe',
-  isCurrentSource(sheets) {
-    const characterSheet = sheets.find((sheet) => sheet.name === 'Character Event');
-    if (!characterSheet) return false;
-    const headers = characterSheet.headers;
-    return headers.includes('⭐');
-  },
-  parseSheet() {
-    return {
-      character: 'Character Event',
-      weapon: 'Weapon Event',
-      permanent: 'Standard',
-      novice: `Beginners' Wish`,
-    };
+  isCurrentSource({ headers }) {
+    return headers.includes('Time') && headers.includes('Name');
   },
   parseItem(item) {
-    const name = item['Name'];
-    const key = getItemKeyFromName(name);
-    if (key)
-      return {
-        key,
-        time: item['Time'],
-        name,
-      };
-
-    console.error('cannot find name', name);
-
-    return false;
+    return readRow(item, 'Time', 'Name');
   },
 };
+
+export default paimon;

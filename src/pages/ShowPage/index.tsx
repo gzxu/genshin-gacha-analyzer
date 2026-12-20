@@ -8,17 +8,17 @@ import { Achievements } from './Achievements';
 import CustomSider from './CustomSider';
 
 const ShowData = lazy(() =>
-  import(/* webpackPrefetch: true */ './ShowData').then((module) => ({
+  import('./ShowData').then((module) => ({
     default: module.ShowData,
   })),
 );
 const Timeline = lazy(() =>
-  import(/* webpackPrefetch: true */ './Timeline').then((module) => ({
+  import('./Timeline').then((module) => ({
     default: module.Timeline,
   })),
 );
 const AnalysisChart = lazy(() =>
-  import(/* webpackPrefetch: true */ './AnalysisChart').then((module) => ({
+  import('./AnalysisChart').then((module) => ({
     default: module.AnalysisChart,
   })),
 );

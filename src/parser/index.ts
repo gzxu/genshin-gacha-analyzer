@@ -1,50 +1,53 @@
 import { xlsxSourceList, jsonSourceList } from './source';
 import { baseParseJson, parseSheets } from './parse';
-import { zipObject } from 'lodash';
+import type { CellValue } from 'exceljs';
 import { TSheets } from './type';
-import type XLSXNameSpace from 'xlsx/types';
 
-// @ts-ignore
-// prefetch
-import('xlsx/dist/xlsx.mini.min.js');
+function cellText(value: CellValue): string {
+  if (value == null) return '';
+  // Excel 日期是无时区的本地钟面时间，ExcelJS 用 UTC 表示这些字段。
+  if (value instanceof Date) {
+    return Number.isFinite(+value) ? value.toISOString().slice(0, 19).replace('T', ' ') : '';
+  }
+  if (typeof value === 'object') {
+    if ('richText' in value) return value.richText.map((part) => part.text).join('');
+    if ('text' in value) return value.text;
+    if ('result' in value) return cellText(value.result);
+    return '';
+  }
+  // 数字单元格中的超长 ID 已经丢失精度，不能作为去重依据。
+  if (typeof value === 'number' && !Number.isSafeInteger(value)) return '';
+  return String(value);
+}
 
-export function parseExcel(arrayBuffer: any) {
-  // @ts-ignore
-  return import('xlsx/dist/xlsx.mini.min.js').then((module) => {
-    try {
-      const XLSX: typeof XLSXNameSpace = module;
-      const data = new Uint8Array(arrayBuffer);
-      const workbook = XLSX.read(data, { type: 'array', cellText: false, cellDates: true });
-      const sheets = workbook.SheetNames.map((sheetName) => {
-        const sheet = workbook.Sheets[sheetName];
-        const arrayData = XLSX.utils.sheet_to_json<string[]>(sheet, {
-          header: 1,
-          raw: false,
-          dateNF: 'yyyy-mm-dd HH:mm:ss',
+export async function parseExcel(arrayBuffer: ArrayBuffer) {
+  const { default: ExcelJS } = await import('exceljs');
+  const workbook = new ExcelJS.Workbook();
+  await workbook.xlsx.load(arrayBuffer);
+  const sheets: TSheets = workbook.worksheets.map((sheet) => {
+    const columns = new Map<number, string>();
+    const data: Record<string, string>[] = [];
+    sheet.eachRow((row) => {
+      if (!columns.size) {
+        row.eachCell((cell, index) => {
+          const header = cellText(cell.value).trim();
+          if (header) columns.set(index, header);
         });
-        const tabs = arrayData[0];
-        const data = arrayData.slice(1).map((itemArray) => {
-          const obj = zipObject(tabs, itemArray);
-          (obj as any).__raw__ = itemArray;
-          return obj;
-        });
-        return {
-          name: sheetName,
-          headers: arrayData[0] || [],
-          data,
-        };
-      }) as TSheets;
-
-      const parsedData = parseSheets(sheets, xlsxSourceList);
-
-      if (typeof parsedData === 'string') return Promise.reject(parsedData);
-
-      return parsedData;
-    } catch (e: any) {
-      console.error(e);
-      return Promise.reject(e.message);
-    }
+        return;
+      }
+      const item: Record<string, string> = Object.create(null);
+      row.eachCell((cell, index) => {
+        const header = columns.get(index);
+        if (header) item[header] = cellText(cell.value);
+      });
+      data.push(item);
+    });
+    return { name: sheet.name, headers: [...columns.values()], data };
   });
+
+  const parsedData = parseSheets(sheets, xlsxSourceList);
+  if (typeof parsedData === 'string') throw new Error(parsedData);
+  return parsedData;
 }
 
 export function parseJson(data: any) {

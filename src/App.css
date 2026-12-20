@@ -1,5 +1,16 @@
-@import '~antd/dist/antd.css';
-@import './font/font.css';
+@import 'antd/dist/antd.css';
+
+@font-face {
+  font-family: HYWenHei-65W;
+  src: url('./font/HYWenHei-65W.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: HYWenHei-85W;
+  src: url('./font/HYWenHei-85W.woff2') format('woff2');
+  font-display: swap;
+}
 
 body {
   font-family: HYWenHei-65W, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',

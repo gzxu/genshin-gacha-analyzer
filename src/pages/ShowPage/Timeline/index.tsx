@@ -14,8 +14,8 @@ import {
 import { BarChart } from 'echarts/charts';
 import { CanvasRenderer } from 'echarts/renderers';
 import { ECharts } from 'echarts/core';
-import { Data, DataItem } from 'types';
-import { COLOR, FONT_FAMILY, SHOW_DATA_ALL_KEY } from 'const';
+import { Data } from 'types';
+import { COLOR, FONT_FAMILY } from 'const';
 import { Alert, Switch } from 'antd';
 import memoize from 'lodash/memoize';
 import { getDateInfo } from './getDateInfo';
@@ -40,51 +40,33 @@ echarts.use([
   BarChart,
 ]);
 type TimelineProps = {};
-type DateInfo = {
-  count: number;
-  '5': number;
-  '4': number;
-  '3': number;
-  day: string;
-};
+function emptyDay(day: string) {
+  return { day, count: 0, 3: 0, 4: 0, 5: 0, unknown: 0 };
+}
+type DateInfo = ReturnType<typeof emptyDay>;
+
 function calculateData(data: Data) {
-  const countByDay: Array<DateInfo> = [];
-  function addToList(current: DateInfo) {
-    countByDay.push(current);
-  }
-  const format = (index: number) => data[index].time.slice(0, 10);
-  const initCurrent = () => ({
-    count: 0,
-    '5': 0,
-    '4': 0,
-    '3': 0,
-    day: '',
-  });
-  let current = initCurrent();
-  const walk = (item: DataItem) => {
-    current.count += 1;
-    (current as any)[item.rarity] += 1;
-  };
-  for (let i = 0, len = data.length; i < len; i++) {
-    const item = data[i];
-    const day = format(i);
-    if (current.day === day) {
-      walk(item);
-    } else {
-      current.count && addToList(current);
-      current = initCurrent();
-      current.day = day;
-      walk(item);
+  const countByDay: DateInfo[] = [];
+  let current: DateInfo | undefined;
+  for (const item of data) {
+    const day = item.time.slice(0, 10);
+    if (!current || current.day !== day) {
+      current = emptyDay(day);
+      countByDay.push(current);
     }
+    current.count++;
+    const { rarity } = item;
+    if (rarity === 3 || rarity === 4 || rarity === 5) current[rarity]++;
+    else current.unknown++;
   }
-  current.count && addToList(current);
   return countByDay;
 }
-const barList = [
+
+const starBars = [
   ['3 星', '3', COLOR.THREE_STAR],
   ['4 星', '4', COLOR.FOUR_STAR],
   ['5 星', '5', '#FAC858'],
-];
+] as const;
 
 export const Timeline: FC<TimelineProps> = function () {
   const echartsWrapper = useRef<HTMLDivElement>(null);
@@ -93,6 +75,13 @@ export const Timeline: FC<TimelineProps> = function () {
   const [currentday, setCurrentDay] = useState<string>();
 
   const { parsedData } = useGlobalContext();
+  const barList = useMemo(
+    () =>
+      parsedData.all.some(({ rarity }) => rarity === null)
+        ? [...starBars, ['未知星级', 'unknown', '#999999'] as const]
+        : starBars,
+    [parsedData],
+  );
   // 获取数据，并写入缓存。
   const { getOption, getInfoByDay } = useCacheMemo(
     () => {
@@ -122,7 +111,7 @@ export const Timeline: FC<TimelineProps> = function () {
             type: 'category',
             data: dataList.map(({ day }) => day),
           },
-          series: barList.map(([name, key, color], index) => {
+          series: barList.map(([name, key, color]) => {
             return {
               name,
               type: 'bar',
@@ -131,7 +120,7 @@ export const Timeline: FC<TimelineProps> = function () {
               itemStyle: {
                 color,
               },
-              data: dataList.map((data: any) => data[key]),
+              data: dataList.map((data) => data[key]),
             };
           }),
         };
@@ -145,13 +134,7 @@ export const Timeline: FC<TimelineProps> = function () {
           const dateList: DateInfo[] = getDateInfo(
             getDay(countByDay[0]),
             getDay(countByDay[countByDay.length - 1]),
-          ).map((day: string) => ({
-            count: 0,
-            '5': 0,
-            '4': 0,
-            '3': 0,
-            day,
-          }));
+          ).map(emptyDay);
           let j = 0;
           for (let i = 0; i < countByDay.length; i++) {
             const day = getDay(countByDay[i]);
@@ -186,13 +169,7 @@ export const Timeline: FC<TimelineProps> = function () {
 
   const isHideZeroDayRef = useRef(hideZeroDay);
   const { legendFormatData, getTitle, debouncedFreshChart } = useMemo(() => {
-    const legendFormatData = {
-      current: {
-        5: 0,
-        4: 0,
-        3: 0,
-      },
-    } as any;
+    const legendFormatData = { current: emptyDay('') };
     const debouncedFreshChart = debounce(() => {
       const myChart = myChartRef.current;
       if (!myChart) return;
@@ -216,21 +193,13 @@ export const Timeline: FC<TimelineProps> = function () {
             acc['5'] += info['5'];
             acc['4'] += info['4'];
             acc['3'] += info['3'];
+            acc.unknown += info.unknown;
           }
           return acc;
         },
-        {
-          count: 0,
-          5: 0,
-          4: 0,
-          3: 0,
-        },
+        emptyDay(''),
       );
-      legendFormatData.current = {
-        5: data['5'],
-        4: data['4'],
-        3: data['3'],
-      };
+      legendFormatData.current = data;
       return `${startDay} - ${endDay} (共${data.count}抽)`;
     };
     return {
@@ -334,7 +303,8 @@ export const Timeline: FC<TimelineProps> = function () {
           top: 25,
           data: barList.map(([name]) => name),
           formatter(name: string) {
-            return `${name}(共${legendFormatData.current[name.charAt(0)]}个)`;
+            const key = barList.find(([label]) => label === name)![1];
+            return `${name}(共${legendFormatData.current[key]}个)`;
           },
         },
         yAxis: {

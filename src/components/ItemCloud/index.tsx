@@ -6,9 +6,10 @@ import { TParsedItem } from 'types';
 import { createRectCloud, TRectCloudInstance, TRectItem } from './rect-cloud';
 import { loader } from './loader';
 import { throttle } from 'lodash';
-import { fillImageRoundRect, fillRoundRect, getItemNameByKey } from 'utils';
+import { fillImageRoundRect, fillRoundRect, getItemImageSrc } from 'utils';
 
-type TItem = Pick<TParsedItem, 'key' | 'rarity'> & {
+type TItem = Pick<TParsedItem, 'key' | 'name'> & {
+  rarity: number;
   count: number;
 };
 
@@ -84,6 +85,11 @@ export const ItemCloud: FC<IItemCloudProps> = ({ width = 800, height = 600, data
               itemImage.width,
               itemImage.height,
             );
+          } else if (!getItemImageSrc(item.key)) {
+            ctx.fillStyle = '#fff';
+            ctx.font = `18px ${FONT_FAMILY}`;
+            ctx.textBaseline = 'middle';
+            ctx.fillText(item.name, 6, 42, 84);
           }
 
           ctx.font = `20px ${FONT_FAMILY}`;
@@ -139,7 +145,7 @@ export const ItemCloud: FC<IItemCloudProps> = ({ width = 800, height = 600, data
           return;
         }
         const { data } = item;
-        const tooltip = `${getItemNameByKey(data.key)} 获取次数: ${data.count}`;
+        const tooltip = `${data.name} 获取次数: ${data.count}`;
         tooltipEl.style.opacity = '1';
         tooltipEl.innerText = tooltip;
         const tooltipRect = tooltipEl.getBoundingClientRect();

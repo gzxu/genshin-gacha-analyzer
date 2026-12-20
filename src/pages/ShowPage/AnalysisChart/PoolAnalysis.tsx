@@ -11,7 +11,7 @@ import { timeFormatter, percent, getColorByPercent } from './utils';
 import { useCacheMemo } from 'context/CacheContext';
 // @ts-ignore
 import LazyLoad from 'react-lazyload';
-import { getPoolName, isWeapon } from 'utils';
+import { getPoolName } from 'utils';
 import { i18n } from 'utils/i18n';
 
 interface PoolAnalysisProps {
@@ -24,16 +24,21 @@ export const PoolAnalysis: FC<PoolAnalysisProps> = ({ poolType, data }) => {
     () => {
       // 解析数据
       const poolMax = poolType === 'weapon' ? 80 : 90;
-      const keys = ['character5', 'weapon5', 'character4', 'weapon4', 'weapon3'];
-      const langs = [i18n`5星角色`, i18n`5星武器`, i18n`4星角色`, i18n`4星武器`, i18n`3星武器`];
-      const colors = ['#fac858', '#ee6666', '#5470c6', '#91cc75', '#73c0de'];
+      const keys = ['character5', 'weapon5', 'character4', 'weapon4', 'weapon3', 'unknown'];
+      const langs = [i18n`5星角色`, i18n`5星武器`, i18n`4星角色`, i18n`4星武器`, i18n`3星武器`, i18n`信息不全`];
+      const colors = ['#fac858', '#ee6666', '#5470c6', '#91cc75', '#73c0de', '#999999'];
       const colorByKey = Object.fromEntries(keys.map((key, index) => [key, colors[index]]));
       const countByKey = Object.fromEntries(keys.map((key) => [key, 0]));
       const langByKey = Object.fromEntries(keys.map((key, index) => [key, langs[index]]));
       const fiveStarHistory: DataItem[] = [];
+      let fourStarCount = 0;
+      let threeStarCount = 0;
       data.forEach((item) => {
         if (item.rarity === 5) fiveStarHistory.push(item);
-        countByKey[`${isWeapon(item) ? 'weapon' : 'character'}${item.rarity}`] += 1;
+        if (item.rarity === 4) fourStarCount++;
+        if (item.rarity === 3) threeStarCount++;
+        const key = `${item.type}${item.rarity}`;
+        countByKey[key in countByKey ? key : 'unknown'] += 1;
       });
       const lastFiveStar = fiveStarHistory.length === 0 ? null : takeRight(fiveStarHistory)[0];
       const leftCount = lastFiveStar
@@ -58,8 +63,8 @@ export const PoolAnalysis: FC<PoolAnalysisProps> = ({ poolType, data }) => {
         totalCount: data.length,
         leftCount,
         fiveStarCount: fiveStarHistory.length,
-        fourStarCount: countByKey['weapon4'] + countByKey['character4'],
-        threeStarCount: countByKey['weapon3'],
+        fourStarCount,
+        threeStarCount,
         fiveStarHistory,
         fiveStarAverage: meanBy(fiveStarHistory, (o) => o.pity),
       };
@@ -189,11 +194,9 @@ export const PoolAnalysis: FC<PoolAnalysisProps> = ({ poolType, data }) => {
           </span>
         </p>
         <p>
-          {[
-            renderPercent('5星', info.fiveStarCount, COLOR.FIVE_STAR),
-            renderPercent('4星', info.fourStarCount, COLOR.FOUR_STAR),
-            renderPercent('3星', info.threeStarCount, COLOR.THREE_STAR),
-          ]}
+          {renderPercent('5星', info.fiveStarCount, COLOR.FIVE_STAR)}
+          {renderPercent('4星', info.fourStarCount, COLOR.FOUR_STAR)}
+          {renderPercent('3星', info.threeStarCount, COLOR.THREE_STAR)}
         </p>
         {info.fiveStarHistory.length !== 0 && (
           <>

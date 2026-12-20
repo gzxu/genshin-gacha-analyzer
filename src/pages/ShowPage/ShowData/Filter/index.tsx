@@ -1,6 +1,6 @@
 /** @jsxImportSource @emotion/react */
 import { css } from '@emotion/react';
-import { Button, Input, Popover, Form } from 'antd';
+import { Button, Input, Popover, Form, FormInstance } from 'antd';
 import { ButtonSelect } from './ButtonSelect';
 import { CHARACTER_POOLS, WEAPON_POOLS, COLOR } from 'const';
 import React, { FC, useCallback, useState, useMemo, useEffect } from 'react';
@@ -86,23 +86,24 @@ function countObjectProperty(object: any): number {
 export const Filter: FC<FilterProps> = function ({ activeKey, onChange, data, ...props }) {
   const [visible, setVisible] = useState(false);
   const [count, setCount] = useState(0);
-  const [form] = Form.useForm();
+  const formRef = React.useRef<FormInstance>(null);
   const handleVisibleChange = useCallback((v) => {
     setVisible(v);
-    setCount(countObjectProperty(form.getFieldsValue(true)));
+    if (!v && formRef.current) setCount(countObjectProperty(formRef.current.getFieldsValue(true)));
   }, []);
   const handleFormChange = useCallback((v?: any) => {
-    onChange && onChange(makeFilterByForm(v || form.getFieldsValue(true)));
+    if (formRef.current) onChange?.(makeFilterByForm(v || formRef.current.getFieldsValue(true)));
   }, []);
-  const pools = useMemo(() => {
-    // 切换页面时应重置filter
-    form.setFields([
-      {
-        name: 'pool',
-        value: undefined,
-      },
-    ]);
+  useEffect(() => {
+    // Popover 首次打开后才会挂载表单。切换卡池时保留其余筛选条件。
+    const form = formRef.current;
+    if (!form) return;
+    form.setFields([{ name: 'pool', value: undefined }]);
+    setCount(countObjectProperty(form.getFieldsValue(true)));
     handleFormChange();
+  }, [activeKey, handleFormChange]);
+
+  const pools = useMemo(() => {
     switch (activeKey) {
       case 'character':
         return CHARACTER_POOLS;
@@ -151,7 +152,7 @@ export const Filter: FC<FilterProps> = function ({ activeKey, onChange, data, ..
     handleVisibleChange(false);
   }, []);
   const handleReset = useCallback((values: any) => {
-    form.resetFields();
+    formRef.current?.resetFields();
     handleFormChange();
     handleVisibleChange(false);
   }, []);
@@ -162,7 +163,7 @@ export const Filter: FC<FilterProps> = function ({ activeKey, onChange, data, ..
         max-width: 260px;
       `}
       onFinish={handleFinish}
-      form={form}
+      ref={formRef}
     >
       <Form.Item name='search'>
         <Input placeholder='搜索名称请输入...' />

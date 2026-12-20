@@ -3,21 +3,26 @@ import { css } from '@emotion/react';
 import { Checkbox } from 'antd';
 import { ItemCloud } from 'components/ItemCloud';
 import { FC, useCallback, useMemo, useState } from 'react';
-import { TParsedItem } from 'types';
+
+export type WordCloudItem = {
+  key: string;
+  name: string;
+  type: 'character' | 'weapon';
+  rarity: number;
+  count: number;
+};
 
 export interface WordCloudChartProps {
   type: 'weapon' | 'character';
-  dataSource: Array<Pick<TParsedItem, 'key' | 'rarity' | 'type'>  & {
-    count: number;
-  }>
+  dataSource: WordCloudItem[];
 }
 
-const options =  [3, 4, 5].map((rarity) => ({
+const options = [3, 4, 5].map((rarity) => ({
   label: `${rarity} 星`,
   value: rarity,
 }));
 
-export const WordCloudChart: FC<WordCloudChartProps> = ({  dataSource, type }) => {
+export const WordCloudChart: FC<WordCloudChartProps> = ({ dataSource, type }) => {
   const [checkedList, setCheckedList] = useState([4, 5]);
   const handleChange = useCallback((list) => {
     setCheckedList(list);
@@ -51,7 +56,7 @@ export const WordCloudChart: FC<WordCloudChartProps> = ({  dataSource, type }) =
           padding: 5px 10px;
         `}
       />
-      <ItemCloud dataSource={filteredDataSource} width={800} height={600}/>
+      <ItemCloud dataSource={filteredDataSource} width={800} height={600} />
     </div>
   );
 };

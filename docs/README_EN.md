@@ -2,55 +2,57 @@
 
 [中文](../README.md) | English
 
-## Demo
-[Demo](https://genshin.voderl.cn/?locale=English#=Nn76tHK~f4mENVDRCxCg6TXdXqdUc5sOOMtsENKCoQlio2YT6lUK2qJvH811r21Ja7GdCEGLUu52bkhPmJzKWbkLB6YI5rFzNWniO7xx7YpbuJRbjzcWpPJm31WtcVHbZOl8Xx7thl97KPgrlZuKDorp5GSVZ6jxDoSc6FyILedBa2fiNTlQmnyI5S~WSEk7a3xpZd8DrZvO889y08Qnk4HOkplTEGUYpCSUg428JfPKOWtzJV1ROKsnHp1VfISKErUpjm1qZH8QbkIurg7Fn7bMqkg7TEKP0KN9oS4yldQUeopH0lmDYvUwatZUr7W5yy~cNX3TIOc7VJdtNcNO~7OnIic6bxs0bjAteOUoiDrNju5YW4UD6q33UZZDm1TYsUZx8u=ZSmMysHKWf0kQZyG8eO~~nxJ6z1bC9VUaPSyNPKjF4bDGJ56pTWp9R=TJMUpPNZ=1xg6USkdhqXQiyf3WIT1LBHky56oHn2PhfKKEyCesKHlDJLyU=g7l8xwwkJ1DWRWa7Wilh0Mk2OklbRJ~niP6OaVuMkpq=JRYpCTDqkl1JFLi4A1D61NsXXkFG1RdCnGbVQFEkbtVCg=j6erOZNoSLoMtSIkqhJUqpKmW=2ti8xr2oyiObdSFtBjQmoNq26TquiknhDylHt2fqgv2=Zc2LalmNqrJWxGTFJPZ=zD89MttqXh5QJeC6pq6~RrqicxzIPWK3UjoqljVebfHecZjVY5kGqZi~bzcqhJPFdt9Ep3zYw2RvrMZeiG=dLDnFsCE:MaZ1Wmcr4mWuMTMduqS3iMrRLnrFjZuXMcxrTQ5u~4QhbN8Mu~Me~8epFlvWc4rRXDoB3CmYHj580517780xVL4hvcZZmncSlOELQmrQxPdc2IXa0rC1anoa662cW4jKl55ywhQze=ADM2oTJuFZVjBvorzUOctR0nad8CEOXTlpS1DcoJsnbW3CuIXalsxjPEo2vh1xhN88Y6dab918uM~es995nfrLTjTHju1zh4dlOUN43yRxinWkZblfTJXV4wgrrmvGe=eCT3yUqUhjdTLjjXHLnya2Z45q94p8lxvvrnvT106im2jOim64nfOuKfmXm2GeHfc533kWe2~3UxyffjHLimWveR8SoctBDMOVsWxo7nPLbpk~O8lsfN5G2MqQheGGJZ7nw53nzxxwywx56pz2PWJdnipdceVT4Fnnlxhltyfgr4c9Hb5o3eFKUyz5dmOZZhZ3Y~EqXhK8XVm9x1GNrymWnWfenm1q06zKMJ0s1SY3602LTDDDvab61080P51plcjGme2JaH6886md9u~NN99=LmOeM4WR9N=N~MMOLmWPG~eGWOVwubuB973O~O=eWO3V4nEaxtXR86XZUrE7jHNONd8nGEqK5y8hJ~Z88OdCnzPvzl1rULzPM~~uG3mhaY9Z5a0Os9vMtD5eV~vIizxmNbmaaozvSMBpWUly02nx27wyO3nLiteUpvutnGsdOC67O2vY1eW97zn3WLzO~GE3jnudzqLlbwzvfW0g05fMIa25EtcdtPOJc7qG5wvJPW20pR1SJGdNe9tMec7fE~fG~2=MTdVw3m2D4SfBtTdc3hF8Jb74Zba8y~GW2uGWWG5c7eHvgXPmuG9EF:1)
+Import your Genshin Impact wish history to see your wish count, five-star pulls, and current pity for each banner. You can filter individual wishes, explore the timeline, and save charts, word clouds, and achievements as images.
 
-![charts](./charts_en.png)
+## Getting started
 
-![wordcloud](./wordcloud_en.png) 
- 
-![achievements](./achievements_en.png)  
+1. Select or drop a single `.xlsx` or `.json` file onto the home page to open the analysis view.
+2. To combine several files, choose **合并多个抽卡记录文件** (merge wish files), import the files, and select **合并生成新文件** (merge). You can analyze the result directly or export it to Excel.
+3. Open **成就表** (achievements) and select **生成图片** (save image). On desktop, use **编辑成就** (edit achievements) to hide entries before saving.
 
-![timeline](./timeline_en.png)  
+**Keep a copy of your files.** The app parses them in browser memory without uploading them. Reloading the page clears the records.
 
-## How to get genshin wish history
+## Supported file formats
 
-* genshin-wish-export: https://github.com/biuuu/genshin-wish-export
-* genshin-gacha-export: https://github.com/sunfkny/genshin-gacha-export
-* etc...
+- **Excel (`.xlsx`)** — Common Chinese wish history spreadsheets and [Paimon.moe](https://paimon.moe/) exports. See the [Paimon.moe parser](../src/parser/source/paimon-moe.ts).
+- **JSON (`.json`)** — [UIGF files](https://github.com/DGP-Studio/Snap.Genshin/wiki/StandardFormat) with wish records in a top-level `list` array. See the [JSON parser](../src/parser/source/uigf-json.ts).
 
-### you can parse from another excel format
-like (paimoe.moe)[https://paimon.moe/] excel files parser:
-[for example](../src/parser/source/paimon-moe.ts)
+The analyzer supports Chronicled Wish (500). For items missing from the catalog, it keeps the original name, uses the type and rarity from the file, and omits the icon.
 
-## websites
-The following url are both automatically deployed.
+Only merge files from the same account. The analyzer matches wishes by ID within each banner type and exports IDs as text in Excel. For records without IDs, it keeps the highest count of each item at each timestamp across files. This can only approximate how many identical items you pulled in the same second.
 
-### genshin.voderl.cn
-https://genshin.voderl.cn
+The banner data loads from this site. Item icons load from miHoYo, and the site icon uses gzxu’s avatar from GitHub.
 
-### vercel pages
-https://genshin-gacha-analyzer.vercel.app/
+To export your wish history on PC, see [genshin-gacha-export](https://github.com/sunfkny/genshin-gacha-export) or [genshin-wish-export](https://github.com/biuuu/genshin-wish-export).
 
-### github pages
-https://voderl.github.io/genshin-gacha-analyzer/
+## Screenshots
 
-## bug & suggestions
-[please submit issue](https://github.com/voderl/genshin-gacha-analyzer/issues)
+![Wish counts, rarity distribution, and five-star pulls by banner](./charts_en.png)
 
-Thank you.
+![Character and weapon word clouds](./wordcloud_en.png)
 
-## TODO:
-1. import from json files. support more wish history source.
-2. more achievements
-3. i18n
+![Wish achievements](./achievements_en.png)
 
-## Available Scripts
+![Daily wish counts over time](./timeline_en.png)
 
-In the project directory, you can run:
-### `yarn`
-Install
+## Development
 
-### `yarn start`
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+Use Node.js 24 and Yarn 1.22.22. Run these commands from the repository root.
+
+```bash
+corepack enable
+yarn install --frozen-lockfile
+yarn start
+```
+
+Open [localhost:3000](http://localhost:3000). Run `yarn build` to type-check the app and produce a static site in `build/`. Use `yarn preview` to serve that directory. To run the browser tests, stop the preview server, install Chromium once with `yarn playwright install chromium --only-shell`, and run `yarn test`.
+
+## GitHub Pages
+
+Set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. The [workflow](../.github/workflows/main.yml) builds and tests pull requests targeting `main`. Pushes and manual runs on `main` also publish the tested site directly to Pages.
+
+## Roadmap
+
+- Support more wish history file formats.
+- Add more wish achievements.
+- Expand language support.

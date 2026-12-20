@@ -18,6 +18,7 @@ type TListener = (img: HTMLImageElement) => void;
 export const loader = {
   listeners: [] as TListener[],
   getImage(src: string) {
+    if (!src) return null;
     if (src in imageCache && imageCache[src]) return imageCache[src];
     const img = new Image();
     img.crossOrigin = "anonymous";

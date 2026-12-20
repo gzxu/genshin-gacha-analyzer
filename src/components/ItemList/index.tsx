@@ -7,7 +7,7 @@ import { IconButton } from 'components/IconButton';
 import ListTable, { TListTableColumns } from 'components/ListTable';
 import { COLOR } from 'const';
 import { TParsedItem } from 'types';
-import { getPoolName } from 'utils';
+import { getItemTypeName, getPoolName } from 'utils';
 import { i18n } from 'utils/i18n';
 import ItemImage from 'components/ItemImage';
 
@@ -73,7 +73,7 @@ const columns: TListTableColumns<TParsedItem> = [
     dataIndex: 'type',
     width: 80,
     render(value, item) {
-      return item.type === 'character' ? i18n`角色` : i18n`武器`;
+      return getItemTypeName(item.type);
     },
     minWidth: 40,
   },
@@ -83,7 +83,8 @@ const columns: TListTableColumns<TParsedItem> = [
     width: 80,
     maxWidth: 120,
     minWidth: 40,
-    sorter: (item) => item.rarity,
+    render: (value) => value ?? i18n`未知`,
+    sorter: (item) => item.rarity ?? 0,
     sorterList: ['', 'desc', 'asc'],
   },
   {
@@ -101,7 +102,7 @@ const shortColumns: TListTableColumns<TParsedItem> = columns
     if (item.dataIndex === 'image')
       return {
         ...item,
-        sorter: (item) => item.rarity,
+        sorter: (item) => item.rarity ?? 0,
         sorterList: ['', 'desc', 'asc'],
       };
     return item;
@@ -218,9 +219,9 @@ const ItemList: FC<IItemListProps> = function ({
         };
         return (
           <div
-            className={item.rarity in colorMap ? 'bold-text' : ''}
+            className={(item.rarity ?? 0) in colorMap ? 'bold-text' : ''}
             style={{
-              color: colorMap[item.rarity],
+              color: colorMap[item.rarity ?? 0],
               width: '100%',
             }}
           >

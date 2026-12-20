@@ -1,5 +1,4 @@
-// @ts-ignore
-import * as download from 'downloadjs';
+import download from 'downloadjs';
 /**
  * 下载canvas为图片，手机部分浏览器不支持 createObjectUrl 等
  */
@@ -12,7 +11,7 @@ export default function downloadCanvas(
 ) {
   if (IS_XIAOMI_BROWSER) {
     canvas.toBlob((blob) => {
-      download(blob, name);
+      if (blob) download(blob, name);
       callback && callback();
     });
   } else {

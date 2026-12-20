@@ -9,9 +9,11 @@ export interface IItemImageProps {
 
 
 const ItemImage: FC<IItemImageProps> = function ({ item, size = 48 }) {
+  const src = getItemImageSrc(item.key);
+  if (!src) return null;
   return (
     <div className={`rarity-${item.rarity}`}>
-      <img src={getItemImageSrc(item.key)} width={size} height={size} />
+      <img src={src} alt={item.name} width={size} height={size} />
     </div>
   );
 };

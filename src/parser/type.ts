@@ -1,3 +1,5 @@
+import type { POOL_TYPES } from 'const';
+
 export type TLocales = [
   'ChineseSimplified',
   'ChineseTraditional',
@@ -16,88 +18,47 @@ export type TLocales = [
 
 export type TItemKeys = string;
 
-export type TParsedData = {
-  character: TParsedItem[];
-  weapon: TParsedItem[];
-  permanent: TParsedItem[];
-  novice: TParsedItem[];
-  all: TParsedItem[];
-};
+export type TPoolType = (typeof POOL_TYPES)[number];
+export type TParsedData = Record<TPoolType | 'all', TParsedItem[]>;
 
 export type TParsedItem = {
+  id?: string;
   key: string;
   date: number;
   time: string;
   name: string;
-  type: 'weapon' | 'character';
-  poolType: 'character' | 'weapon' | 'permanent' | 'novice';
-  rarity: number;
+  type: 'weapon' | 'character' | 'unknown';
+  poolType: TPoolType;
+  rarity: number | null;
   total: number;
   pity: number;
 };
 
+// 各种导入格式只提取文件里的原始字段，统一在解析层查询物品库。
 export type TItem = {
-  key: string;
+  id?: string | number;
   time: string;
   name: string;
-  type?: 'weapon' | 'character';
+  type?: string;
   rarity?: string | number;
 };
 
 export type TSheets = Array<{
   name: string;
   headers: string[];
-  data: Array<
-    {
-      [key: string]: string;
-    } & {
-      __raw__: string[];
-    }
-  >;
+  data: Record<string, string>[];
 }>;
 
 export type TJsonSourceConfig<T = unknown> = {
   type: 'json';
   name: string;
   isCurrentSource: (data: unknown) => boolean;
-  parseData: (data: T) => {
-    character: TItem[];
-    weapon: TItem[];
-    permanent: TItem[];
-    novice: TItem[];
-  };
+  parseData: (data: T) => Record<TPoolType, TItem[]>;
 };
 
 export type TXlsxSourceConfig = {
   type: 'xlsx';
   name: string;
-  /**
-   * is use current parser to parse data
-   */
-  isCurrentSource: (sheets: TSheets) => boolean;
-  /**
-   * transform sheets before parse
-   */
-  tranformSheets?: (sheets: TSheets) => TSheets;
-  /**
-   * parse sheetName to actual pools type
-   */
-  parseSheet: (
-    sheetNames: string[],
-    sheets: TSheets,
-  ) => {
-    character: string | string[];
-    weapon: string | string[];
-    permanent: string | string[];
-    novice: string | string[];
-  };
-  /**
-   * if return false, this item will be ignored.
-   */
-  parseItem: (
-    item: TSheets[number]['data'][number],
-    currentSheet: TSheets[number],
-  ) => TItem | false;
+  isCurrentSource: (sheet: TSheets[number]) => boolean;
+  parseItem: (item: TSheets[number]['data'][number], currentSheet: TSheets[number]) => TItem;
 };
-
-export type TSourceConfig = TXlsxSourceConfig | TJsonSourceConfig<any>;

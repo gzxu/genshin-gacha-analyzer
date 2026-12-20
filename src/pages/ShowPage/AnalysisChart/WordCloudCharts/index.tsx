@@ -6,12 +6,11 @@ import LazyLoad from 'react-lazyload';
 import { useCacheMemo } from 'context/CacheContext';
 import { FC, useCallback, useRef } from 'react';
 import DownloadOutlined from '@ant-design/icons/DownloadOutlined';
-import { TParsedItem } from 'types';
+import { getItemNameByKey } from 'utils';
 import { useGlobalContext } from 'context/GlobalContext';
-import { WordCloudChart } from './WordCloudChart';
+import { WordCloudChart, WordCloudItem } from './WordCloudChart';
 import renderPngTip from 'utils/renderPngTip';
 import downloadCanvas from 'utils/downloadCanvas';
-import { drawEndLine } from '../renderToCanvas';
 
 interface WordCloudChartsProps {}
 
@@ -21,28 +20,24 @@ const WordCloudCharts: FC<WordCloudChartsProps> = () => {
   const wordCloudData = useCacheMemo(
     () => {
       const data = parsedData.all;
-      type Info = Pick<TParsedItem, 'key' | 'rarity' | 'type'> & {
-        count: number;
-      };
-
-      const countMap: {
-        [key: string]: Info;
-      } = {};
+      const countMap: Record<string, WordCloudItem> = {};
 
       data.forEach((item) => {
+        if (item.type === 'unknown' || item.rarity === null) return;
         if (item.key in countMap) {
           const info = countMap[item.key];
           info.count += 1;
         } else
           countMap[item.key] = {
             key: item.key,
+            name: getItemNameByKey(item.key, undefined, item.name),
             rarity: item.rarity,
             type: item.type,
             count: 1,
           };
       });
-      const weapons: Info[] = [],
-        characters: Info[] = [];
+      const weapons: WordCloudItem[] = [],
+        characters: WordCloudItem[] = [];
       Object.values(countMap).forEach((v) => {
         if (v.type === 'character') {
           characters.push(v);
@@ -50,17 +45,12 @@ const WordCloudCharts: FC<WordCloudChartsProps> = () => {
           weapons.push(v);
         }
       });
-      const sorter = (a: Info, b: Info) => b.count - a.count;
+      const sorter = (a: WordCloudItem, b: WordCloudItem) => b.count - a.count;
       weapons.sort(sorter);
       characters.sort(sorter);
       return {
         weaponList: weapons,
         characterList: characters,
-        filters: [3, 4, 5].map((star) => ({
-          text: `${star} 星`,
-          filter: (item: Info) => item.rarity === star,
-          isSelected: star === 3 ? false : true,
-        })),
       };
     },
     [],
@@ -72,46 +62,17 @@ const WordCloudCharts: FC<WordCloudChartsProps> = () => {
       const canvasCollection = wordCloudWrapperRef.current.getElementsByTagName(
         'canvas',
       ) as HTMLCollectionOf<HTMLCanvasElement>;
-      const canvas1 = canvasCollection[0];
-      const selfWidth = canvas1.width,
-        selfHeight = canvas1.height;
+      if (!canvasCollection.length) return reject();
+      const { width, height } = canvasCollection[0];
       const canvas = document.createElement('canvas');
+      canvas.width = isVertical ? width : width * canvasCollection.length;
+      canvas.height = isVertical ? height * canvasCollection.length : height;
       const ctx = canvas.getContext('2d')!;
-      const { height: endLineHeight, draw: drawEnd } = drawEndLine(ctx);
-      let width, height;
-      if (isVertical) {
-        width = selfWidth;
-        height = 2 * selfHeight + endLineHeight;
-      } else {
-        width = 2 * selfWidth;
-        height = selfHeight + endLineHeight;
-      }
-      const scale = 1;
-      canvas.width = width * scale;
-      canvas.height = height * scale;
-      const loc = {
-        x: 0,
-        y: 0,
-      };
       ctx.fillStyle = '#fdfdfd';
-      ctx.fillRect(0, 0, width, height);
-      for (let i = 0; i < canvasCollection.length; i++) {
-        const currentCanvas = canvasCollection[i];
-        ctx.drawImage(
-          currentCanvas,
-          0,
-          0,
-          selfWidth,
-          selfHeight,
-          loc.x * scale,
-          loc.y * scale,
-          selfWidth * scale,
-          selfHeight * scale,
-        );
-        if (isVertical) loc.y += selfHeight;
-        else loc.x += selfWidth;
-      }
-      drawEnd((width - 400) / 2, height - endLineHeight, 400);
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      Array.from(canvasCollection).forEach((source, index) => {
+        ctx.drawImage(source, isVertical ? 0 : index * width, isVertical ? index * height : 0);
+      });
       downloadCanvas(canvas, 'wordCloud.png', resolve);
     });
   }, [isVertical]);

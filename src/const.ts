@@ -1,4 +1,4 @@
-import { PoolType, TLocales, TItemKeys, TPoolType } from 'types';
+import { PoolType, TLocales, TItemKeys } from 'types';
 import isMobile from 'ismobilejs';
 import dayjs from 'dayjs';
 
@@ -7,6 +7,8 @@ import dayjs from 'dayjs';
 export const DEVICE = isMobile(window.navigator);
 
 export const ISMOBILE = DEVICE.any;
+
+export const REPOSITORY_URL = 'https://github.com/gzxu/genshin-gacha-analyzer';
 
 export const SHOW_DATA_ALL_KEY = '总览';
 
@@ -44,7 +46,8 @@ export const DATA_INFO = (window as any).DATA_INFO as {
   [key in TItemKeys]: {
     type: 'weapon' | 'character';
     rarity: number;
+    icon?: string;
   };
 };
 
-export const POOL_TYPES: Array<TPoolType> = ['character', 'weapon', 'permanent', 'novice'];
+export const POOL_TYPES = ['character', 'weapon', 'permanent', 'novice', 'chronicled'] as const;

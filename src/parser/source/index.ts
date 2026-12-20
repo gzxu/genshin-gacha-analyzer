@@ -4,10 +4,10 @@ import fallbackSource from './fallback';
 import uigfJsonSource from './uigf-json';
 import { TJsonSourceConfig, TXlsxSourceConfig } from '../type';
 
-export const xlsxSourceList = [
+export const xlsxSourceList: TXlsxSourceConfig[] = [
   normalZhCnSource,
   paimonMoeSource,
   fallbackSource,
-] as TXlsxSourceConfig[];
+];
 
-export const jsonSourceList = [uigfJsonSource] as TJsonSourceConfig<any>[];
+export const jsonSourceList: TJsonSourceConfig<any>[] = [uigfJsonSource];

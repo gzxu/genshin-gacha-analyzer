@@ -1,6 +1,6 @@
 /** @jsxImportSource @emotion/react */
 import { css } from '@emotion/react';
-import { Tooltip, TooltipProps } from 'antd';
+import { Tooltip } from 'antd';
 import { FONT_FAMILY } from 'const';
 import { useGlobalContext } from 'context/GlobalContext';
 import { FC } from 'react';
@@ -18,9 +18,9 @@ type LinkType = {
 
 const Links: LinkType[] = [
   {
-    title: '可莉特调',
-    link: 'https://genshin.pub/',
-    tip: '一些很好用的原神工具~',
+    title: '上游原始实现',
+    link: 'https://github.com/voderl/genshin-gacha-analyzer',
+    tip: '查看 voderl 的原始项目源码',
   },
 ];
 const EllipsisStyle = css`
@@ -45,7 +45,7 @@ export const FriendLinks: FC<FriendLinksProps> = ({ mode, visible }) => {
       >
         <span>友情链接：</span>
         {Links.reduce((acc, { title, link, tip }, index) => {
-          if (index === 0) acc.push(<Separator />);
+          if (index === 0) acc.push(<Separator key='first' />);
           acc.push(
             <span
               key={title}
@@ -60,7 +60,7 @@ export const FriendLinks: FC<FriendLinksProps> = ({ mode, visible }) => {
               </Tooltip>
             </span>,
           );
-          acc.push(<Separator />);
+          acc.push(<Separator key={`separator-${title}`} />);
           return acc;
         }, [] as any[])}
       </div>
@@ -83,8 +83,8 @@ export const FriendLinks: FC<FriendLinksProps> = ({ mode, visible }) => {
       <span css={EllipsisStyle}>友情链接：</span>
       <ul>
         {Links.map(({ title, link, tip }) => (
-          <li css={EllipsisStyle}>
-            <Tooltip title={tip} placement='right' key={title}>
+          <li key={title} css={EllipsisStyle}>
+            <Tooltip title={tip} placement='right'>
               <a target='_blank' href={link}>
                 {title}
               </a>

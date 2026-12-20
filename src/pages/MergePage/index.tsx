@@ -5,6 +5,7 @@ import { Button, Upload, Alert } from 'antd';
 import { RcFile } from 'antd/lib/upload';
 import UploadOutlined from '@ant-design/icons/UploadOutlined';
 import { FriendLinks } from 'components/FriendLinks';
+import { REPOSITORY_URL } from 'const';
 import { parseExcel, parseJson } from 'parser';
 import { UploadItem, UploadItemProps } from './UploadItem';
 import MergeShow from './MergeShow';
@@ -141,13 +142,9 @@ export const MergePage: FC<MergePageProps> = function ({}) {
           `}
           message={
             <div>
-              此网站是静态网站，你的文件不会被上传到网站后台，具体代码请查看
-              <Button
-                type='link'
-                href='https://github.com/voderl/genshin-gacha-analyzer'
-                target='_blank'
-              >
-                github链接
+              抽卡记录仅在浏览器本地解析，文件不会上传。
+              <Button type='link' href={REPOSITORY_URL} target='_blank' rel='noopener noreferrer'>
+                GitHub 仓库
               </Button>
             </div>
           }

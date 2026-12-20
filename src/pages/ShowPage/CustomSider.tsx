@@ -9,6 +9,7 @@ import UnorderedListOutlined from '@ant-design/icons/UnorderedListOutlined';
 import StarOutlined from '@ant-design/icons/StarOutlined';
 import PieChartOutlined from '@ant-design/icons/PieChartOutlined';
 import { FriendLinks } from 'components/FriendLinks';
+import { REPOSITORY_URL } from 'const';
 
 const { Sider, Header } = Layout;
 
@@ -21,7 +22,7 @@ interface CustomSiderProps {
 const GithubCorner = memo(
   ({ size }: { size: number }) => (
     <RawGithubCorner
-      href='https://github.com/voderl/genshin-gacha-analyzer'
+      href={REPOSITORY_URL}
       target='_blank'
       direction='left'
       bannerColor='#70B7FD'
@@ -48,8 +49,9 @@ const notIsVerticalMenuStyle = css`
 `;
 const CustomSider: FC<CustomSiderProps> = ({ isVertical, onMenuChange, activeMenu }) => {
   const children = [
-    <GithubCorner size={isVertical ? 30 : 60} />,
+    <GithubCorner key='github' size={isVertical ? 30 : 60} />,
     <Menu
+      key='menu'
       mode={isVertical ? 'horizontal' : 'inline'}
       defaultSelectedKeys={[activeMenu]}
       onSelect={onMenuChange}

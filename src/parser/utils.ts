@@ -10,11 +10,7 @@ const NAME_TO_KEY_ALL = merge.apply(null, values(NAME_TO_KEY_LOCALES) as any);
 export function getItemKeyFromName(name: string, locale?: TLocales): string {
   const data = locale && locale in LOCALES_DATA ? NAME_TO_KEY_LOCALES[locale] : NAME_TO_KEY_ALL;
 
-  if (name in data) return data[name];
-
-  console.error('cannot find key', name);
-
-  return '';
+  return Object.hasOwn(data, name) ? data[name] : '';
 }
 
 const queryString = window.location.search;
@@ -24,7 +20,7 @@ if (urlLocale && !(urlLocale in LOCALES_DATA)) {
   message.error('locale should be ' + Object.keys(LOCALES_DATA).join(','), 10);
 }
 
-export function getItemNameByKey(key: string, locale?: TLocales) {
+export function getItemNameByKey(key: string, locale?: TLocales, fallback = 'unknown') {
   const currentLocale: TLocales = locale
     ? locale
     : urlLocale && urlLocale in LOCALES_DATA
@@ -32,9 +28,5 @@ export function getItemNameByKey(key: string, locale?: TLocales) {
     : 'ChineseSimplified';
   const localesData = LOCALES_DATA[currentLocale];
 
-  if (key in localesData) return localesData[key];
-
-  console.error('cannot find key', key);
-
-  return 'unknown';
+  return localesData[key] ?? fallback;
 }

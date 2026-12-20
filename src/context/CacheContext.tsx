@@ -10,7 +10,7 @@ type CacheContextType = {
 
 const createCacheContext = function () {
   const GlobalCache = Object.create(null);
-  if (process.env.NODE_ENV === 'development') (window as any).cache = GlobalCache;
+  if (import.meta.env.DEV) (window as any).cache = GlobalCache;
   const CacheContext = React.createContext<CacheContextType>({
     cache: GlobalCache,
   });

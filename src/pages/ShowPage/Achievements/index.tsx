@@ -1,6 +1,6 @@
 /** @jsxImportSource @emotion/react */
 import { css } from '@emotion/react';
-import { Button, Divider, message } from 'antd';
+import { Button, message } from 'antd';
 import { AchievementCard, AchievementCardProps } from 'components/AchievementCard';
 import { IconButton } from 'components/IconButton';
 import ShareAltOutlined from '@ant-design/icons/ShareAltOutlined';
@@ -8,9 +8,9 @@ import FormOutlined from '@ant-design/icons/FormOutlined';
 import MinusCircleTwoTone from '@ant-design/icons/MinusCircleTwoTone';
 import PlusCircleTwoTone from '@ant-design/icons/PlusCircleTwoTone';
 import CloseOutlined from '@ant-design/icons/CloseOutlined';
-import { FONT_FAMILY_BOLD, FONT_FAMILY, SHOW_DATA_ALL_KEY, ISMOBILE } from 'const';
+import { FONT_FAMILY_BOLD, FONT_FAMILY, ISMOBILE } from 'const';
 import React, { FC, useCallback, useMemo, useState } from 'react';
-import { Data, DataItem, StarCacheType, GachaCacheType, DayCacheType } from 'types';
+import { DataItem, StarCacheType, GachaCacheType, DayCacheType } from 'types';
 import { achievements as achievementsFunc } from './achievements';
 import { renderToCanvas } from './renderToCanvas';
 import { useCacheMemo } from 'context/CacheContext';
@@ -21,24 +21,6 @@ import parseToDate from 'utils/parseToDate';
 import { useGlobalContext } from 'context/GlobalContext';
 
 type AchievementsProps = {};
-
-export const POOLS = {
-  CHARACTER: 0,
-  WEAPON: 1,
-  PERMANENT: 2,
-  NOVICE: 3,
-};
-export const EN_SHEETS = [
-  'Character Event Wish',
-  'Weapon Event Wish',
-  'Permanent Wish',
-  'Novice Wish',
-];
-export const CN_SHEETS = ['角色活动祈愿', '武器活动祈愿', '常驻祈愿', '新手祈愿'];
-function getSheetKey(key: any, sheetNames: string[]) {
-  const isChinese = CN_SHEETS.indexOf(sheetNames[0]) !== -1;
-  return isChinese ? CN_SHEETS[key] : sheetNames[key];
-}
 
 const iconCss = css`
   position: absolute;
@@ -78,49 +60,39 @@ export const Achievements: FC<AchievementsProps> = function () {
   const allAchievements = useCacheMemo(
     () => {
       // 将数据分散到表里面，做一个缓存处理，方便对数据进行筛选
-      const character: StarCacheType = {
-        '5': {},
-        '4': {},
-      };
-      const all: StarCacheType = {
-        '5': {},
-        '4': {},
-        '3': {},
-      };
-      const weapon: StarCacheType = {
-        '5': {},
-        '4': {},
-        '3': {},
-      };
-      const day: DayCacheType = {};
+      const starCache = (): StarCacheType => ({
+        3: Object.create(null),
+        4: Object.create(null),
+        5: Object.create(null),
+      });
+      const character = starCache();
+      const weapon = starCache();
+      const all = starCache();
+      const day: DayCacheType = Object.create(null);
       const gacha: GachaCacheType = {
         10: [],
         1: [],
       };
       const { all: allData, ...pools } = parsedData;
+      const addByStar = (cache: StarCacheType, item: DataItem) => {
+        if (item.rarity === null || !cache[item.rarity]) return;
+        const entries = cache[item.rarity];
+        entries[item.name] ??= { data: [] };
+        entries[item.name].data.push(item);
+      };
       const walk = (item: DataItem) => {
-        let cache = item.type === 'character' ? character : weapon;
-        if (item.name in all[item.rarity]) all[item.rarity][item.name].data.push(item);
-        else {
-          all[item.rarity][item.name] = {
-            data: [item],
-          };
-        }
         const currentDay = item.time.slice(0, 10);
-        if (currentDay in day) {
-          day[currentDay].data.push(item);
-        } else {
-          day[currentDay] = { data: [item] };
-        }
-        if (!(item.name in cache[item.rarity])) {
-          cache[item.rarity][item.name] = {
-            data: [item],
-          };
-        } else cache[item.rarity][item.name].data.push(item);
+        day[currentDay] ??= { data: [] };
+        day[currentDay].data.push(item);
+        addByStar(all, item);
+        if (item.type === 'character') addByStar(character, item);
+        if (item.type === 'weapon') addByStar(weapon, item);
       };
       for (let i = 0, len = allData.length; i < len; ) {
         const current = allData[i];
-        if (i < len - 1 && allData[i + 1].date === current.date) {
+        // 仅在同池、同一时间的记录足够十条时归为十连。
+        const tenth = allData[i + 9];
+        if (tenth?.date === current.date && tenth.poolType === current.poolType) {
           const temp = allData.slice(i, i + 10);
           temp.forEach(walk);
           gacha[10].push({
@@ -142,7 +114,7 @@ export const Achievements: FC<AchievementsProps> = function () {
         day,
         pools,
       };
-      if (process.env.NODE_ENV === 'development') console.log(info);
+      if (import.meta.env.DEV) console.log(info);
       const isDate = (str: string) => parseToDate(str).toString() !== 'Invalid Date';
       const result = achievementsFunc
         .map((func) => func(info))
@@ -230,11 +202,6 @@ export const Achievements: FC<AchievementsProps> = function () {
       >
         生成图片
       </Button>
-      <Divider>
-        <a href='https://github.com/voderl/genshin-gacha-analyzer/issues' target='_blank'>
-          更多成就开发中，欢迎前往issue提出你的建议...
-        </a>
-      </Divider>
       <FriendLinks mode='bottom' />
     </div>
   );

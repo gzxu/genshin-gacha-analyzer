@@ -9,7 +9,6 @@ import { UploadItem, UploadItemProps } from '../UploadItem';
 import mergeData from './mergeData';
 import downloadExcel from './downloadExcel';
 import { useGlobalContext } from 'context/GlobalContext';
-import { compressToHash } from 'utils/compress';
 import { TParsedData } from 'types';
 import { clearGlobalCache } from 'context/CacheContext';
 
@@ -46,23 +45,22 @@ const MergeShow: FC<MergeShowProps> = function ({ values }) {
     }
     setSuccessData(info);
   }, [values]);
-  const hanldeDownload = useCallback(() => {
-    if (!successData) return;
+  const handleDownload = useCallback(async () => {
+    if (!successData?.data) return;
     setDownloading(true);
-    downloadExcel(successData.data).then(
-      () => setDownloading(false),
-      (e) => {
-        message.error(e.message);
-        console.error(e);
-        setDownloading(false);
-      },
-    );
+    try {
+      await downloadExcel(successData.data);
+    } catch (error) {
+      message.error('Excel 导出失败，请保留原文件并重试。');
+      console.error(error);
+    } finally {
+      setDownloading(false);
+    }
   }, [successData]);
   const handleGoToAnalyzer = useCallback(() => {
     if (!successData) return;
     clearGlobalCache();
     updateParsedData(successData.data);
-    compressToHash(successData.data);
     updatePage('show');
   }, [successData]);
   if (values.length === 0) return <></>;
@@ -76,7 +74,7 @@ const MergeShow: FC<MergeShowProps> = function ({ values }) {
           <UploadItem {...successData} />
           <div css={ButtonWrapperStyle}>
             <Button
-              onClick={hanldeDownload}
+              onClick={handleDownload}
               type='primary'
               loading={downloading}
               icon={<DownloadOutlined />}

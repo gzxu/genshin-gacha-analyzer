@@ -1,5 +1,4 @@
 /** @jsxImportSource @emotion/react */
-import { css } from '@emotion/react';
 import { DataItem } from 'types';
 import * as echarts from 'echarts/core';
 import { TitleComponent, TooltipComponent, LegendComponent } from 'echarts/components';
@@ -308,44 +307,6 @@ const renderTextContent = (
     },
   };
 };
-// 绘制尾部链接
-export function drawEndLine(ctx: CanvasRenderingContext2D) {
-  const LINE_PADDING = 20;
-  const {
-    width: fontWidth,
-    height,
-    draw: drawLink,
-  } = drawText(ctx, {
-    text: 'https://genshin.voderl.cn/',
-    letterSpace: 1,
-    setup(ctx) {
-      ctx.font = getFont(13);
-      ctx.fillStyle = '#988b81';
-      ctx.textBaseline = 'middle';
-    },
-  });
-  const HEIGHT = 20;
-  return {
-    height: HEIGHT,
-    draw(x: number, y: number, width: number) {
-      ctx.strokeStyle = '#e0d6cb';
-      ctx.lineCap = 'round';
-      ctx.lineWidth = 2;
-      const centerY = y + HEIGHT / 2;
-      ctx.beginPath();
-      ctx.moveTo(x + LINE_PADDING, centerY);
-      ctx.lineTo(x + width / 2 - fontWidth / 2 - LINE_PADDING, centerY);
-      ctx.closePath();
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(x + width / 2 + fontWidth / 2 + LINE_PADDING, centerY);
-      ctx.lineTo(x + width - LINE_PADDING, centerY);
-      ctx.closePath();
-      ctx.stroke();
-      drawLink(x + width / 2 - fontWidth / 2, centerY);
-    },
-  };
-}
 
 export function renderToCanvas(
   infoList: Info[],
@@ -388,7 +349,7 @@ export function renderToCanvas(
     TOP: 10,
     LEFT: 10,
     RIGHT: 10,
-    BOTTOM: 0,
+    BOTTOM: 10,
   };
   const loc = {
     x: PADDING.LEFT,
@@ -441,16 +402,13 @@ export function renderToCanvas(
       loc.y = maxHeight;
     } else loc.x += WIDTH;
   });
-  const { height: endLineHeight, draw: drawEndLink } = drawEndLine(ctx);
   const canvasWidth = loc.x + PADDING.RIGHT + (isVertical ? WIDTH : 0);
-  const canvasHeight = maxHeight + endLineHeight + PADDING.TOP + PADDING.BOTTOM;
+  const canvasHeight = maxHeight + PADDING.TOP + PADDING.BOTTOM;
   canvas.width = canvasWidth;
   canvas.height = canvasHeight;
   ctx.fillStyle = '#fff'; // #f9f9f9
   ctx.fillRect(0, 0, canvasWidth, canvasHeight);
   draws.forEach((draw) => draw());
-  const endLineWidth = WIDTH;
-  drawEndLink((canvasWidth - endLineWidth) / 2, canvasHeight - endLineHeight, endLineWidth);
   callback(canvas, ctx);
 
   // destroy

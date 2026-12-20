@@ -6,8 +6,8 @@ import InboxOutlined from '@ant-design/icons/InboxOutlined';
 import { RcFile } from 'antd/lib/upload';
 import { useGlobalContext } from 'context/GlobalContext';
 import { FriendLinks } from 'components/FriendLinks';
+import { REPOSITORY_URL } from 'const';
 import { parseExcel, parseJson } from 'parser/index';
-import { compressToHash } from 'utils/compress';
 import { i18n } from 'utils/i18n';
 import { clearGlobalCache } from 'context/CacheContext';
 
@@ -46,7 +46,6 @@ export const LoadPage: FC<LoadPageProps> = function ({ onLoad }) {
           const parsedData = parseJson(data);
           clearGlobalCache();
           updateParsedData(parsedData);
-          compressToHash(parsedData);
           updatePage('show');
         })
         .catch(handleError);
@@ -58,7 +57,6 @@ export const LoadPage: FC<LoadPageProps> = function ({ onLoad }) {
             .then((parsedData) => {
               clearGlobalCache();
               updateParsedData(parsedData);
-              compressToHash(parsedData);
               updatePage('show');
             })
             .catch(handleError);
@@ -89,20 +87,9 @@ export const LoadPage: FC<LoadPageProps> = function ({ onLoad }) {
       >
         <Alert
           message={
-            <>
-              <div>
-                不知道如何获取抽卡记录导出文件？
-                <a href='https://voderl.cn/js/genshin/' target='_blank'>
-                  <Button type='link'>请点击这里</Button>
-                </a>
-              </div>
-              <div>
-                合并多个抽卡记录文件
-                <Button type='link' onClick={handleGoToMergePage}>
-                  请点击这里
-                </Button>
-              </div>
-            </>
+            <Button type='link' onClick={handleGoToMergePage}>
+              合并多个抽卡记录文件
+            </Button>
           }
           type='info'
           showIcon={false}
@@ -123,9 +110,13 @@ export const LoadPage: FC<LoadPageProps> = function ({ onLoad }) {
         `}
       >
         {errorMessage && <Alert message={errorMessage} type='error' />}
-        <p className='ant-upload-drag-icon'>
-          {loading ? <Spin tip={i18n`数据正在解析中...`} /> : <InboxOutlined />}
-        </p>
+        {loading ? (
+          <Spin tip={i18n`数据正在解析中...`} />
+        ) : (
+          <p className='ant-upload-drag-icon'>
+            <InboxOutlined />
+          </p>
+        )}
         <p className='ant-upload-text'>点击选择抽卡记录导出文件或将文件拖拽到此区域</p>
         <p className='ant-upload-text'>( 注：文件的后缀应为 .xlsx 或 .json )</p>
       </Dragger>
@@ -137,13 +128,9 @@ export const LoadPage: FC<LoadPageProps> = function ({ onLoad }) {
         `}
         message={
           <div>
-            此网站是静态网站，你的文件不会被上传到网站后台，具体代码请查看
-            <Button
-              type='link'
-              href='https://github.com/voderl/genshin-gacha-analyzer'
-              target='_blank'
-            >
-              github链接
+            抽卡记录仅在浏览器内存中解析，文件不会上传。刷新页面后需重新导入。
+            <Button type='link' href={REPOSITORY_URL} target='_blank' rel='noopener noreferrer'>
+              GitHub 仓库
             </Button>
           </div>
         }

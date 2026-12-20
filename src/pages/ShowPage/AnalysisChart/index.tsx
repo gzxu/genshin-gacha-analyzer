@@ -14,7 +14,7 @@ import { FriendLinks } from 'components/FriendLinks';
 import WordCloudCharts from './WordCloudCharts';
 import renderPngTip from 'utils/renderPngTip';
 import downloadCanvas from 'utils/downloadCanvas';
-import { BackAndCopy } from 'components/BackAndCopy';
+import { DataActions } from 'components/DataActions';
 
 interface AnalysisChartProps {}
 
@@ -39,7 +39,7 @@ export const AnalysisChart: FC<AnalysisChartProps> = ({}) => {
   }, [isVertical]);
   return (
     <div>
-      <BackAndCopy />
+      <DataActions />
       <Divider>
         <span>
           此页面参考自：

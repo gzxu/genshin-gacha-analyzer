@@ -35,7 +35,10 @@ const tabOptions = POOL_TYPES.map((value) => ({
 } as any);
 
 export const ShowData: FC<ShowDataProps> = function () {
-  const [activeKey, setActiveKey] = useState<TPoolType | 'all'>(POOL_TYPES[0]);
+  const { parsedData } = useGlobalContext();
+  const [activeKey, setActiveKey] = useState<TPoolType | 'all'>(
+    () => POOL_TYPES.find((key) => parsedData[key].length > 0) ?? 'all',
+  );
 
   const isWidthEnough = useIsClientWidthMoreThan(600);
 
@@ -54,7 +57,6 @@ export const ShowData: FC<ShowDataProps> = function () {
       current: filter,
     });
   }, []);
-  const { parsedData } = useGlobalContext();
 
   const data = useMemo(() => {
     const data = parsedData[activeKey];

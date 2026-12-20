@@ -1,7 +1,9 @@
-import { flatten, sortBy, mapValues, toPairs } from 'lodash';
+import { mapValues, sortBy } from 'lodash';
 import dayjs from 'dayjs';
 import { DATA_INFO, POOL_TYPES } from 'const';
 import { i18n } from 'utils/i18n';
+import { getItemKeyFromName } from './utils';
+import { groupSheets } from './source/sheets';
 import {
   TParsedItem,
   TXlsxSourceConfig,
@@ -9,112 +11,104 @@ import {
   TParsedData,
   TJsonSourceConfig,
   TItem,
+  TPoolType,
 } from './type';
 
-function parseItem(
-  item: any,
-  parser: TXlsxSourceConfig,
-  currentSheet: TSheets[number],
-): TParsedItem | false {
-  if (typeof item !== 'object') return false;
-  const parsed = parser.parseItem(item, currentSheet);
-  if (typeof parsed !== 'object') return false;
-
-  const { key, name, time } = parsed;
-  if (!(key in DATA_INFO)) {
-    throw new Error(`cannot parse item ${name}, key ${key}`);
+function parseType(value: string | undefined): TParsedItem['type'] {
+  if (typeof value !== 'string') return 'unknown';
+  switch (value.trim().toLowerCase()) {
+    case '角色':
+    case 'character':
+    case 'キャラクター':
+      return 'character';
+    case '武器':
+    case 'weapon':
+      return 'weapon';
+    default:
+      return 'unknown';
   }
+}
+
+function parseRarity(value: TItem['rarity']) {
+  const rarity = Number(value);
+  return [3, 4, 5].includes(rarity) ? rarity : null;
+}
+
+function parseWishId(value: TItem['id']) {
+  if (typeof value === 'number') {
+    return Number.isSafeInteger(value) && value > 0 ? String(value) : undefined;
+  }
+  const id = typeof value === 'string' ? value.trim() : '';
+  return /^[1-9]\d*$/.test(id) ? id : undefined;
+}
+
+function parseItem(item: TItem, poolType: TPoolType): TParsedItem | null {
+  const { name, time } = item;
+  if (typeof name !== 'string' || !name.trim() || typeof time !== 'string' || !time) return null;
+  const date = +dayjs(time);
+  if (!Number.isFinite(date)) return null;
+
+  const key = getItemKeyFromName(name);
   const info = DATA_INFO[key];
+  const type = info?.type ?? parseType(item.type);
   return {
-    key,
+    id: parseWishId(item.id),
+    key: info ? key : `unknown:${type}:${name}`,
     name,
     time,
-    date: +dayjs(parsed.time),
-    rarity: info.rarity,
-    type: info.type,
-  } as TParsedItem;
+    date,
+    type,
+    rarity: info?.rarity ?? parseRarity(item.rarity),
+    poolType,
+    pity: 0,
+    total: 0,
+  };
 }
 
 export function formatParsedData(parsedData: Omit<TParsedData, 'all'>): TParsedData {
   POOL_TYPES.forEach((key) => {
-    const data = parsedData[key] || [];
-
+    // 单文件和跨文件合并共用排序。长 ID 按位数、字典序比较，缺少 ID 时保留原顺序。
+    parsedData[key] = sortBy(parsedData[key], [
+      (item) => item.date,
+      (item) => item.id?.length ?? 0,
+      (item) => item.id ?? '',
+    ]);
     let pity = 1;
-
-    data.forEach((item) => {
-      item.poolType = key as keyof typeof parsedData;
+    parsedData[key].forEach((item) => {
       item.pity = pity++;
       if (item.rarity === 5) pity = 1;
     });
   });
 
-  const allData = sortBy(flatten(Object.values(parsedData)), 'date');
-
-  allData.forEach((item, index) => {
+  const all = sortBy(POOL_TYPES.flatMap((key) => parsedData[key]), 'date');
+  all.forEach((item, index) => {
     item.total = index + 1;
   });
 
-  return {
-    ...parsedData,
-    all: allData,
-  };
+  return { ...parsedData, all };
 }
 
-export function parseSheets(rawSheets: TSheets, parsers: TXlsxSourceConfig[]) {
-  const currentParser = parsers.find((parser) => parser.isCurrentSource(rawSheets));
-
-  if (!currentParser) return i18n`没有在该文件中发现可以解析的内容`;
-  console.log('current parser: ', currentParser.name);
-
-  const sheets = currentParser.tranformSheets ? currentParser.tranformSheets(rawSheets) : rawSheets;
-
-  const sheetNames = sheets.map((sheet) => sheet.name);
-
-  const parsedSheets = currentParser.parseSheet(sheetNames, sheets);
-
-  function parseSheet(sheetName: string) {
-    const currentSheet = sheets.find((sheet) => sheet.name === sheetName);
-    if (!currentSheet) return [];
-    return currentSheet.data.map((item) => parseItem(item, currentParser!, currentSheet));
+function parsePools(pools: Record<TPoolType, TItem[]>) {
+  const parsed = {} as Omit<TParsedData, 'all'>;
+  for (const key of POOL_TYPES) {
+    parsed[key] = pools[key].map((item) => parseItem(item, key)).filter((item) => item !== null);
   }
-
-  const parsedData = mapValues(parsedSheets, (sheets) => {
-    const data = Array.isArray(sheets) ? flatten(sheets.map(parseSheet)) : parseSheet(sheets);
-
-    return sortBy(data.filter((item) => !!item) as TParsedItem[], 'date');
-  });
-
-  return formatParsedData(parsedData);
+  if (!POOL_TYPES.some((key) => parsed[key].length)) return i18n`没有在该文件中发现可以解析的内容`;
+  return formatParsedData(parsed);
 }
 
-function baseParseItem(item: TItem) {
-  const { key, name, time } = item;
-  if (!(key in DATA_INFO)) {
-    throw new Error(`cannot parse item ${name}, key ${key}`);
-  }
-  const info = DATA_INFO[key];
-  return {
-    key,
-    name,
-    time,
-    date: +dayjs(item.time),
-    rarity: info.rarity,
-    type: info.type,
-  } as TParsedItem;
+export function parseSheets(sheets: TSheets, parsers: TXlsxSourceConfig[]) {
+  const pools = mapValues(groupSheets(sheets), (group) =>
+    group.flatMap((sheet) => {
+      const parser = parsers.find((source) => source.isCurrentSource(sheet));
+      return parser ? sheet.data.map((row) => parser.parseItem(row, sheet)) : [];
+    }),
+  );
+  return parsePools(pools);
 }
 
-export function baseParseJson(data: any, parsers: TJsonSourceConfig<any>[]) {
-  const currentParser = parsers.find((parser) => parser.isCurrentSource(data));
-
-  if (!currentParser) return i18n`没有在该文件中发现可以解析的内容`;
-  console.log('current parser: ', currentParser.name);
-
-  const parsedData = mapValues(currentParser.parseData(data), (list) => {
-    return sortBy(
-      list.map((item) => baseParseItem(item)),
-      'date',
-    );
-  });
-
-  return formatParsedData(parsedData);
+export function baseParseJson(data: unknown, parsers: TJsonSourceConfig<any>[]) {
+  const parser = parsers.find((parser) => parser.isCurrentSource(data));
+  if (!parser) return i18n`没有在该文件中发现可以解析的内容`;
+  return parsePools(parser.parseData(data));
 }

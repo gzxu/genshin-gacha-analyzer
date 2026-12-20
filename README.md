@@ -1,62 +1,75 @@
-# Genshin Wish Analyzer | 原神抽卡记录分析工具
+# 原神祈愿分析
 
 中文 | [English](./docs/README_EN.md)
 
-## Demo
-[Demo 点击前往](https://genshin.voderl.cn/#=Nn76tHK~f4mENVDRCxCg6TXdXqdUc5sOOMtsENKCoQlio2YT6lUK2qJvH811r21Ja7GdCEGLUu52bkhPmJzKWbkLB6YI5rFzNWniO7xx7YpbuJRbjzcWpPJm31WtcVHbZOl8Xx7thl97KPgrlZuKDorp5GSVZ6jxDoSc6FyILedBa2fiNTlQmnyI5S~WSEk7a3xpZd8DrZvO889y08Qnk4HOkplTEGUYpCSUg428JfPKOWtzJV1ROKsnHp1VfISKErUpjm1qZH8QbkIurg7Fn7bMqkg7TEKP0KN9oS4yldQUeopH0lmDYvUwatZUr7W5yy~cNX3TIOc7VJdtNcNO~7OnIic6bxs0bjAteOUoiDrNju5YW4UD6q33UZZDm1TYsUZx8u=ZSmMysHKWf0kQZyG8eO~~nxJ6z1bC9VUaPSyNPKjF4bDGJ56pTWp9R=TJMUpPNZ=1xg6USkdhqXQiyf3WIT1LBHky56oHn2PhfKKEyCesKHlDJLyU=g7l8xwwkJ1DWRWa7Wilh0Mk2OklbRJ~niP6OaVuMkpq=JRYpCTDqkl1JFLi4A1D61NsXXkFG1RdCnGbVQFEkbtVCg=j6erOZNoSLoMtSIkqhJUqpKmW=2ti8xr2oyiObdSFtBjQmoNq26TquiknhDylHt2fqgv2=Zc2LalmNqrJWxGTFJPZ=zD89MttqXh5QJeC6pq6~RrqicxzIPWK3UjoqljVebfHecZjVY5kGqZi~bzcqhJPFdt9Ep3zYw2RvrMZeiG=dLDnFsCE:MaZ1Wmcr4mWuMTMduqS3iMrRLnrFjZuXMcxrTQ5u~4QhbN8Mu~Me~8epFlvWc4rRXDoB3CmYHj580517780xVL4hvcZZmncSlOELQmrQxPdc2IXa0rC1anoa662cW4jKl55ywhQze=ADM2oTJuFZVjBvorzUOctR0nad8CEOXTlpS1DcoJsnbW3CuIXalsxjPEo2vh1xhN88Y6dab918uM~es995nfrLTjTHju1zh4dlOUN43yRxinWkZblfTJXV4wgrrmvGe=eCT3yUqUhjdTLjjXHLnya2Z45q94p8lxvvrnvT106im2jOim64nfOuKfmXm2GeHfc533kWe2~3UxyffjHLimWveR8SoctBDMOVsWxo7nPLbpk~O8lsfN5G2MqQheGGJZ7nw53nzxxwywx56pz2PWJdnipdceVT4Fnnlxhltyfgr4c9Hb5o3eFKUyz5dmOZZhZ3Y~EqXhK8XVm9x1GNrymWnWfenm1q06zKMJ0s1SY3602LTDDDvab61080P51plcjGme2JaH6886md9u~NN99=LmOeM4WR9N=N~MMOLmWPG~eGWOVwubuB973O~O=eWO3V4nEaxtXR86XZUrE7jHNONd8nGEqK5y8hJ~Z88OdCnzPvzl1rULzPM~~uG3mhaY9Z5a0Os9vMtD5eV~vIizxmNbmaaozvSMBpWUly02nx27wyO3nLiteUpvutnGsdOC67O2vY1eW97zn3WLzO~GE3jnudzqLlbwzvfW0g05fMIa25EtcdtPOJc7qG5wvJPW20pR1SJGdNe9tMec7fE~fG~2=MTdVw3m2D4SfBtTdc3hF8Jb74Zba8y~GW2uGWWG5c7eHvgXPmuG9EF:1)
+导入原神祈愿记录，按卡池查看抽数、五星出货记录和当前保底进度。你还可以筛选原始记录，查看时间轴，把分析图、词云和成就表保存为图片。
 
-![charts](./docs/charts.png)
+## 使用方法
 
-![wordcloud](./docs/wordcloud.png) 
+1. 在首页选择或拖入一个 `.xlsx` 或 `.json` 文件。导入后会自动打开分析图。
+2. 如果记录分散在多个文件中，点击「合并多个抽卡记录文件」，导入文件后点击「合并生成新文件」。合并结果可以直接分析，也可以导出为 Excel。
+3. 在「成就表」中点击「生成图片」即可保存成就。电脑端还可以先点击「编辑成就」，隐藏不想展示的条目。
 
-![achievements](./docs/achievements.png)  
+**请保留原始文件。** 祈愿记录只在浏览器内存中解析，文件不会上传。刷新页面后需要重新导入。
 
-![timeline](./docs/timeline.png)  
+## 支持的文件格式
 
-## 如何获取xlsx文件？
+- **Excel（`.xlsx`）** 支持常见的中文祈愿记录表和 [Paimon.moe](https://paimon.moe/) 导出表。可参考 [Paimon.moe 解析代码](./src/parser/source/paimon-moe.ts)。
+- **JSON（`.json`）** 支持在顶层 `list` 数组中保存祈愿记录的 [UIGF 文件](https://github.com/DGP-Studio/Snap.Genshin/wiki/StandardFormat)。详见 [JSON 解析代码](./src/parser/source/uigf-json.ts)。
 
-### 安卓端导出
-请看B站链接：https://www.bilibili.com/video/BV1nf4y1x7y7/  
-(部分型号安卓手机可能暂不支持)
-### PC端导出：
-* sunfkny的抽卡记录导出工具   
-github链接：https://github.com/sunfkny/genshin-gacha-export  
-* lvlvl的electron版抽卡记录导出工具，导出数据后选择导出Excel  
-github链接：https://github.com/biuuu/genshin-wish-export
+支持集录祈愿（500）。未收录的角色和武器保留原名，按文件中的类别和星级统计，不显示图标。
 
-### 其他导出途径
-其他导出途径的文件可能暂不支持解析，可以添加对应 xlsx 格式的解析方法。  
-示例：[paimon.moe excel 文件解析](./src/parser/source/paimon-moe.ts)
+合并时请使用同一账号的记录。各卡池优先按祈愿 ID 去重，导出的 Excel 会将 ID 保存为文本。缺少 ID 时，按时间和物品匹配，保留各文件中最多的重复次数。这种情况下无法精确区分同一秒内的同名记录。
 
-目前已支持 [uigf 规范](https://github.com/DGP-Studio/Snap.Genshin/wiki/StandardFormat) 的 json 文件导入   
-示例：[uigf json 文件解析](./src/parser//source/uigf-json.ts)
+还没有记录文件时，电脑端可参考 [genshin-gacha-export](https://github.com/sunfkny/genshin-gacha-export) 或 [genshin-wish-export](https://github.com/biuuu/genshin-wish-export)。安卓端可参考 [B 站导出教程](https://www.bilibili.com/video/BV1nf4y1x7y7/)，部分机型可能不支持。
 
-## 网址
-以下网址文件均为此项目代码自动打包部署
-### genshin.voderl.cn(推荐)
-https://genshin.voderl.cn
-### vercel静态网页托管
-https://genshin-gacha-analyzer.vercel.app/
-### github pages
-https://voderl.github.io/genshin-gacha-analyzer/
+## 示例截图
 
-## bug & 建议
-* 欢迎在[issue](https://github.com/voderl/genshin-gacha-analyzer/issues)中提出
-* 也可以加QQ群：853150041 反馈
+![各卡池的抽数、星级分布与五星历史记录](./docs/charts.png)
 
-你的建议非常重要，谢谢你的反馈~
+![角色与武器词云](./docs/wordcloud.png)
 
-## TODO:
-1. 更多祈愿历史记录文件格式的支持。
-2. 增加更多的成就，如果你对成就有建议可以在[issue](https://github.com/voderl/genshin-gacha-analyzer/issues)中提出。
-3. 国际化
+![祈愿成就表](./docs/achievements.png)
 
-## Available Scripts
+![每日祈愿次数时间轴](./docs/timeline.png)
 
-In the project directory, you can run:
-### `yarn`
-Install
+## 本地开发
 
-### `yarn start`
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+使用 [Node.js 24](https://nodejs.org/) 和 Yarn 1.22.22。使用 nvm 时，在仓库根目录运行 `nvm use` 即可切换到 [.nvmrc](.nvmrc) 指定的版本。
+
+```bash
+corepack enable
+yarn install --frozen-lockfile
+yarn start
+```
+
+打开 [localhost:3000](http://localhost:3000)。开发和构建命令会自动生成 WOFF2 字体。
+
+| 命令 | 用途 |
+| --- | --- |
+| `yarn typecheck` | 运行 TypeScript 类型检查 |
+| `yarn build` | 通过类型检查后使用 Vite 生成静态文件到 `build/` |
+| `yarn preview` | 在 [localhost:4173](http://localhost:4173) 预览已构建的网站 |
+| `yarn test` | 用 Chromium 在仓库子路径下测试已构建的网站 |
+
+运行测试前先执行 `yarn build`。首次运行还需执行 `yarn playwright install chromium --only-shell`。测试会启动自己的预览服务器，请先关闭占用 4173 端口的进程。
+
+## 更新角色与卡池
+
+编辑 [public/pools.js](public/pools.js)，更新卡池记录。需要新角色时同步更新 `genshin-db`。运行 `yarn generateData` 后检查并提交生成的 [public/pools-v2.js](public/pools-v2.js)。
+
+页面从本站加载卡池脚本，从米哈游图片服务加载角色和武器图标，从 GitHub 加载 gzxu 的头像作为网站图标。
+
+## 发布到 GitHub Pages
+
+1. 在仓库的 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。
+2. 将代码推送到 `main`，或在 **Actions → Build and deploy to GitHub Pages → Run workflow** 选择 `main` 手动运行。
+3. 在工作流的 `deploy` 任务中查看发布地址。此仓库的默认地址为 `https://gzxu.github.io/genshin-gacha-analyzer/`。
+
+[工作流](.github/workflows/main.yml) 会对发往 `main` 的 Pull Request 执行构建和浏览器测试。只有 `main` 分支的推送或手动运行才会发布构建产物，无需维护 `gh-pages` 分支。详见 [GitHub Pages 自定义工作流文档](https://docs.github.com/zh/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)。
+
+## 后续计划
+
+- 支持更多祈愿记录文件格式。
+- 增加更多祈愿成就。
+- 完善多语言支持。

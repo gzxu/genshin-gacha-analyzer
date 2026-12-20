@@ -1,4 +1,4 @@
-const database = require('genshin-db/src/min/data.min.json').data;
+const { data: database, image } = require('genshin-db/src/min/data.min.json');
 const _ = require('lodash');
 const fs = require('fs');
 const path = require('path');
@@ -107,13 +107,15 @@ function generatePoolsV2() {
   );
 
   const dataInfo = _.merge(
-    _.mapValues(characters, (character) => ({
+    _.mapValues(characters, (character, key) => ({
       type: 'character',
       rarity: parseInt(character.rarity),
+      icon: image.characters[key]?.mihoyo_icon,
     })),
-    _.mapValues(weapons, (weapon) => ({
+    _.mapValues(weapons, (weapon, key) => ({
       type: 'weapon',
       rarity: parseInt(weapon.rarity),
+      icon: image.weapons[key]?.mihoyo_icon || image.weapons[key]?.mihoyo_awakenIcon,
     })),
   );
 

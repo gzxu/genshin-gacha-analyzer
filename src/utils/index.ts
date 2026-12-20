@@ -1,3 +1,4 @@
+import { DATA_INFO } from "const";
 import { DataItem, TPoolType } from "types";
 import { i18n } from "./i18n";
 
@@ -12,13 +13,19 @@ export function getPoolName(poolType: TPoolType) {
     weapon: i18n`武器活动祈愿`,
     permanent: i18n`常驻祈愿`,
     novice: i18n`新手祈愿`,
+    chronicled: i18n`集录祈愿`,
   };
   return nameMap[poolType];
 }
 
+export function getItemTypeName(type: DataItem['type']) {
+  if (type === 'weapon') return i18n`武器`;
+  if (type === 'character') return i18n`角色`;
+  return i18n`未知`;
+}
+
 export function getItemImageSrc(key: string) {
-  // return `./images/${key}.png`;
-  return `https://genshin.voderl.cn/images256/${key}.png`;
+  return DATA_INFO[key]?.icon || "";
 }
 
 function drawRoundRectPath(

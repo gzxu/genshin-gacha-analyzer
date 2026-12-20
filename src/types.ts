@@ -2,8 +2,6 @@ import { TParsedData, TParsedItem } from 'parser/type';
 
 export * from 'parser/type';
 
-export type TPoolType = keyof Omit<TParsedData, 'all'>;
-
 export type Ref<T> = {
   current: T;
 };
@@ -37,12 +35,7 @@ export type Source = {
   gacha: GachaCacheType;
   data: Data;
   day: DayCacheType;
-  pools: {
-    character: DataItem[];
-    weapon: DataItem[];
-    novice: DataItem[];
-    permanent: DataItem[];
-  };
+  pools: Omit<TParsedData, 'all'>;
 };
 export type PoolType = {
   from: number;
