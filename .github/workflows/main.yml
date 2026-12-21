@@ -24,8 +24,21 @@ jobs:
       - run: corepack enable
       - run: yarn install --frozen-lockfile
       - run: yarn build
+      - uses: actions/cache@v5
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: .cache/icons
+          key: item-icons-v1-${{ hashFiles('build/pools-v2.js') }}
+          restore-keys: item-icons-v1-
+      - run: yarn downloadIcons
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+      - name: Prepare icons from a local PNG for checks without deployment
+        if: github.ref != 'refs/heads/main' || github.event_name == 'pull_request'
+        run: node tests/prepareIcons.js
       - run: yarn playwright install --with-deps chromium --only-shell
       - run: yarn test
+        env:
+          EXPECT_LOCAL_ICONS: '1'
       - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:

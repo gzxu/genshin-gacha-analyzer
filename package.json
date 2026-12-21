@@ -14,7 +14,8 @@
     "build:no-source-map": "yarn build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "test": "playwright test",
+    "test": "node --test scripts/downloadIcons.test.js && playwright test",
+    "downloadIcons": "node scripts/downloadIcons.js",
     "compressFont": "node scripts/compressFont.js",
     "generateData": "node scripts/generateData.js",
     "updateCharacterIcons": "node scripts/updateCharacterIcons.js && yarn generateData",
@@ -47,6 +48,7 @@
     "@types/react-dom": "^17.0.26",
     "@vitejs/plugin-react": "^6.3.1",
     "genshin-db": "^5.2.17",
+    "pngjs": "^7.0.0",
     "subset-font": "^2.10.0",
     "typescript": "^7.1.2",
     "vite": "^8.4.4"

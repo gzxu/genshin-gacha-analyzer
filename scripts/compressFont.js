@@ -4,7 +4,8 @@ const subsetFont = require('subset-font');
 // 保留页面文字、卡池名称和常用符号，避免把完整的中文字体打进静态站点。
 async function compressFonts() {
   const chars = new Set();
-  for (const file of fs.globSync(['src/**/*.{ts,tsx}', 'public/pools-v2.js', 'index.html'])) {
+  const inputs = ['src/**/*.{ts,tsx}', 'public/pools-v2.js', '*.html', 'assets/excel-from-gacha.js'];
+  for (const file of fs.globSync(inputs)) {
     const source = fs.readFileSync(file, 'utf8').replace(/\\u([\da-f]{4})/gi, (_, code) =>
       String.fromCharCode(parseInt(code, 16)),
     );

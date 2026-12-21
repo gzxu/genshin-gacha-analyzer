@@ -1,143 +1,314 @@
 /** @jsxImportSource @emotion/react */
 import { css } from '@emotion/react';
-import { FC, useCallback, useState } from 'react';
-import { Button, Upload, Alert, Spin } from 'antd';
+import { useMemo, useRef, useState } from 'react';
+import { Alert, Button, message, Spin } from 'antd';
+import DeleteOutlined from '@ant-design/icons/DeleteOutlined';
+import DownloadOutlined from '@ant-design/icons/DownloadOutlined';
 import InboxOutlined from '@ant-design/icons/InboxOutlined';
-import { RcFile } from 'antd/lib/upload';
+import PieChartOutlined from '@ant-design/icons/PieChartOutlined';
+import QuestionCircleOutlined from '@ant-design/icons/QuestionCircleOutlined';
+import dayjs from 'dayjs';
 import { useGlobalContext } from 'context/GlobalContext';
+import { clearGlobalCache } from 'context/CacheContext';
 import { FriendLinks } from 'components/FriendLinks';
 import { REPOSITORY_URL } from 'const';
-import { parseExcel, parseJson } from 'parser/index';
-import { i18n } from 'utils/i18n';
-import { clearGlobalCache } from 'context/CacheContext';
+import { parseExcel, parseJson } from 'parser';
+import mergeData from 'parser/mergeData';
+import { TParsedData } from 'types';
+import downloadExcel from 'utils/downloadExcel';
 
-const { Dragger } = Upload;
-type LoadPageProps = {
-  onLoad?: () => void;
-};
+type ParsedFile =
+  | { name: string; status: 'success'; data: TParsedData }
+  | { name: string; status: 'error'; error: string };
+type FileEntry = ParsedFile | { name: string; status: 'pending' };
 
-export const LoadPage: FC<LoadPageProps> = function ({ onLoad }) {
-  const [loading, setLoading] = useState<Boolean>(false);
-  const [errorMessage, setErrorMessage] = useState<String | null>(null);
-  const { updateParsedData, updatePage } = useGlobalContext();
-  const handleUpload = useCallback((file: RcFile) => {
-    const isXlsx = file.name.endsWith('.xlsx');
-    const isJson = file.name.endsWith('.json');
-    if (!isXlsx && !isJson) {
-      setErrorMessage('文件类型错误，请上传 xlsx 文件或 json 文件');
-      return false;
-    }
+async function parseFile(file: File): Promise<ParsedFile> {
+  const { name } = file;
+  try {
+    if (/\.xlsx$/i.test(name))
+      return { name, status: 'success', data: await parseExcel(await file.arrayBuffer()) };
+    if (/\.json$/i.test(name))
+      return { name, status: 'success', data: parseJson(JSON.parse(await file.text())) };
+    return { name, status: 'error', error: '请选择 .xlsx 或 .json 文件' };
+  } catch (error) {
+    if (error instanceof SyntaxError)
+      return { name, status: 'error', error: 'JSON 格式错误，请检查文件内容' };
+    const reason = error instanceof Error ? error.message : '';
+    return { name, status: 'error', error: reason || '无法读取文件，请检查文件格式' };
+  }
+}
 
-    const handleError = (error: any) => {
-      setLoading(false);
-      if (typeof error === 'string') return setErrorMessage(error);
-      if (typeof error === 'object' && 'message' in error) {
-        return setErrorMessage(error.message);
-      }
-    };
-
-    setLoading(true);
-
-    if (isJson) {
-      file
-        .text()
-        .then((str) => {
-          const data = JSON.parse(str);
-          const parsedData = parseJson(data);
-          clearGlobalCache();
-          updateParsedData(parsedData);
-          updatePage('show');
-        })
-        .catch(handleError);
-    } else if (isXlsx) {
-      file
-        .arrayBuffer()
-        .then((arrayBuffer) => {
-          parseExcel(arrayBuffer)
-            .then((parsedData) => {
-              clearGlobalCache();
-              updateParsedData(parsedData);
-              updatePage('show');
-            })
-            .catch(handleError);
-        })
-        .catch(handleError);
-    }
-
-    return false;
-  }, []);
-  const handleGoToMergePage = useCallback(() => {
-    updatePage('merge');
-  }, []);
+function summary({ all }: TParsedData) {
+  const from = dayjs(all[0].date).format('YYYY-MM-DD');
+  const to = dayjs(all[all.length - 1].date).format('YYYY-MM-DD');
   return (
-    <div
+    <>
+      时间范围：<time>{from}</time>
+      {from !== to && (
+        <>
+          {' '}
+          至 <time>{to}</time>
+        </>
+      )}
+      <span
+        css={css`
+          white-space: nowrap;
+        `}
+      >
+        （共 {all.length} 抽）
+      </span>
+    </>
+  );
+}
+
+function mergeFiles(files: FileEntry[]) {
+  if (!files.length) return;
+  if (!files.every((file) => file.status === 'success')) return;
+  const data = files.map((file) => file.data);
+  const merged = mergeData(data);
+  const total = data.reduce((count, file) => count + file.all.length, 0);
+  return { data: merged, duplicates: total - merged.all.length };
+}
+
+const uploadStyle = css`
+  width: 100%;
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  padding: 32px 16px;
+  border: 1px dashed #bfbfbf;
+  border-radius: 6px;
+  background: #fafafa;
+  cursor: pointer;
+  &:hover:enabled,
+  &:focus-visible {
+    border-color: #1890ff;
+    background: #f0f8ff;
+  }
+  &:disabled {
+    cursor: wait;
+  }
+  strong {
+    font-size: 16px;
+    font-weight: normal;
+  }
+`;
+
+export function LoadPage() {
+  const input = useRef<HTMLInputElement>(null);
+  const [files, setFiles] = useState<FileEntry[]>([]);
+  const [error, setError] = useState('');
+  const [downloading, setDownloading] = useState(false);
+  const { updateParsedData, updatePage } = useGlobalContext();
+  const parsing = files.some((file) => file.status === 'pending');
+  const busy = parsing || downloading;
+  const result = useMemo(() => mergeFiles(files), [files]);
+
+  function analyze(data: TParsedData) {
+    clearGlobalCache();
+    updateParsedData(data);
+    updatePage('show');
+  }
+
+  async function addFiles(batch: File[]) {
+    if (busy || !batch.length) return;
+    setError('');
+    setFiles([...files, ...batch.map(({ name }) => ({ name, status: 'pending' as const }))]);
+    // 按选择顺序一起提交整批结果，避免先解析完的文件单独进入分析页。
+    const parsed = await Promise.all(batch.map(parseFile));
+    if (!files.length && parsed.length === 1) {
+      const [file] = parsed;
+      if (file.status === 'success') return analyze(file.data);
+      setError(`${file.name}：${file.error}`);
+      setFiles([]);
+      return;
+    }
+    setFiles([...files, ...parsed]);
+  }
+
+  async function exportExcel() {
+    if (!result) return;
+    setDownloading(true);
+    try {
+      await downloadExcel(result.data);
+    } catch (error) {
+      message.error('Excel 导出失败，请保留原文件并重试。');
+      console.error(error);
+    } finally {
+      setDownloading(false);
+    }
+  }
+
+  return (
+    <main
       css={css`
-        overflow: auto;
+        max-width: 632px;
+        margin: 0 auto;
+        padding: 32px 16px;
+        display: grid;
+        gap: 16px;
+        .ant-alert-content {
+          overflow-wrap: anywhere;
+        }
+        time {
+          white-space: nowrap;
+        }
       `}
     >
-      <div
-        className='ant-alert-info'
+      <h1
         css={css`
-          width: 100%;
-          display: flex;
-          justify-content: center;
-          border: none;
-          margin: 20px 0;
+          text-align: center;
+          font-size: 24px;
+          margin: 0;
         `}
       >
-        <Alert
-          message={
-            <Button type='link' onClick={handleGoToMergePage}>
-              合并多个抽卡记录文件
-            </Button>
-          }
-          type='info'
-          showIcon={false}
-          banner
-        />
-      </div>
-      <Dragger
-        name='file'
-        accept='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, .xlsx, .json'
-        multiple={false}
-        beforeUpload={handleUpload}
-        showUploadList={false}
-        css={css`
-          width: 100%;
-          max-width: 600px;
-          margin: 0 auto;
-          padding: 40px;
-        `}
+        原神祈愿分析
+      </h1>
+      <input
+        ref={input}
+        type='file'
+        accept='.xlsx,.json'
+        multiple
+        hidden
+        disabled={busy}
+        onChange={(event) => {
+          const batch = Array.from(event.currentTarget.files ?? []);
+          event.currentTarget.value = '';
+          addFiles(batch);
+        }}
+      />
+      <button
+        type='button'
+        css={uploadStyle}
+        disabled={busy}
+        onClick={() => input.current?.click()}
+        onDragOver={(event) => event.preventDefault()}
+        onDrop={(event) => {
+          event.preventDefault();
+          addFiles(Array.from(event.dataTransfer.files));
+        }}
       >
-        {errorMessage && <Alert message={errorMessage} type='error' />}
-        {loading ? (
-          <Spin tip={i18n`数据正在解析中...`} />
+        {parsing ? (
+          <Spin size='large' />
         ) : (
-          <p className='ant-upload-drag-icon'>
-            <InboxOutlined />
-          </p>
+          <InboxOutlined style={{ fontSize: 48, color: '#1890ff' }} />
         )}
-        <p className='ant-upload-text'>点击选择抽卡记录导出文件或将文件拖拽到此区域</p>
-        <p className='ant-upload-text'>( 注：文件的后缀应为 .xlsx 或 .json )</p>
-      </Dragger>
-      <Alert
+        <strong>
+          {parsing
+            ? '正在解析文件…'
+            : files.length
+              ? '点击或拖拽到此处追加文件'
+              : '点击选择抽卡记录文件或拖拽到此处'}
+        </strong>
+        <span>支持 .xlsx 和 .json，多个文件会自动合并去重</span>
+        <span>请只合并同一账号的记录</span>
+      </button>
+      <a
         css={css`
-          margin: 20px auto;
-          width: 100%;
-          max-width: 600px;
+          justify-self: center;
+          color: #1465bb;
+          font-size: 16px;
         `}
+        href='./export.html'
+        target='_blank'
+        rel='noopener noreferrer'
+      >
+        <QuestionCircleOutlined aria-hidden /> 如何获取祈愿历史记录？
+      </a>
+      {error && <Alert type='error' showIcon message={error} />}
+      {files.map((file, index) => (
+        <Alert
+          key={index}
+          showIcon
+          type={file.status === 'pending' ? 'info' : file.status}
+          message={file.name}
+          description={
+            file.status === 'success' ? (
+              <>解析成功 · {summary(file.data)}</>
+            ) : file.status === 'error' ? (
+              `解析失败：${file.error}`
+            ) : (
+              '正在解析…'
+            )
+          }
+          action={
+            <Button
+              type='text'
+              danger
+              aria-label={`删除 ${file.name}`}
+              icon={<DeleteOutlined />}
+              disabled={busy}
+              onClick={() => setFiles(files.filter((_, i) => i !== index))}
+            />
+          }
+        />
+      ))}
+      {files.length > 0 && (
+        <section
+          aria-label='合并结果'
+          css={css`
+            text-align: center;
+          `}
+        >
+          {result ? (
+            <Alert
+              type='info'
+              message='合并结果'
+              description={
+                <>
+                  {summary(result.data)}
+                  <br />
+                  已去除 {result.duplicates} 条重复记录
+                </>
+              }
+            />
+          ) : (
+            !parsing && (
+              <Alert type='warning' showIcon message='请删除解析失败的文件后再导出或继续分析' />
+            )
+          )}
+          <div
+            css={css`
+              display: flex;
+              justify-content: center;
+              gap: 12px;
+              flex-wrap: wrap;
+              margin: 16px 0 8px;
+            `}
+          >
+            <Button
+              type='primary'
+              icon={<DownloadOutlined />}
+              disabled={!result}
+              loading={downloading}
+              onClick={exportExcel}
+            >
+              导出 Excel
+            </Button>
+            <Button
+              icon={<PieChartOutlined />}
+              disabled={!result || busy}
+              onClick={() => result && analyze(result.data)}
+            >
+              继续分析
+            </Button>
+          </div>
+          <span>部分手机浏览器可能不支持导出 Excel 文件</span>
+        </section>
+      )}
+      <Alert
         message={
-          <div>
+          <>
             抽卡记录仅在浏览器内存中解析，文件不会上传。刷新页面后需重新导入。
             <Button type='link' href={REPOSITORY_URL} target='_blank' rel='noopener noreferrer'>
               GitHub 仓库
             </Button>
-          </div>
+          </>
         }
         type='warning'
         showIcon
       />
       <FriendLinks mode='bottom' visible />
-    </div>
+    </main>
   );
-};
+}

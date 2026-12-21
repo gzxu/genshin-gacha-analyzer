@@ -1315,7 +1315,6 @@ window.WEAPON_POOLS = [
 
 window.LOCALES_DATA = {
 	"ChineseSimplified": {
-		"aether": "空",
 		"aino": "爱诺",
 		"albedo": "阿贝多",
 		"alhaitham": "艾尔海森",
@@ -1383,11 +1382,8 @@ window.LOCALES_DATA = {
 		"linnea": "莉奈娅",
 		"lisa": "丽莎",
 		"lohen": "洛恩",
-		"lumine": "荧",
 		"lynette": "琳妮特",
 		"lyney": "林尼",
-		"manekin": "奇偶·男性",
-		"manekina": "奇偶·女性",
 		"mavuika": "玛薇卡",
 		"mika": "米卡",
 		"mitya": "米提亚",
@@ -1704,7 +1700,6 @@ window.LOCALES_DATA = {
 		"xiphosmoonlight": "西福斯的月光"
 	},
 	"ChineseTraditional": {
-		"aether": "空",
 		"aino": "愛諾",
 		"albedo": "阿貝多",
 		"alhaitham": "艾爾海森",
@@ -1772,11 +1767,8 @@ window.LOCALES_DATA = {
 		"linnea": "莉奈婭",
 		"lisa": "麗莎",
 		"lohen": "洛恩",
-		"lumine": "熒",
 		"lynette": "琳妮特",
 		"lyney": "林尼",
-		"manekin": "奇偶·男性",
-		"manekina": "奇偶·女性",
 		"mavuika": "瑪薇卡",
 		"mika": "米卡",
 		"mitya": "米提亞",
@@ -2093,7 +2085,6 @@ window.LOCALES_DATA = {
 		"xiphosmoonlight": "西福斯的月光"
 	},
 	"English": {
-		"aether": "Aether",
 		"aino": "Aino",
 		"albedo": "Albedo",
 		"alhaitham": "Alhaitham",
@@ -2161,11 +2152,8 @@ window.LOCALES_DATA = {
 		"linnea": "Linnea",
 		"lisa": "Lisa",
 		"lohen": "Lohen",
-		"lumine": "Lumine",
 		"lynette": "Lynette",
 		"lyney": "Lyney",
-		"manekin": "Manekin",
-		"manekina": "Manekina",
 		"mavuika": "Mavuika",
 		"mika": "Mika",
 		"mitya": "Mitya",
@@ -2482,7 +2470,6 @@ window.LOCALES_DATA = {
 		"xiphosmoonlight": "Xiphos' Moonlight"
 	},
 	"French": {
-		"aether": "Aether",
 		"aino": "Aino",
 		"albedo": "Albedo",
 		"alhaitham": "Alhaitham",
@@ -2550,11 +2537,8 @@ window.LOCALES_DATA = {
 		"linnea": "Linnea",
 		"lisa": "Lisa",
 		"lohen": "Lohen",
-		"lumine": "Lumine",
 		"lynette": "Lynette",
 		"lyney": "Lyney",
-		"manekin": "Manekin",
-		"manekina": "Manekina",
 		"mavuika": "Mavuika",
 		"mika": "Mika",
 		"mitya": "Mitya",
@@ -2871,7 +2855,6 @@ window.LOCALES_DATA = {
 		"xiphosmoonlight": "Clair de lune de Xiphos"
 	},
 	"German": {
-		"aether": "Leer",
 		"aino": "Aino",
 		"albedo": "Albedo",
 		"alhaitham": "Alhaitham",
@@ -2939,11 +2922,8 @@ window.LOCALES_DATA = {
 		"linnea": "Linnea",
 		"lisa": "Lisa",
 		"lohen": "Lohen",
-		"lumine": "Lumine",
 		"lynette": "Lynette",
 		"lyney": "Lyney",
-		"manekin": "Mannekin",
-		"manekina": "Mannekina",
 		"mavuika": "Mavuika",
 		"mika": "Mika",
 		"mitya": "Mitya",
@@ -3260,7 +3240,6 @@ window.LOCALES_DATA = {
 		"xiphosmoonlight": "Mondlicht von Xiphos"
 	},
 	"Indonesian": {
-		"aether": "Aether",
 		"aino": "Aino",
 		"albedo": "Albedo",
 		"alhaitham": "Alhaitham",
@@ -3328,11 +3307,8 @@ window.LOCALES_DATA = {
 		"linnea": "Linnea",
 		"lisa": "Lisa",
 		"lohen": "Lohen",
-		"lumine": "Lumine",
 		"lynette": "Lynette",
 		"lyney": "Lyney",
-		"manekin": "Manekin Laki-Laki",
-		"manekina": "Manekin Perempuan",
 		"mavuika": "Mavuika",
 		"mika": "Mika",
 		"mitya": "Mitya",
@@ -3649,7 +3625,6 @@ window.LOCALES_DATA = {
 		"xiphosmoonlight": "Xiphos' Moonlight"
 	},
 	"Japanese": {
-		"aether": "空",
 		"aino": "アイノ",
 		"albedo": "アルベド",
 		"alhaitham": "アルハイゼン",
@@ -3717,11 +3692,8 @@ window.LOCALES_DATA = {
 		"linnea": "リンネア",
 		"lisa": "リサ",
 		"lohen": "ローエン",
-		"lumine": "蛍",
 		"lynette": "リネット",
 		"lyney": "リネ",
-		"manekin": "ドール（男）",
-		"manekina": "ドール（女）",
 		"mavuika": "マーヴィカ",
 		"mika": "ミカ",
 		"mitya": "ミティヤ",
@@ -4038,7 +4010,6 @@ window.LOCALES_DATA = {
 		"xiphosmoonlight": "サイフォスの月明かり"
 	},
 	"Korean": {
-		"aether": "아이테르",
 		"aino": "아이노",
 		"albedo": "알베도",
 		"alhaitham": "알하이탐",
@@ -4106,11 +4077,8 @@ window.LOCALES_DATA = {
 		"linnea": "린네아",
 		"lisa": "리사",
 		"lohen": "로엔",
-		"lumine": "루미네",
 		"lynette": "리넷",
 		"lyney": "리니",
-		"manekin": "별인형·남성",
-		"manekina": "별인형·여성",
 		"mavuika": "마비카",
 		"mika": "미카",
 		"mitya": "미탸",
@@ -4427,7 +4395,6 @@ window.LOCALES_DATA = {
 		"xiphosmoonlight": "크시포스의 달빛"
 	},
 	"Portuguese": {
-		"aether": "Aether",
 		"aino": "Aino",
 		"albedo": "Albedo",
 		"alhaitham": "Alhaitham",
@@ -4495,11 +4462,8 @@ window.LOCALES_DATA = {
 		"linnea": "Linnea",
 		"lisa": "Lisa",
 		"lohen": "Lohen",
-		"lumine": "Lumine",
 		"lynette": "Lynette",
 		"lyney": "Lyney",
-		"manekin": "Manequim",
-		"manekina": "Manequina",
 		"mavuika": "Mavuika",
 		"mika": "Mika",
 		"mitya": "Mitya",
@@ -4816,7 +4780,6 @@ window.LOCALES_DATA = {
 		"xiphosmoonlight": "Luz Lunar de Xiphos"
 	},
 	"Russian": {
-		"aether": "Итэр",
 		"aino": "Айно",
 		"albedo": "Альбедо",
 		"alhaitham": "Аль-Хайтам",
@@ -4884,11 +4847,8 @@ window.LOCALES_DATA = {
 		"linnea": "Линнея",
 		"lisa": "Лиза",
 		"lohen": "Лоэн",
-		"lumine": "Люмин",
 		"lynette": "Линетт",
 		"lyney": "Лини",
-		"manekin": "Манекен (м)",
-		"manekina": "Манекен (ж)",
 		"mavuika": "Мавуика",
 		"mika": "Мика",
 		"mitya": "Митя",
@@ -5205,7 +5165,6 @@ window.LOCALES_DATA = {
 		"xiphosmoonlight": "Лунное сияние ксифоса"
 	},
 	"Spanish": {
-		"aether": "Éter",
 		"aino": "Aino",
 		"albedo": "Albedo",
 		"alhaitham": "Alhacén",
@@ -5273,11 +5232,8 @@ window.LOCALES_DATA = {
 		"linnea": "Linnéa",
 		"lisa": "Lisa",
 		"lohen": "Lohen",
-		"lumine": "Lumina",
 		"lynette": "Lynette",
 		"lyney": "Lyney",
-		"manekin": "Manekín masculino",
-		"manekina": "Manekín femenino",
 		"mavuika": "Mavuika",
 		"mika": "Mika",
 		"mitya": "Mitya",
@@ -5594,7 +5550,6 @@ window.LOCALES_DATA = {
 		"xiphosmoonlight": "Luz Lunar de Xifos"
 	},
 	"Thai": {
-		"aether": "Aether",
 		"aino": "Aino",
 		"albedo": "Albedo",
 		"alhaitham": "Alhaitham",
@@ -5662,11 +5617,8 @@ window.LOCALES_DATA = {
 		"linnea": "Linnea",
 		"lisa": "Lisa",
 		"lohen": "Lohen",
-		"lumine": "Lumine",
 		"lynette": "Lynette",
 		"lyney": "Lyney",
-		"manekin": "หุ่นแดนอัศจรรย์ - ชาย",
-		"manekina": "หุ่นแดนอัศจรรย์ - หญิง",
 		"mavuika": "Mavuika",
 		"mika": "Mika",
 		"mitya": "Mitya",
@@ -5983,7 +5935,6 @@ window.LOCALES_DATA = {
 		"xiphosmoonlight": "Xiphos' Moonlight"
 	},
 	"Vietnamese": {
-		"aether": "Aether",
 		"aino": "Aino",
 		"albedo": "Albedo",
 		"alhaitham": "Alhaitham",
@@ -6051,11 +6002,8 @@ window.LOCALES_DATA = {
 		"linnea": "Linnea",
 		"lisa": "Lisa",
 		"lohen": "Lohen",
-		"lumine": "Lumine",
 		"lynette": "Lynette",
 		"lyney": "Lyney",
-		"manekin": "Người Mẫu Nam",
-		"manekina": "Người Mẫu Nữ",
 		"mavuika": "Mavuika",
 		"mika": "Mika",
 		"mitya": "Mitya",
@@ -6373,10 +6321,6 @@ window.LOCALES_DATA = {
 	}
 };
 window.DATA_INFO = {
-	"aether": {
-		"type": "character",
-		"rarity": 5
-	},
 	"aino": {
 		"type": "character",
 		"rarity": 4,
@@ -6712,10 +6656,6 @@ window.DATA_INFO = {
 		"rarity": 5,
 		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/163966/2c0c3a653bd4f8042f02e41a589f5711_635146643431880028.png"
 	},
-	"lumine": {
-		"type": "character",
-		"rarity": 5
-	},
 	"lynette": {
 		"type": "character",
 		"rarity": 4,
@@ -6725,14 +6665,6 @@ window.DATA_INFO = {
 		"type": "character",
 		"rarity": 5,
 		"icon": "https://act-webstatic.mihoyo.com/upload/contentweb/hk4e/7b47aa8ac8e2a35ae5e7d37d264dcb93_8832500935181332478.png"
-	},
-	"manekin": {
-		"type": "character",
-		"rarity": 5
-	},
-	"manekina": {
-		"type": "character",
-		"rarity": 5
 	},
 	"mavuika": {
 		"type": "character",
@@ -7012,1296 +6944,1296 @@ window.DATA_INFO = {
 	"absolution": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Estoc.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_Estoc.png"
 	},
 	"akuoumaru": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Maria.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Claymore_Maria.png"
 	},
 	"alleyhunter": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Outlaw.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_Outlaw.png"
 	},
 	"amenomakageuchi": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Bakufu.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_Bakufu.png"
 	},
 	"amosbow": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Amos.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_Amos.png"
 	},
 	"angelosheptades": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_FairyGarden.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_FairyGarden.png"
 	},
 	"apprenticesnotes": {
 		"type": "weapon",
 		"rarity": 1,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Apprentice.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_Apprentice.png"
 	},
 	"aquasimulacra": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Kirin.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_Kirin.png"
 	},
 	"aquilafavonia": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Falcon.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_Falcon.png"
 	},
 	"ashgravendrinkinghorn": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_ConchSprayer.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_ConchSprayer.png"
 	},
 	"astralvulturescrimsonplumage": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Qoyllorsnova.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_Qoyllorsnova.png"
 	},
 	"ateaspoonoftranscendence": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_CrystallineSword.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Claymore_CrystallineSword.png"
 	},
 	"athameartis": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Motsognir.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_Motsognir.png"
 	},
 	"athousandblazingsuns": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_RadianceSword.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Claymore_RadianceSword.png"
 	},
 	"athousandfloatingdreams": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Ayus.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_Ayus.png"
 	},
 	"azurelight": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_OuterSword.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_OuterSword.png"
 	},
 	"balladoftheboundlessblue": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_DandelionPoem.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_DandelionPoem.png"
 	},
 	"balladofthefjords": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Shanty.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Pole_Shanty.png"
 	},
 	"beaconofthereedsea": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Deshret.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Claymore_Deshret.png"
 	},
 	"beginnersprotector": {
 		"type": "weapon",
 		"rarity": 1,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Gewalt.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Pole_Gewalt.png"
 	},
 	"beyondthechrysalis": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Samosvist.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_Samosvist.png"
 	},
 	"blackcliffagate": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Blackrock.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_Blackrock.png"
 	},
 	"blackclifflongsword": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Blackrock.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_Blackrock.png"
 	},
 	"blackcliffpole": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Blackrock.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Pole_Blackrock.png"
 	},
 	"blackcliffslasher": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Blackrock.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Claymore_Blackrock.png"
 	},
 	"blackcliffwarbow": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Blackrock.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_Blackrock.png"
 	},
 	"blackmarrowlantern": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Ilmarinen.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_Ilmarinen.png"
 	},
 	"blacktassel": {
 		"type": "weapon",
 		"rarity": 3,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Noire.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Pole_Noire.png"
 	},
 	"bladeofatonement": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_GlintstoneClaymore.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Claymore_GlintstoneClaymore.png"
 	},
 	"blazinglionfang": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_NatlanEventVennessa.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Claymore_NatlanEventVennessa.png"
 	},
 	"bloodsoakedruins": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_TummaLyhty.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Pole_TummaLyhty.png"
 	},
 	"bloodtaintedgreatsword": {
 		"type": "weapon",
 		"rarity": 3,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Siegfry.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Claymore_Siegfry.png"
 	},
 	"breezebornerefrain": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Windtalker.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_Windtalker.png"
 	},
 	"calamityofeshu": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_SacrificialNgombe.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_SacrificialNgombe.png"
 	},
 	"calamityqueller": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Santika.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Pole_Santika.png"
 	},
 	"cashflowsupervision": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Wheatley.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_Wheatley.png"
 	},
 	"chainbreaker": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Isikhulu.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_Isikhulu.png"
 	},
 	"cinnabarspindle": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Opus.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_Opus.png"
 	},
 	"clashofkings": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_SandMemoria.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_SandMemoria.png"
 	},
 	"cloudforged": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Ultimatum.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_Ultimatum.png"
 	},
 	"compoundbow": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Exotic.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_Exotic.png"
 	},
 	"coolsteel": {
 		"type": "weapon",
 		"rarity": 3,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Steel.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_Steel.png"
 	},
 	"covenantoffrostandsnow": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_GlintstoneBow.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_GlintstoneBow.png"
 	},
 	"cranesechoingcall": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_MountainGale.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_MountainGale.png"
 	},
 	"crescentpike": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Exotic.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Pole_Exotic.png"
 	},
 	"crimsonmoonssemblance": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_BloodMoon.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Pole_BloodMoon.png"
 	},
 	"darkironsword": {
 		"type": "weapon",
 		"rarity": 3,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Darker.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_Darker.png"
 	},
 	"dawningfrost": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Ziedas.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_Ziedas.png"
 	},
 	"deathmatch": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Gladiator.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Pole_Gladiator.png"
 	},
 	"debateclub": {
 		"type": "weapon",
 		"rarity": 3,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Reasoning.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Claymore_Reasoning.png"
 	},
 	"dialoguesofthedesertsages": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Caduceus.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Pole_Caduceus.png"
 	},
 	"disasterandremorse": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Carbine.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Pole_Carbine.png"
 	},
 	"dodocotales": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Ludiharpastum.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_Ludiharpastum.png"
 	},
 	"dragonsbane": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Stardust.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Pole_Stardust.png"
 	},
 	"dragonspinespear": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Everfrost.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Pole_Everfrost.png"
 	},
 	"dullblade": {
 		"type": "weapon",
 		"rarity": 1,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Blunt.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_Blunt.png"
 	},
 	"earthshaker": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Isikhulu.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Claymore_Isikhulu.png"
 	},
 	"echoesoftheheart": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_GlintstoneCatalyst.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_GlintstoneCatalyst.png"
 	},
 	"elegyfortheend": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Widsith.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_Widsith.png"
 	},
 	"emberwell": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_GlintstoneSword.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_GlintstoneSword.png"
 	},
 	"emeraldorb": {
 		"type": "weapon",
 		"rarity": 3,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Jade.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_Jade.png"
 	},
 	"endoftheline": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Fin.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_Fin.png"
 	},
 	"engulfinglightning": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Narukami.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Pole_Narukami.png"
 	},
 	"etherlightspindlelute": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_SeeliesLute.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_SeeliesLute.png"
 	},
 	"everlastingmoonglow": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Kaleido.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_Kaleido.png"
 	},
 	"exaiphanesblade": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_WeaponQuestSnezhnaya.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_WeaponQuestSnezhnaya.png"
 	},
 	"eyeofperception": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Truelens.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_Truelens.png"
 	},
 	"fadingtwilight": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Fallensun.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_Fallensun.png"
 	},
 	"fangofthemountainking": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_EmeraldSword.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Claymore_EmeraldSword.png"
 	},
 	"favoniuscodex": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Zephyrus.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_Zephyrus.png"
 	},
 	"favoniusgreatsword": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Zephyrus.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Claymore_Zephyrus.png"
 	},
 	"favoniuslance": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Zephyrus.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Pole_Zephyrus.png"
 	},
 	"favoniussword": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Zephyrus.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_Zephyrus.png"
 	},
 	"favoniuswarbow": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Zephyrus.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_Zephyrus.png"
 	},
 	"ferrousshadow": {
 		"type": "weapon",
 		"rarity": 3,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Glaive.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Claymore_Glaive.png"
 	},
 	"festeringdesire": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Magnum.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_Magnum.png"
 	},
 	"filletblade": {
 		"type": "weapon",
 		"rarity": 3,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Sashimi.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_Sashimi.png"
 	},
 	"finaleofthedeep": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Vorpal.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_Vorpal.png"
 	},
 	"flameforgedinsight": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Polilith.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Claymore_Polilith.png"
 	},
 	"fleuvecendreferryman": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Machination.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_Machination.png"
 	},
 	"flowerwreathedfeathers": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Umpakati.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_Umpakati.png"
 	},
 	"flowingpurity": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Vorpal.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_Vorpal.png"
 	},
 	"fluteofezpitzal": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Isikhulu.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_Isikhulu.png"
 	},
 	"footprintoftherainbow": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Isikhulu.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Pole_Isikhulu.png"
 	},
 	"forestregalia": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Arakalari.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Claymore_Arakalari.png"
 	},
 	"forgedbythegoldenmelody": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_EscapeWheel.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Claymore_EscapeWheel.png"
 	},
 	"fracturedhalo": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Perdix.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Pole_Perdix.png"
 	},
 	"freedomsworn": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Widsith.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_Widsith.png"
 	},
 	"frostbearer": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Everfrost.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_Everfrost.png"
 	},
 	"frostbreath": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_FaesCrystalle.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Pole_FaesCrystalle.png"
 	},
 	"fruitfulhook": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Umpakati.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Claymore_Umpakati.png"
 	},
 	"fruitoffulfillment": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Arakalari.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_Arakalari.png"
 	},
 	"gestofthemightywolf": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_EnsisAquilonis.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Claymore_EnsisAquilonis.png"
 	},
 	"goldenfrostboundoath": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Alkonost.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_Alkonost.png"
 	},
 	"hakushinring": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Bakufu.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_Bakufu.png"
 	},
 	"halberd": {
 		"type": "weapon",
 		"rarity": 3,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Halberd.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Pole_Halberd.png"
 	},
 	"hamayumi": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Bakufu.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_Bakufu.png"
 	},
 	"harangeppakufutsu": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Amenoma.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_Amenoma.png"
 	},
 	"harbingerofdawn": {
 		"type": "weapon",
 		"rarity": 3,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Dawn.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_Dawn.png"
 	},
 	"hereticsmoltenblade": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_SerpentTooth.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_SerpentTooth.png"
 	},
 	"huntersbow": {
 		"type": "weapon",
 		"rarity": 1,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Hunters.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_Hunters.png"
 	},
 	"hunterspath": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Ayus.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_Ayus.png"
 	},
 	"hymnofthemaelstrom": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Bludnye.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_Bludnye.png"
 	},
 	"ibispiercer": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Ibis.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_Ibis.png"
 	},
 	"ironpoint": {
 		"type": "weapon",
 		"rarity": 2,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Rod.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Pole_Rod.png"
 	},
 	"ironsting": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Exotic.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_Exotic.png"
 	},
 	"jadefallssplendor": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Morax.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_Morax.png"
 	},
 	"jadevista": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_ShatteredMirror.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_ShatteredMirror.png"
 	},
 	"kagotsurubeisshin": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Youtou.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_Youtou.png"
 	},
 	"kagurasverity": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Narukami.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_Narukami.png"
 	},
 	"katsuragikirinagamasa": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Bakufu.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Claymore_Bakufu.png"
 	},
 	"keyofkhajnisut": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Deshret.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_Deshret.png"
 	},
 	"kingssquire": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Arakalari.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_Arakalari.png"
 	},
 	"kitaincrossspear": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Bakufu.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Pole_Bakufu.png"
 	},
 	"lightbearingmoonshard": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_SilverwareSaw.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_SilverwareSaw.png"
 	},
 	"lightoffoliarincision": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Ayus.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_Ayus.png"
 	},
 	"lionsroar": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Rockkiller.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_Rockkiller.png"
 	},
 	"lithicblade": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Lapis.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Claymore_Lapis.png"
 	},
 	"lithicspear": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Lapis.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Pole_Lapis.png"
 	},
 	"lostprayertothesacredwinds": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Fourwinds.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_Fourwinds.png"
 	},
 	"lumidouceelegy": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Muguet.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Pole_Muguet.png"
 	},
 	"luxurioussealord": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_MillenniaTuna.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Claymore_MillenniaTuna.png"
 	},
 	"magicguide": {
 		"type": "weapon",
 		"rarity": 3,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Intro.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_Intro.png"
 	},
 	"mailedflower": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Fleurfair.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Claymore_Fleurfair.png"
 	},
 	"makhairaaquamarine": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Pleroma.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Claymore_Pleroma.png"
 	},
 	"mappamare": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Exotic.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_Exotic.png"
 	},
 	"masterkey": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Ilmarinen.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Claymore_Ilmarinen.png"
 	},
 	"memoryofdust": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Kunwu.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_Kunwu.png"
 	},
 	"messenger": {
 		"type": "weapon",
 		"rarity": 3,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Msg.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_Msg.png"
 	},
 	"missivewindspear": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Windvane.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Pole_Windvane.png"
 	},
 	"mistsplitterreforged": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Narukami.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_Narukami.png"
 	},
 	"mitternachtswaltz": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Nachtblind.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_Nachtblind.png"
 	},
 	"moonpiercer": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Arakalari.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Pole_Arakalari.png"
 	},
 	"moonweaversdawn": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Miekka.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_Miekka.png"
 	},
 	"mountainbracingbolt": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Umpakati.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Pole_Umpakati.png"
 	},
 	"mouunsmoon": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Maria.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_Maria.png"
 	},
 	"newbough": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_SpikedStake.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_SpikedStake.png"
 	},
 	"nightweaverslookingglass": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_MenulisRing.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_MenulisRing.png"
 	},
 	"nocturnescurtaincall": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Brisingamen.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_Brisingamen.png"
 	},
 	"oathsworneye": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Jyanome.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_Jyanome.png"
 	},
 	"oldmercspal": {
 		"type": "weapon",
 		"rarity": 2,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Oyaji.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Claymore_Oyaji.png"
 	},
 	"otherworldlystory": {
 		"type": "weapon",
 		"rarity": 3,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Lightnov.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_Lightnov.png"
 	},
 	"peakpatrolsong": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_XochitlsTube.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_XochitlsTube.png"
 	},
 	"pocketgrimoire": {
 		"type": "weapon",
 		"rarity": 2,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Pocket.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_Pocket.png"
 	},
 	"polarstar": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Worldbane.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_Worldbane.png"
 	},
 	"portablepowersaw": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Mechanic.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Claymore_Mechanic.png"
 	},
 	"predator": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Predator.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_Predator.png"
 	},
 	"primordialjadecutter": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Morax.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_Morax.png"
 	},
 	"primordialjadewingedspear": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Morax.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Pole_Morax.png"
 	},
 	"prizedisshinblade": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_YoutouEnchanted.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_YoutouEnchanted.png"
 	},
 	"prizedisshinblade-01": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_YoutouShattered.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_YoutouShattered.png"
 	},
 	"prizedisshinblade-02": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_YoutouEnchanted.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_YoutouEnchanted.png"
 	},
 	"prospectorsdrill": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Mechanic.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Pole_Mechanic.png"
 	},
 	"prospectorsshovel": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Ilmarinen.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Pole_Ilmarinen.png"
 	},
 	"prototypeamber": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Proto.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_Proto.png"
 	},
 	"prototypearchaic": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Proto.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Claymore_Proto.png"
 	},
 	"prototypecrescent": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Proto.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_Proto.png"
 	},
 	"prototyperancour": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Proto.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_Proto.png"
 	},
 	"prototypestarglitter": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Proto.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Pole_Proto.png"
 	},
 	"rainbowserpentsrainbow": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_ElegguaBow.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_ElegguaBow.png"
 	},
 	"rainslasher": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Perdue.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Claymore_Perdue.png"
 	},
 	"rangegauge": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Mechanic.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_Mechanic.png"
 	},
 	"ravenbow": {
 		"type": "weapon",
 		"rarity": 3,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Crowfeather.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_Crowfeather.png"
 	},
 	"recurvebow": {
 		"type": "weapon",
 		"rarity": 3,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Curve.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_Curve.png"
 	},
 	"redhornstonethresher": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Itadorimaru.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Claymore_Itadorimaru.png"
 	},
 	"reliquaryoftruth": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Sistrum.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_Sistrum.png"
 	},
 	"rightfulreward": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Vorpal.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Pole_Vorpal.png"
 	},
 	"ringofyaxche": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Isikhulu.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_Isikhulu.png"
 	},
 	"royalbow": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Theocrat.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_Theocrat.png"
 	},
 	"royalgreatsword": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Theocrat.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Claymore_Theocrat.png"
 	},
 	"royalgrimoire": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Theocrat.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_Theocrat.png"
 	},
 	"royallongsword": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Theocrat.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_Theocrat.png"
 	},
 	"royalspear": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Theocrat.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Pole_Theocrat.png"
 	},
 	"rust": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Recluse.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_Recluse.png"
 	},
 	"sacrificersstaff": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Krivule.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Pole_Krivule.png"
 	},
 	"sacrificialbow": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Fossil.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_Fossil.png"
 	},
 	"sacrificialfragments": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Fossil.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_Fossil.png"
 	},
 	"sacrificialgreatsword": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Fossil.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Claymore_Fossil.png"
 	},
 	"sacrificialjade": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Yue.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_Yue.png"
 	},
 	"sacrificialsword": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Fossil.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_Fossil.png"
 	},
 	"sapwoodblade": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Arakalari.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_Arakalari.png"
 	},
 	"scionoftheblazingsun": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Gurabad.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_Gurabad.png"
 	},
 	"seasonedhuntersbow": {
 		"type": "weapon",
 		"rarity": 2,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Old.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_Old.png"
 	},
 	"sequenceofsolitude": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Stinger.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_Stinger.png"
 	},
 	"serenityscall": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Ilmarinen.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_Ilmarinen.png"
 	},
 	"serpentspine": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Kione.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Claymore_Kione.png"
 	},
 	"sharpshootersoath": {
 		"type": "weapon",
 		"rarity": 3,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Arjuna.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_Arjuna.png"
 	},
 	"silverdawn": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Ullr.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_Ullr.png"
 	},
 	"silverlight": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Fajian.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_Fajian.png"
 	},
 	"silvershowerheartstrings": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Arcdange.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_Arcdange.png"
 	},
 	"silversword": {
 		"type": "weapon",
 		"rarity": 2,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Silver.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_Silver.png"
 	},
 	"skyridergreatsword": {
 		"type": "weapon",
 		"rarity": 3,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Mitsurugi.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Claymore_Mitsurugi.png"
 	},
 	"skyridersword": {
 		"type": "weapon",
 		"rarity": 3,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Mitsurugi.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_Mitsurugi.png"
 	},
 	"skywardatlas": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Dvalin.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_Dvalin.png"
 	},
 	"skywardblade": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Dvalin.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_Dvalin.png"
 	},
 	"skywardharp": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Dvalin.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_Dvalin.png"
 	},
 	"skywardpride": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Dvalin.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Claymore_Dvalin.png"
 	},
 	"skywardspine": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Dvalin.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Pole_Dvalin.png"
 	},
 	"slingshot": {
 		"type": "weapon",
 		"rarity": 3,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Sling.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_Sling.png"
 	},
 	"snarehook": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Ilmarinen.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_Ilmarinen.png"
 	},
 	"snowtombedstarsilver": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Dragonfell.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Claymore_Dragonfell.png"
 	},
 	"solarpearl": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Resurrection.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_Resurrection.png"
 	},
 	"songofbrokenpines": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Widsith.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Claymore_Widsith.png"
 	},
 	"songofstillness": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Vorpal.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_Vorpal.png"
 	},
 	"songofthevigil": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_GlintstonePolearm.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Pole_GlintstonePolearm.png"
 	},
 	"splendoroftranquilwaters": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Regalis.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_Regalis.png"
 	},
 	"staffofhoma": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Homa.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Pole_Homa.png"
 	},
 	"staffofthescarletsands": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Deshret.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Pole_Deshret.png"
 	},
 	"starcallerswatch": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Figurines.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_Figurines.png"
 	},
 	"starsealededict": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Chernaya.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_Chernaya.png"
 	},
 	"sturdybone": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Umpakati.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_Umpakati.png"
 	},
 	"summitshaper": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Kunwu.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_Kunwu.png"
 	},
 	"sunnymorningsleepin": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_SakuraFan.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_SakuraFan.png"
 	},
 	"surfsup": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_MechaPufferfish.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_MechaPufferfish.png"
 	},
 	"swordofdescension": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Psalmus.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_Psalmus.png"
 	},
 	"swordofnarzissenkreuz": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Purewill.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_Purewill.png"
 	},
 	"symphonistofscents": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Trident.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Pole_Trident.png"
 	},
 	"talkingstick": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_BeastTamer.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Claymore_BeastTamer.png"
 	},
 	"tamayurateinoohanashi": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Aoandon.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Pole_Aoandon.png"
 	},
 	"thealleyflash": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Outlaw.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_Outlaw.png"
 	},
 	"thebell": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Troupe.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Claymore_Troupe.png"
 	},
 	"theblacksword": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Bloodstained.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_Bloodstained.png"
 	},
 	"thecatch": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Mori.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Pole_Mori.png"
 	},
 	"thedaybreakchronicles": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Arianna.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_Arianna.png"
 	},
 	"thedockhandsassistant": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Mechanic.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_Mechanic.png"
 	},
 	"thefirstgreatmagic": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Pledge.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_Pledge.png"
 	},
 	"theflute": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Troupe.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_Troupe.png"
 	},
 	"thestringless": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Troupe.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_Troupe.png"
 	},
 	"theunforged": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Kunwu.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Claymore_Kunwu.png"
 	},
 	"theviridescenthunt": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Viridescent.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_Viridescent.png"
 	},
 	"thewidsith": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Troupe.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_Troupe.png"
 	},
 	"thrillingtalesofdragonslayers": {
 		"type": "weapon",
 		"rarity": 3,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Pulpfic.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_Pulpfic.png"
 	},
 	"thunderingpulse": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Narukami.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_Narukami.png"
 	},
 	"tidalshadow": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Vorpal.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Claymore_Vorpal.png"
 	},
 	"tomeoftheeternalflow": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Iudex.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_Iudex.png"
 	},
 	"torrentsofspring": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Anchor.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Claymore_Anchor.png"
 	},
 	"toukaboushigure": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Kasabouzu.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_Kasabouzu.png"
 	},
 	"travelershandysword": {
 		"type": "weapon",
 		"rarity": 3,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Traveler.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_Traveler.png"
 	},
 	"tulaytullahsremembrance": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Alaya.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_Alaya.png"
 	},
 	"twinnephrite": {
 		"type": "weapon",
 		"rarity": 3,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Phoney.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_Phoney.png"
 	},
 	"ultimateoverlordsmegamagicsword": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Champion.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Claymore_Champion.png"
 	},
 	"urakumisugiri": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Needle.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_Needle.png"
 	},
 	"verdict": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_GoldenVerdict.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Claymore_GoldenVerdict.png"
 	},
 	"vividnotions": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_VaresaTransformer.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_VaresaTransformer.png"
 	},
 	"vortexvanquisher": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Kunwu.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Pole_Kunwu.png"
 	},
 	"wanderingevenstar": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Pleroma.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_Pleroma.png"
 	},
 	"wastergreatsword": {
 		"type": "weapon",
 		"rarity": 1,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Aniki.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Claymore_Aniki.png"
 	},
 	"wavebreakersfin": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Maria.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Pole_Maria.png"
 	},
 	"waveridingwhirl": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Umpakati.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_Umpakati.png"
 	},
 	"whiteblind": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Exotic.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Claymore_Exotic.png"
 	},
 	"whiteirongreatsword": {
 		"type": "weapon",
 		"rarity": 3,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Tin.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Claymore_Tin.png"
 	},
 	"whitelakefrostfeather": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Swanlake.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_Swanlake.png"
 	},
 	"whitetassel": {
 		"type": "weapon",
 		"rarity": 3,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Ruby.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Pole_Ruby.png"
 	},
 	"windblumeode": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Fleurfair.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_Fleurfair.png"
 	},
 	"wineandsong": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Outlaw.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_Outlaw.png"
 	},
 	"wintersheavyheart": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_FrostScepter.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_FrostScepter.png"
 	},
 	"wolffang": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Boreas.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_Boreas.png"
 	},
 	"wolfsgravestone": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Wolfmound.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Claymore_Wolfmound.png"
 	},
 	"xiphosmoonlight": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Pleroma.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_Pleroma.png"
 	}
 };

@@ -4,6 +4,7 @@ import { FC, useCallback } from 'react';
 import { Button, message, Modal, Tooltip } from 'antd';
 import RollbackOutlined from '@ant-design/icons/RollbackOutlined';
 import DownloadOutlined from '@ant-design/icons/DownloadOutlined';
+import downloadExcel from 'utils/downloadExcel';
 import { useGlobalContext } from 'context/GlobalContext';
 
 const wrapperStyle = css`
@@ -27,24 +28,14 @@ export const DataActions: FC = function () {
         </p>,
         <p key='mobile'>部分手机浏览器可能不支持导出。</p>,
       ],
-      onOk() {
-        return import('pages/MergePage/MergeShow/downloadExcel')
-          .then((module) => {
-            const downloadExcel = module.default;
-            return downloadExcel(parsedData).then(() => {
-              message.success('导出成功');
-            });
-          })
-          .catch((err) => {
-            const getErrorMessage = (e: any) => {
-              if (typeof e === 'string') return e;
-              if (typeof e === 'object' && 'message' in e) return e.message;
-              return '未知错误';
-            };
-            const errorMessage = getErrorMessage(err);
-            message.error(`导出失败, ${errorMessage}`);
-            console.log(err);
-          });
+      async onOk() {
+        try {
+          await downloadExcel(parsedData);
+          message.success('导出成功');
+        } catch (error) {
+          message.error('Excel 导出失败，请保留原文件并重试。');
+          console.error(error);
+        }
       },
     });
   }, [parsedData]);
@@ -56,7 +47,7 @@ export const DataActions: FC = function () {
         margin: isVertical ? '16px auto 8px' : '24px auto 16px',
       }}
     >
-      <Button css={buttonStyle} onClick={() => updatePage('')} icon={<RollbackOutlined />}>
+      <Button css={buttonStyle} onClick={() => updatePage('load')} icon={<RollbackOutlined />}>
         更新数据
       </Button>
       <Tooltip title='导出为 Excel 文件'>

@@ -1,0 +1,166 @@
+.guide {
+  max-width: 840px;
+  margin: auto;
+  padding: 0 24px 48px;
+  color: #384760;
+  line-height: 1.75;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.guide header, .guide nav, .copy-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.guide header {
+  justify-content: space-between;
+  padding: 18px 0;
+  border-bottom: 1px solid #e1e7ef;
+  font-size: 15px;
+}
+
+.guide a:not(.ant-btn), .toggle-source {
+  color: #1465bb;
+}
+
+.guide a:not(.ant-btn):hover, .toggle-source:hover {
+  text-decoration: underline;
+}
+
+.guide .ant-btn-primary {
+  background: #1465bb;
+  border-color: #1465bb;
+}
+
+.guide .ant-btn-primary:hover {
+  background: #104f93;
+  border-color: #104f93;
+}
+
+.guide nav [aria-current='page'] {
+  color: #233557;
+  border-bottom: 2px solid currentColor;
+}
+
+.guide h1, .guide h2 {
+  color: #233557;
+  line-height: 1.4;
+}
+
+.guide h1 {
+  font-size: clamp(24px, 4vw, 32px);
+  margin: 28px 0 8px;
+}
+
+.guide h2 {
+  font-size: 19px;
+  margin-bottom: 6px;
+}
+
+.guide p {
+  margin-bottom: 12px;
+}
+
+.guide ol {
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.guide li {
+  position: relative;
+  padding-left: 42px;
+  margin-top: 26px;
+  counter-increment: step;
+}
+
+.guide li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  width: 28px;
+  text-align: center;
+  color: #1465bb;
+  background: #e6f3ff;
+  border-radius: 50%;
+}
+
+.guide aside {
+  background: #fff9e8;
+  border-left: 3px solid #dda11d;
+  padding: 8px 12px;
+  color: #734b09;
+  font-size: 15px;
+}
+
+.guide code, .guide kbd {
+  font-family: ui-monospace, Consolas, monospace, HYWenHei-65W;
+}
+
+.guide p code, .guide kbd {
+  background: #f0f4fa;
+  padding: 2px 5px;
+  border-radius: 4px;
+  font-size: 0.93em;
+}
+
+.guide .prefix {
+  white-space: nowrap;
+}
+
+.code-block pre {
+  margin: 0 0 12px;
+  max-height: 55vh;
+  overflow: auto;
+  padding: 16px;
+  color: #eef5ff;
+  background: #1f2c43;
+  border-radius: 6px;
+  font: 14px/1.65 monospace;
+}
+
+.code-block code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.copy-row {
+  font-size: 14px;
+}
+
+.toggle-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  background: transparent;
+  padding: 10px 0;
+  cursor: pointer;
+}
+
+.toggle-source .anticon {
+  font-size: 12px;
+}
+
+@media (max-width: 560px) {
+  .guide {
+    padding: 0 16px 32px;
+  }
+  .guide li {
+    padding-left: 0;
+  }
+  .guide h2 {
+    padding-left: 38px;
+  }
+  .code-block pre {
+    padding: 12px;
+    font-size: 13px;
+  }
+  .guide .ant-btn {
+    white-space: normal;
+    height: auto;
+  }
+}

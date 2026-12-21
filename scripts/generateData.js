@@ -28,12 +28,23 @@ const localesMap = {
   en: 'English',
 };
 
-const getLocaleData = (locale) => {
-  if (locale in database) return database[locale];
-  if (locale in localesMap) return database[localesMap[locale]];
+// 旅行者和奇偶不会出现在祈愿中，所有语言使用同一份排除列表。
+const excludedCharacters = ['aether', 'lumine', 'manekin', 'manekina'];
 
-  throw new Error('cannot find locale' + locale);
+const getLocaleData = (locale) => {
+  const data = database[localesMap[locale] ?? locale];
+  if (!data) throw new Error('cannot find locale ' + locale);
+  return {
+    characters: _.omit(data.characters, excludedCharacters),
+    weapons: data.weapons,
+  };
 };
+
+function weaponIconUrl(key) {
+  const images = image.weapons[key];
+  const filename = images?.filename_icon ?? images?.filename_awakenIcon;
+  return filename ? `https://enka.network/ui/${filename}.png` : undefined;
+}
 
 const baseData = getLocaleData('en');
 const characterKeys = Object.keys(baseData.characters);
@@ -118,7 +129,7 @@ function generatePoolsV2() {
     _.mapValues(weapons, (weapon, key) => ({
       type: 'weapon',
       rarity: parseInt(weapon.rarity),
-      icon: image.weapons[key]?.mihoyo_icon || image.weapons[key]?.mihoyo_awakenIcon,
+      icon: weaponIconUrl(key),
     })),
   );
 

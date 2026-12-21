@@ -1,6 +1,6 @@
 /** @jsxImportSource @emotion/react */
 import { css } from '@emotion/react';
-import { Button, Divider } from 'antd';
+import { Button } from 'antd';
 import { useCacheContext } from 'context/CacheContext';
 import { FC, useCallback, useMemo } from 'react';
 import DownloadOutlined from '@ant-design/icons/DownloadOutlined';
@@ -40,14 +40,6 @@ export const AnalysisChart: FC<AnalysisChartProps> = ({}) => {
   return (
     <div>
       <DataActions />
-      <Divider>
-        <span>
-          此页面参考自：
-          <a target='_blank' href='https://github.com/biuuu/genshin-gacha-export'>
-            github链接
-          </a>
-        </span>
-      </Divider>
       {ISMOBILE ? (
         <div
           css={css`

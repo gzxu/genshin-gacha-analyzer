@@ -1,7 +1,10 @@
+import { readFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import ExcelJS from 'exceljs';
 import { expect, test, type Locator, type Page } from '@playwright/test';
 
+const localIcons = process.env.EXPECT_LOCAL_ICONS === '1' ||
+  readFileSync('build/pools-v2.js', 'utf8').includes('"./icons/');
 const repo = 'https://github.com/gzxu/genshin-gacha-analyzer';
 function wishes(name: string, list: object[]) {
   return {
@@ -30,18 +33,20 @@ const allPools = wishes('mixed.json', [
 ]);
 
 test.beforeEach(async ({ page }) => {
-  // CI 中用本地图片模拟图标服务，避免依赖外部网络。
-  await page.route('https://*.{mihoyo,hoyoverse}.com/**', (route) => {
-    if (route.request().resourceType() !== 'image') return route.fallback();
-    return route.fulfill({
-      path: 'src/resource/rarity_5_background.png',
-      headers: { 'access-control-allow-origin': '*' },
+  // 普通 yarn build 仍使用原始地址，只有这种构建需要模拟图片服务。
+  if (!localIcons) {
+    await page.route(/^https:\/\/(?:[\w.-]+\.(?:mihoyo|hoyoverse)\.com|enka\.network)\//, (route) => {
+      if (route.request().resourceType() !== 'image') return route.fallback();
+      return route.fulfill({
+        path: 'src/resource/rarity_5_background.png',
+        headers: { 'access-control-allow-origin': '*' },
+      });
     });
-  });
+  }
   await page.goto('./');
 });
 
-test('Pages 子路径只加载本地脚本，首页和合并页指向本仓库', async ({ page }) => {
+test('Pages 子路径只加载本地脚本，首页使用统一导入区并指向本仓库', async ({ page }) => {
   await expect(page).toHaveTitle('原神祈愿分析');
   await expect(page.locator('link[rel="icon"]')).toHaveAttribute(
     'href', 'https://avatars.githubusercontent.com/u/37564520?s=64&v=4',
@@ -50,12 +55,33 @@ test('Pages 子路径只加载本地脚本，首页和合并页指向本仓库',
   expect(await page.evaluate(() => Array.from(document.scripts).every(
     (script) => script.src && new URL(script.src).origin === location.origin,
   ))).toBe(true);
-  await expect(page.getByText(/如何获取抽卡记录/)).toHaveCount(0);
+  const guide = page.getByRole('link', { name: /如何获取祈愿历史记录/ });
+  await expect(guide).toBeVisible();
+  await expect(guide).toHaveAttribute('href', './export.html');
+  await expect(guide).toHaveAttribute('target', '_blank');
   const link = page.getByRole('link', { name: 'GitHub 仓库' });
   await expect(link).toHaveAttribute('href', repo);
-  await page.getByRole('button', { name: '合并多个抽卡记录文件' }).click();
-  await expect(page.getByText('导入 xlsx 文件或 json 文件')).toBeVisible();
-  await expect(link).toHaveAttribute('href', repo);
+  await expect(page.locator('input[type=file][multiple]')).toHaveCount(1);
+  await expect(page.getByRole('button', { name: /点击选择抽卡记录/ })).toBeVisible();
+  await expect(page.getByText(/请只合并同一账号/)).toBeVisible();
+  await expect(page.getByText(/文件不会上传/)).toBeVisible();
+});
+
+test('祈愿物品库排除旅行者和奇偶，武器图标来自 Enka', async ({ page }) => {
+  const keys = await page.evaluate(() => {
+    const { DATA_INFO, LOCALES_DATA } = window as any;
+    return [...new Set([DATA_INFO, ...Object.values(LOCALES_DATA)].flatMap(Object.keys))];
+  });
+  for (const key of ['aether', 'lumine', 'manekin', 'manekina']) {
+    expect(keys).not.toContain(key);
+  }
+
+  const source = await readFile('public/pools-v2.js', 'utf8');
+  const info: Record<string, { type: string; icon?: string }> =
+    JSON.parse(source.split('window.DATA_INFO = ')[1].trim().slice(0, -1));
+  expect(info.absolution.icon).toBe('https://enka.network/ui/UI_EquipIcon_Sword_Estoc.png');
+  const weapons = Object.values(info).filter((item) => item.type === 'weapon');
+  expect(weapons.every(({ icon }) => icon?.startsWith('https://enka.network/ui/'))).toBe(true);
 });
 
 test('赛索斯使用所选官网的角色头像', async ({ page }) => {
@@ -67,20 +93,45 @@ test('赛索斯使用所选官网的角色头像', async ({ page }) => {
     { name: '赛索斯', time: '2024-06-06 12:00:00', gacha_type: '301' },
   ]));
   await page.getByText('原数据', { exact: true }).click();
-  await expect(page.getByAltText('赛索斯')).toHaveAttribute('src', expected);
+  await expect(page.getByAltText('赛索斯')).toHaveAttribute('src', localIcons ? './icons/sethos.png' : expected);
+  expect(await readFile('public/pools-v2.js', 'utf8')).toContain(expected);
+});
+
+test('Pages 子路径下所有角色和武器图标都能在本站解码', async ({ page }) => {
+  test.skip(!localIcons, '普通构建使用原始地址');
+  const icons = await page.evaluate(() => {
+    const info = (window as any).DATA_INFO as Record<string, { icon?: string }>;
+    return [...new Set(Object.values(info).flatMap((item) => item.icon ?? []))];
+  });
+  expect(icons).toEqual(expect.arrayContaining(['./icons/zhongli.png', './icons/rust.png']));
+  expect(icons.filter((icon) => !/^\.\/icons\/[\w-]+\.png$/.test(icon))).toEqual([]);
+  const failed = await page.evaluate(async (urls) => {
+    const failures: string[] = [];
+    await Promise.all(urls.map(async (url) => {
+      const image = new Image();
+      image.src = url;
+      try {
+        await image.decode();
+      } catch {
+        failures.push(url);
+      }
+    }));
+    return failures;
+  }, icons);
+  expect(failed).toEqual([]);
 });
 
 test('合并后导出 Excel，再从首页导入', async ({ page }) => {
-  await page.getByRole('button', { name: '合并多个抽卡记录文件' }).click();
-  await page.locator('input[type=file]').setInputFiles([records, allPools]);
+  const chooser = page.waitForEvent('filechooser');
+  await page.getByRole('button', { name: /点击选择抽卡记录/ }).click();
+  await (await chooser).setFiles([records, allPools]);
   await expect(page.getByText(/共 3 抽/)).toHaveCount(1);
-  await expect(page.getByText(/共 9 抽/)).toHaveCount(1);
-  await page.getByRole('button', { name: '合并生成新文件' }).click();
+  await expect(page.getByText('已去除 3 条重复记录', { exact: false })).toBeVisible();
   await expect(page.getByText(/共 9 抽/)).toHaveCount(2);
   const download = page.waitForEvent('download');
-  await page.getByRole('button', { name: '导出Excel' }).click();
+  await page.getByRole('button', { name: '导出 Excel' }).click();
   const file = await download;
-  await page.getByRole('button', { name: '前往分析页' }).click();
+  await page.getByRole('button', { name: '继续分析' }).click();
   await expect(page.getByText('未收录甲[2]')).toBeVisible();
   expect(new URL(page.url()).hash).toBe('');
   await page.getByRole('button', { name: '更新数据' }).click();
@@ -97,6 +148,77 @@ test('合并后导出 Excel，再从首页导入', async ({ page }) => {
   await expect(page.locator('.ant-list-item')).toHaveCount(chronicled.length);
   await expect(page.getByText('未收录剑', { exact: true })).toBeVisible();
   await expect(page.getByText('资料不全', { exact: true })).toBeVisible();
+});
+
+test('拖入混合格式后追加和删除，剩一个仍可合并，清空后恢复单文件分析', async ({ page }) => {
+  const workbook = new ExcelJS.Workbook();
+  workbook.addWorksheet('角色活动祈愿').addRows([
+    ['时间', '名称'],
+    [known[0].time, known[0].name],
+    ['2026-12-01 12:00:00', '钟离'],
+  ]);
+  const drop = page.getByRole('button', { name: /点击选择抽卡记录/ });
+  await drop.drop({ files: [records, await workbookFile(workbook)] });
+  const result = page.getByRole('region', { name: '合并结果' });
+  await expect(result).toContainText('2024-01-02 至 2026-12-01（共 4 抽）');
+  await expect(result).toContainText('已去除 1 条重复记录');
+  await page.getByRole('button', { name: '删除 wishes.xlsx' }).click();
+  await expect(result).toContainText('共 3 抽');
+  await expect(result).toContainText('已去除 0 条重复记录');
+  await expect(result.getByRole('button', { name: '继续分析' })).toBeEnabled();
+  await page.getByRole('button', { name: /追加文件/ }).drop({ files: allPools });
+  await expect(result).toContainText('共 9 抽');
+  await expect(result).toContainText('已去除 3 条重复记录');
+  await page.getByRole('button', { name: '删除 wishes.json' }).click();
+  await expect(result).toContainText('已去除 0 条重复记录');
+  await page.getByRole('button', { name: '删除 mixed.json' }).click();
+  await expect(result).toHaveCount(0);
+  await drop.drop({ files: records });
+  await expect(page.getByText('钟离[1]')).toBeVisible();
+});
+
+test('首次解析失败可重选，多文件需删除失败项才能操作', async ({ page }) => {
+  const input = page.locator('input[type=file]');
+  const invalid = { ...records, buffer: Buffer.from('{') };
+  await input.setInputFiles(invalid);
+  await expect(page.getByText(/wishes.json：JSON 格式错误/)).toBeVisible();
+  await input.setInputFiles([records, wishes('empty.json', [])]);
+  await expect(page.getByText(/JSON 格式错误/)).toHaveCount(0);
+  await expect(page.getByText(/解析失败：没有在该文件中发现可以解析的内容/)).toBeVisible();
+  await expect(page.getByText(/解析成功/)).toBeVisible();
+  await expect(page.getByText(/共 3 抽/)).toBeVisible();
+  const analyze = page.getByRole('button', { name: '继续分析' });
+  const download = page.getByRole('button', { name: '导出 Excel' });
+  await expect(analyze).toBeDisabled();
+  await expect(download).toBeDisabled();
+  await page.getByRole('button', { name: '删除 empty.json' }).click();
+  await expect(download).toBeEnabled();
+  await analyze.click();
+  await expect(page.getByText('钟离[1]')).toBeVisible();
+});
+
+test('追加文件解析期间不能使用之前的合并结果', async ({ page }) => {
+  const input = page.locator('input[type=file]');
+  await input.setInputFiles([records, allPools]);
+  const result = page.getByRole('region', { name: '合并结果' });
+  await expect(result).toContainText('共 9 抽');
+  const workbook = new ExcelJS.Workbook();
+  workbook.addWorksheet('武器活动祈愿').addRows([
+    ['时间', '名称'],
+    ['2026-01-01 12:00:00', '弓藏'],
+  ]);
+  let release!: () => void;
+  const gate = new Promise<void>((resolve) => { release = resolve; });
+  await page.route('**/exceljs*.js', async (route) => {
+    await gate;
+    await route.continue();
+  });
+  await input.setInputFiles(await workbookFile(workbook));
+  await expect(result).not.toContainText('共 9 抽');
+  await expect(result.getByRole('button', { name: '导出 Excel' })).toBeDisabled();
+  await expect(result.getByRole('button', { name: '继续分析' })).toBeDisabled();
+  release();
+  await expect(result).toContainText('共 10 抽');
 });
 
 async function exportPng(page: Page, button: Locator, filename: string) {
@@ -134,7 +256,7 @@ test('导入记录仅保存在内存，刷新回到首页', async ({ page }) => 
   await expect(page.getByRole('button', { name: '复制链接' })).toHaveCount(0);
   await expect(page).toHaveURL(url);
   await page.reload();
-  await expect(page.getByRole('button', { name: '合并多个抽卡记录文件' })).toBeVisible();
+  await expect(page.getByRole('button', { name: /点击选择抽卡记录/ })).toBeVisible();
   await expect(page.getByText('钟离[1]')).toHaveCount(0);
 });
 
@@ -190,12 +312,16 @@ test('未收录物品可在普通卡池展示和导出图片', async ({ page }) 
   await exportPng(page, buttons.last(), 'wordCloud.png');
 });
 
-async function importWorkbook(page: Page, workbook: ExcelJS.Workbook) {
-  await page.locator('input[type=file]').setInputFiles({
+async function workbookFile(workbook: ExcelJS.Workbook) {
+  return {
     name: 'wishes.xlsx',
     mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
     buffer: Buffer.from(await workbook.xlsx.writeBuffer()),
-  });
+  };
+}
+
+async function importWorkbook(page: Page, workbook: ExcelJS.Workbook) {
+  await page.locator('input[type=file]').setInputFiles(await workbookFile(workbook));
 }
 
 test('同一工作簿按各表的列名解析，集录与角色祈愿分别计算保底', async ({ page }) => {
@@ -237,15 +363,13 @@ test('跨文件按长 ID 去重，同秒同名的不同抽卡保留并按 ID 计
   const c = { ...base, id: '90071992547409922', name: '安娜丝塔夏' };
   const first = wishes('first.json', [c, b]);
   const second = wishes('second.json', [a, { ...c, gacha_type: '400' }]);
-  await page.getByRole('button', { name: '合并多个抽卡记录文件' }).click();
   const input = page.locator('input[type=file]');
   await input.setInputFiles([first, second]);
   await expect(page.getByText(/共 2 抽/)).toHaveCount(2);
-  await page.getByRole('button', { name: '合并生成新文件' }).click();
   await expect(page.getByText(/共 3 抽/)).toBeVisible();
 
   const download = page.waitForEvent('download');
-  await page.getByRole('button', { name: '导出Excel' }).click();
+  await page.getByRole('button', { name: '导出 Excel' }).click();
   const buffer = await readFile(await (await download).path());
   const workbook = new ExcelJS.Workbook();
   await workbook.xlsx.load(new Uint8Array(buffer).buffer);
@@ -255,16 +379,14 @@ test('跨文件按长 ID 去重，同秒同名的不同抽卡保留并按 ID 计
 
   // 再次合并导出的 Excel 和另一条同秒同名记录，必须能区分新旧 ID。
   await page.reload();
-  await page.getByRole('button', { name: '合并多个抽卡记录文件' }).click();
   await input.setInputFiles([
     { name: 'export.xlsx', mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', buffer },
     wishes('more.json', [b, { ...base, id: '90071992547409923' }]),
   ]);
   await expect(page.getByText(/共 3 抽/)).toBeVisible();
   await expect(page.getByText(/共 2 抽/)).toBeVisible();
-  await page.getByRole('button', { name: '合并生成新文件' }).click();
   await expect(page.getByText(/共 4 抽/)).toBeVisible();
-  await page.getByRole('button', { name: '前往分析页' }).click();
+  await page.getByRole('button', { name: '继续分析' }).click();
   await expect(page.getByText('安娜丝塔夏[3]')).toBeVisible();
   await page.getByText('成就表', { exact: true }).click();
   await expect(page.getByText('「不倒翁」')).toBeVisible();
@@ -272,10 +394,7 @@ test('跨文件按长 ID 去重，同秒同名的不同抽卡保留并按 ID 计
 
 test('无 ID 的旧记录按最大出现次数合并，保留同一文件内的重复物品', async ({ page }) => {
   const item = { name: '弓藏', time: '2026-02-03 10:00:00', gacha_type: '500' };
-  await page.getByRole('button', { name: '合并多个抽卡记录文件' }).click();
   const input = page.locator('input[type=file]');
-  await input.setInputFiles(wishes('short.json', [{ ...item, id: '0' }]));
-  await expect(page.getByText(/共 1 抽/)).toBeVisible();
   const legacy = new ExcelJS.Workbook();
   legacy.addWorksheet('集录祈愿').addRows([
     ['时间', '名称'],
@@ -283,11 +402,14 @@ test('无 ID 的旧记录按最大出现次数合并，保留同一文件内的�
     [item.time, item.name],
     [item.time, item.name],
   ]);
-  await importWorkbook(page, legacy);
-  await expect(page.getByText(/共 3 抽/)).toBeVisible();
+  await input.setInputFiles([
+    wishes('short.json', [{ ...item, id: '0' }]),
+    await workbookFile(legacy),
+  ]);
+  await expect(page.getByText(/共 1 抽/)).toBeVisible();
+  await expect(page.getByText(/已去除 1 条重复记录/)).toBeVisible();
   await input.setInputFiles(wishes('new.json', [{ ...item, id: '100' }, { ...item, id: '101' }]));
   await expect(page.getByText(/共 2 抽/)).toBeVisible();
-  await page.getByRole('button', { name: '合并生成新文件' }).click();
   await expect(page.getByText(/共 3 抽/)).toHaveCount(2);
 });
 
@@ -316,10 +438,8 @@ test.describe('Excel 日期和单元格兼容', () => {
 
 test('ExcelJS 加载失败时提示错误，导出按钮退出加载状态', async ({ page }) => {
   await page.route('**/exceljs*.js', (route) => route.abort());
-  await page.getByRole('button', { name: '合并多个抽卡记录文件' }).click();
-  await page.locator('input[type=file]').setInputFiles(records);
-  await page.getByRole('button', { name: '合并生成新文件' }).click();
-  const button = page.getByRole('button', { name: '导出Excel' });
+  await page.locator('input[type=file]').setInputFiles([records, allPools]);
+  const button = page.getByRole('button', { name: '导出 Excel' });
   await button.click();
   await expect(page.locator('.ant-message-error')).toContainText('导出失败');
   await expect(button).not.toHaveClass(/ant-btn-loading/);
@@ -327,16 +447,14 @@ test('ExcelJS 加载失败时提示错误，导出按钮退出加载状态', asy
 });
 
 test('Excel 写入失败后可在原页面重新导出', async ({ page }) => {
-  await page.getByRole('button', { name: '合并多个抽卡记录文件' }).click();
   const excelModule = page.waitForResponse('**/exceljs*.js');
   const workbook = new ExcelJS.Workbook();
   workbook.addWorksheet('角色活动祈愿').addRows([
     ['时间', '名称'],
     ['2026-12-16 12:00:00', '达妮卡'],
   ]);
-  await importWorkbook(page, workbook);
+  await page.locator('input[type=file]').setInputFiles([await workbookFile(workbook), records]);
   await expect(page.getByText(/共 1 抽/)).toBeVisible();
-  await page.getByRole('button', { name: '合并生成新文件' }).click();
   // 只让第一次写入失败，验证真实工作簿可以在恢复后下载。
   await page.evaluate(async (url) => {
     const { default: ExcelJS } = await import(url);
@@ -347,7 +465,7 @@ test('Excel 写入失败后可在原页面重新导出', async ({ page }) => {
       throw new Error('模拟写入失败');
     };
   }, (await excelModule).url());
-  const button = page.getByRole('button', { name: '导出Excel' });
+  const button = page.getByRole('button', { name: '导出 Excel' });
   await button.click();
   await expect(page.locator('.ant-message-error')).toContainText('导出失败');
   await expect(button).not.toHaveClass(/ant-btn-loading/);

@@ -1,17 +1,19 @@
 import React, { useEffect, useMemo, useRef, useState, FC, useContext } from 'react';
 import { TParsedData } from 'types';
 
+type Page = 'load' | 'show';
+
 type GlobalContextType = {
-  page: string;
+  page: Page;
   parsedData: TParsedData;
   isVertical: boolean;
-  updatePage: (page: string) => void;
+  updatePage: (page: Page) => void;
   updateParsedData: (parsedData: TParsedData) => void;
 };
 
 export const GlobalContext = React.createContext<GlobalContextType>({
   parsedData: undefined as any,
-  page: '',
+  page: 'load',
   isVertical: false,
   updateParsedData: (() => {}) as any,
   updatePage: (() => {}) as any,
@@ -34,7 +36,7 @@ export const useGlobalContext = function () {
 
 export const GlobalContextProvider: FC<{}> = function ({ children }) {
   const [parsedData, updateParsedData] = useState<TParsedData>();
-  const [page, updatePage] = useState<string>('');
+  const [page, updatePage] = useState<Page>('load');
   const initInfo = useMemo(() => getInfo(), []);
   const [isVertical, setVertical] = useState(initInfo.isVertical);
   const isVerticalRef = useRef<boolean>(isVertical);
