@@ -6,17 +6,10 @@ import { useGlobalContext } from 'context/GlobalContext';
 import { CacheContextProvider } from 'context/CacheContext';
 import { Achievements } from './Achievements';
 import CustomSider from './CustomSider';
+import { loadShowData, loadTimeline } from './secondaryPages';
 
-const ShowData = lazy(() =>
-  import('./ShowData').then((module) => ({
-    default: module.ShowData,
-  })),
-);
-const Timeline = lazy(() =>
-  import('./Timeline').then((module) => ({
-    default: module.Timeline,
-  })),
-);
+const ShowData = lazy(loadShowData);
+const Timeline = lazy(loadTimeline);
 const AnalysisChart = lazy(() =>
   import('./AnalysisChart').then((module) => ({
     default: module.AnalysisChart,

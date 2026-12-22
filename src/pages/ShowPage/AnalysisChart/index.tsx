@@ -2,7 +2,7 @@
 import { css } from '@emotion/react';
 import { Button } from 'antd';
 import { useCacheContext } from 'context/CacheContext';
-import { FC, useCallback, useMemo } from 'react';
+import { FC, useCallback, useEffect, useMemo, useRef } from 'react';
 import DownloadOutlined from '@ant-design/icons/DownloadOutlined';
 import { DataItem } from 'types';
 import { PoolAnalysis } from './PoolAnalysis';
@@ -15,12 +15,20 @@ import WordCloudCharts from './WordCloudCharts';
 import renderPngTip from 'utils/renderPngTip';
 import downloadCanvas from 'utils/downloadCanvas';
 import { DataActions } from 'components/DataActions';
+import { schedulePagePreload } from '../secondaryPages';
 
 interface AnalysisChartProps {}
 
 export const AnalysisChart: FC<AnalysisChartProps> = ({}) => {
   const localCache = useCacheContext();
   const { isVertical, parsedData } = useGlobalContext();
+
+  // Offscreen charts mount lazily. Only wait for the first visible pie.
+  const cancelPreload = useRef<() => void>();
+  const handleChartFinished = useCallback(() => {
+    cancelPreload.current ??= schedulePagePreload();
+  }, []);
+  useEffect(() => () => cancelPreload.current?.(), []);
 
   const validSheetKeys = useMemo(() => {
     return POOL_TYPES.filter((sheetKey) => parsedData[sheetKey] && parsedData[sheetKey].length > 0);
@@ -78,11 +86,14 @@ export const AnalysisChart: FC<AnalysisChartProps> = ({}) => {
           margin: 10px 0;
         `}
       >
-        {validSheetKeys
-          .map((key, index) => {
-            return <PoolAnalysis poolType={key} data={parsedData[key]} key={key} />;
-          })
-          .filter((v) => !!v)}
+        {validSheetKeys.map((key) => (
+          <PoolAnalysis
+            key={key}
+            poolType={key}
+            data={parsedData[key]}
+            onChartFinished={handleChartFinished}
+          />
+        ))}
       </div>
       <div
         css={css`

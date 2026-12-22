@@ -5,7 +5,7 @@ import { COLOR, FONT_FAMILY } from 'const';
 import { ECharts } from 'echarts/core';
 import takeRight from 'lodash/takeRight';
 import meanBy from 'lodash/meanBy';
-import { FC, useCallback, useRef } from 'react';
+import { FC, useCallback } from 'react';
 import { DataItem, TPoolType } from 'types';
 import { timeFormatter, percent, getColorByPercent } from './utils';
 import { useCacheMemo } from 'context/CacheContext';
@@ -17,9 +17,10 @@ import { i18n } from 'utils/i18n';
 interface PoolAnalysisProps {
   poolType: TPoolType;
   data: DataItem[];
+  onChartFinished: () => void;
 }
 
-export const PoolAnalysis: FC<PoolAnalysisProps> = ({ poolType, data }) => {
+export const PoolAnalysis: FC<PoolAnalysisProps> = ({ poolType, data, onChartFinished }) => {
   const info = useCacheMemo(
     () => {
       // 解析数据
@@ -72,10 +73,12 @@ export const PoolAnalysis: FC<PoolAnalysisProps> = ({ poolType, data }) => {
     [data],
     poolType,
   );
-  const chartRef = useRef<ECharts>();
   const handlePieChartCreate = useCallback(
     (chart: ECharts) => {
-      chartRef.current = chart;
+      chart.on('finished', function finished() {
+        chart.off('finished', finished);
+        onChartFinished();
+      });
       const textStyle = {
         fontFamily: FONT_FAMILY,
         fontStyle: 'normal',
@@ -111,7 +114,7 @@ export const PoolAnalysis: FC<PoolAnalysisProps> = ({ poolType, data }) => {
         ],
       });
     },
-    [info],
+    [info, onChartFinished],
   );
   const getColorByCount = (count: number) => {
     return getColorByPercent(count / info.poolMax);

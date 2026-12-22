@@ -260,6 +260,41 @@ test('导入记录仅保存在内存，刷新回到首页', async ({ page }) => 
   await expect(page.getByText('钟离[1]')).toHaveCount(0);
 });
 
+test('分析图绘制后等到空闲才预加载其他页面，切页复用脚本和粗体字体', async ({ page }) => {
+  await page.evaluate(() => {
+    // 暂停空闲回调，让测试可以分别检查调度和实际下载。
+    const requestIdle = window.requestIdleCallback.bind(window);
+    window.requestIdleCallback = (callback) => {
+      (window as any).runIdle = () => requestIdle(callback);
+      return 1;
+    };
+    window.cancelIdleCallback = () => { delete (window as any).runIdle; };
+  });
+  const assets = () => page.evaluate(() => performance.getEntriesByType('resource')
+    .map(({ name }) => name.match(/\/(ShowData|Timeline|HYWenHei-85W)-/)?.[1])
+    .filter(Boolean).sort());
+  expect(await assets()).toEqual([]);
+  await page.locator('input[type=file]').setInputFiles(records);
+  await expect(page.locator('#main-container canvas').first()).toBeVisible();
+  await page.waitForFunction(() => !!(window as any).runIdle);
+  expect(await assets()).toEqual([]);
+  await page.evaluate(() => (window as any).runIdle());
+  await expect.poll(assets).toEqual(['HYWenHei-85W', 'ShowData', 'Timeline']);
+  await page.waitForFunction(() => document.fonts.check('16px "HYWenHei-85W"'));
+
+  const extra: string[] = [];
+  page.on('request', (request) => {
+    if (['script', 'font'].includes(request.resourceType())) extra.push(request.url());
+  });
+  await page.getByText('时间轴', { exact: true }).click();
+  await expect(page.getByText(/点击图中数据/)).toBeVisible();
+  await page.getByText('原数据', { exact: true }).click();
+  await expect(page.getByText('香菱', { exact: true })).toBeVisible();
+  await page.getByText('成就表', { exact: true }).click();
+  await expect(page.getByText('「欧皇时刻」')).toBeVisible();
+  expect(extra).toEqual([]);
+});
+
 test('原数据页支持筛选和重置', async ({ page }) => {
   await page.locator('input[type=file]').setInputFiles(records);
   await page.getByText('原数据', { exact: true }).click();
