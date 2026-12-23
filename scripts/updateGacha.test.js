@@ -3,8 +3,9 @@ const fs = require('node:fs');
 const { tmpdir } = require('node:os');
 const path = require('node:path');
 const { test } = require('node:test');
-const { mergePools, sync } = require('./updateGacha');
+const { mergeItems, mergePools, sync } = require('./updateGacha');
 const { catalog, files, generateData, manual, periods, readSnapshots } = require('./generateData');
+const { verifyUpdate } = require('./verifyGachaUpdate');
 
 const pool = (type, name, five, four) => ({
   type, name, id: 'test-' + type, five, four, inventory: [],
@@ -15,6 +16,20 @@ const pools = [
   pool(400, '角色二', ['达妮卡'], ['砂糖']),
   pool(302, '武器', ['测试乙'], ['祭礼残章']),
 ];
+
+test('直推前对比已提交的历史、归档和前端物品，拒绝缺失或不匹配的数据', () => {
+  const next = readSnapshots();
+  const output = generateData(next);
+  const previous = { ...next, output };
+  verifyUpdate(previous, next, output);
+  assert.throws(() => verifyUpdate(previous, { ...next, pools: [] }, output), /历史卡池被删除/);
+  assert.throws(() => verifyUpdate(previous, { ...next, items: [] }, output), /归档物品被删除/);
+  assert.throws(() => verifyUpdate(previous, next, output + 'extra'), /前端数据与快照不一致/);
+  for (const type of ['character', 'weapon']) {
+    const older = 'window.DATA_INFO = ' + JSON.stringify({ missing: { type, rarity: 4 } }) + ';';
+    assert.throws(() => verifyUpdate({ ...previous, output: older }, next, output), /角色或武器缺失/);
+  }
+});
 
 test('国服时间按日期标准化，双角色池按期合并，同日接档 18 点开始', () => {
   const rows = mergePools([], pools.toReversed(), []);
@@ -35,6 +50,27 @@ test('国服时间按日期标准化，双角色池按期合并，同日接档 1
   assert.throws(() => periods(rows, 'character', [{ ...first[0], five: ['其他人'] }]), /档期冲突/);
   assert.throws(() => periods(rows.filter(p => p.type === 400), 'character', []), /缺少同期/);
   assert.throws(() => periods([...rows, { ...next, from: '2090-01-15 06:00:00' }], 'character', []), /重叠/);
+});
+
+test('保留下线卡池和物品，拒绝重复键、类型或星级变更、同池物品缺失', () => {
+  const item = { name: '测试甲', type: 'character', rarity: 5 };
+  const merge = (archive, incoming) => mergeItems(archive, incoming, new Map(), []);
+  const [current, previous] = mergePools([], pools.slice(0, 2), []);
+  assert.throws(() => mergePools([current, current], [], []), /卡池 ID.*重复/);
+  assert.throws(() => mergePools([], [current, current], []), /卡池 ID.*重复/);
+  assert.throws(() => merge([item, item], []), /物品名.*重复/);
+  assert.throws(() => merge([], [item, item]), /物品名.*重复/);
+  for (const change of [{ rarity: 4 }, { type: 'weapon' }]) {
+    assert.throws(() => merge([item], [{ ...item, ...change }]), /类型或星级/);
+  }
+  const added = { name: '测试丙', type: 'weapon', rarity: 4 };
+  assert.deepEqual(new Set(merge([item], [added])), new Set([item, added]));
+  const more = { ...current, four: ['香菱', ...current.four] };
+  assert.deepEqual(mergePools([current, previous], [more], []), [more, previous]);
+  assert.throws(() => mergePools([more], [current], []), /缺少已收录物品.*香菱/);
+  assert.throws(() => mergePools([current], [{ ...current, five: ['其他角色'] }], []), /缺少已收录物品.*测试甲/);
+  const permanent = { ...pool(200, '常驻', [], []), inventory: ['琴', '迪卢克'] };
+  assert.throws(() => mergePools([permanent], [{ ...permanent, inventory: ['琴'] }], []), /缺少已收录物品.*迪卢克/);
 });
 
 test('去掉数据库中的角色和武器，祈愿数据补齐新物品，数据库追上后只保留一个键', () => {
@@ -86,6 +122,28 @@ function fixture(t) {
   };
   return { paths, fetchImpl };
 }
+
+test('角色和武器 UP 的类别或星级不符时终止，保留原快照', async t => {
+  const { paths, fetchImpl } = fixture(t);
+  for (const [type, field, change] of [
+    [301, 'r5_prob_list', { item_type: '武器' }],
+    [400, 'r5_prob_list', { item_type: '武器' }],
+    [302, 'r4_prob_list', { item_type: '角色' }],
+    [301, 'r4_up_items', { rank: 5 }],
+    [302, 'r5_up_items', { item_type_cn: '角色' }],
+  ]) {
+    const malformed = async url => {
+      const response = await fetchImpl(url);
+      if (!url.toString().endsWith(`/test-${type}/zh-cn.json`)) return response;
+      const detail = await response.json();
+      Object.assign(detail[field][0], change);
+      return Response.json(detail);
+    };
+    await assert.rejects(sync({ paths, fetchImpl: malformed }), /UP 物品/);
+  }
+  for (const file of [paths.pools, paths.items]) assert.equal(fs.readFileSync(file, 'utf8'), '[]\n');
+  assert.equal(fs.existsSync(paths.output), false);
+});
 
 test('离线恢复角色、武器、头像及星级，预览和失败均不改写文件', async t => {
   const options = fixture(t);

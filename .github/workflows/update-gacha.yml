@@ -11,11 +11,9 @@ concurrency:
 
 permissions:
   contents: read
-  pull-requests: read
 
 env:
-  BRANCH: automation/update-gacha
-  SNAPSHOTS: scripts/data/gacha-items.json scripts/data/gacha-pools.json scripts/character-icons.json
+  DATA_FILES: scripts/data/gacha-items.json scripts/data/gacha-pools.json scripts/character-icons.json public/pools-v2.js
 
 jobs:
   prepare:
@@ -23,41 +21,10 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       changed: ${{ steps.changes.outputs.changed }}
-      head: ${{ steps.pending.outputs.head }}
-      pr: ${{ steps.pending.outputs.pr }}
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0
           persist-credentials: false
-      - id: pending
-        name: Restore pending snapshots on top of main
-        env:
-          GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          read -ra sources <<< "$SNAPSHOTS"
-          head=$(git rev-parse -q --verify "refs/remotes/origin/$BRANCH" || true)
-          pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&base=main&head=$GITHUB_REPOSITORY_OWNER:$BRANCH" --jq '.[0].number // empty')
-          echo "head=$head" >> "$GITHUB_OUTPUT"
-          echo "pr=$pr" >> "$GITHUB_OUTPUT"
-          if [[ -n "$head" ]]; then
-            # Never overwrite unrelated changes on the bot branch.
-            git diff --quiet "HEAD...$head" -- . "${sources[@]/#/:!}" ':!public/pools-v2.js' || {
-              echo "::error::Unexpected files on $BRANCH"
-              exit 1
-            }
-          fi
-          if [[ -n "$pr" ]]; then
-            # Only merge regular JSON files. Scripts and generated JS always start from main.
-            for file in "${sources[@]}"; do
-              [[ $(git ls-tree "$head" -- "$file") == '100644 blob '* ]] || {
-                echo "::error::Missing or unexpected file type on $BRANCH for $file"
-                exit 1
-              }
-            done
-            git diff --no-renames "HEAD...$head" -- "${sources[@]}" | git apply --3way --allow-empty
-          fi
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
@@ -65,28 +32,35 @@ jobs:
       - run: corepack enable
       - run: yarn install --frozen-lockfile
       - run: yarn updateGacha
-        env:
-          GACHA_REPORT_PATH: ${{ runner.temp }}/gacha-report.md
       - id: changes
-        name: Collect changed data
+        name: Check changes against the current catalog
         shell: bash
-        env:
-          COMPARE: ${{ steps.pending.outputs.pr && steps.pending.outputs.head || github.sha }}
         run: |
-          read -ra files <<< "$SNAPSHOTS public/pools-v2.js"
-          if git diff --quiet "$COMPARE" -- "${files[@]}" || git diff --quiet HEAD -- "${files[@]}"; then
-            echo "与主分支或待合并 PR 相比没有新增数据，跳过提交。" >> "$GITHUB_STEP_SUMMARY"
+          read -ra files <<< "$DATA_FILES"
+          git diff --quiet HEAD -- . "${files[@]/#/:!}" || {
+            echo "::error::同步修改了数据清单以外的文件。"
+            exit 1
+          }
+          if git diff --quiet HEAD -- "${files[@]}"; then
+            echo "数据未变化，跳过提交和发布。" >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
+          node scripts/verifyGachaUpdate.js
           mkdir "$RUNNER_TEMP/gacha"
           cp --parents "${files[@]}" "$RUNNER_TEMP/gacha"
-          cp "$RUNNER_TEMP/gacha-report.md" "$RUNNER_TEMP/gacha/"
           echo "changed=true" >> "$GITHUB_OUTPUT"
-      - name: Verify updated data
+      - if: steps.changes.outputs.changed == 'true'
+        run: yarn build
+      - uses: actions/cache@v5
+        if: steps.changes.outputs.changed == 'true'
+        with:
+          path: .cache/icons
+          key: item-icons-v1-${{ hashFiles('build/pools-v2.js') }}
+          restore-keys: item-icons-v1-
+      - name: Verify publication with real icons
         if: steps.changes.outputs.changed == 'true'
         run: |
-          yarn build
-          node tests/prepareIcons.js
+          yarn downloadIcons
           yarn playwright install --with-deps chromium --only-shell
           EXPECT_LOCAL_ICONS=1 yarn test
       - uses: actions/upload-artifact@v7
@@ -97,13 +71,12 @@ jobs:
           retention-days: 1
           if-no-files-found: error
 
-  pull-request:
+  push:
     needs: prepare
     if: needs.prepare.outputs.changed == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      pull-requests: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -112,30 +85,39 @@ jobs:
         with:
           name: gacha-data
           path: ${{ runner.temp }}/gacha
-      - name: Open or update the data pull request
+      - name: Push only the verified data to main
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          PREVIOUS: ${{ needs.prepare.outputs.head }}
-          PR: ${{ needs.prepare.outputs.pr }}
         run: |
-          read -ra files <<< "$SNAPSHOTS public/pools-v2.js"
+          read -ra files <<< "$DATA_FILES"
           for file in "${files[@]}"; do
-            cp "$RUNNER_TEMP/gacha/$file" "$file"
+            src="$RUNNER_TEMP/gacha/$file"
+            [[ -f "$src" && -s "$src" && ! -L "$src" ]] || {
+              echo "::error::缺少有效的验证文件 $file"
+              exit 1
+            }
+            cp "$src" "$file"
           done
           git add -- "${files[@]}"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m "Update gacha data"
+          git commit -m "Update gacha data" -- "${files[@]}"
           [[ $(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha) == "$GITHUB_SHA" ]] || {
-            echo "::error::main changed during the update. Please rerun."
+            echo "::error::同步期间 main 已更新，请在最新 main 上重新运行。"
             exit 1
           }
-          git -c 'credential.helper=!gh auth git-credential' push \
-            --force-with-lease="refs/heads/$BRANCH:$PREVIOUS" origin "HEAD:refs/heads/$BRANCH"
-          report="$RUNNER_TEMP/gacha/gacha-report.md"
-          if [[ -n "$PR" ]]; then
-            gh api --method PATCH "repos/$GITHUB_REPOSITORY/pulls/$PR" -F "body=@$report" --jq .html_url
-          else
-            gh pr create --base main --head "$BRANCH" --title '更新原神祈愿数据' --body-file "$report"
-          fi
+          git -c 'credential.helper=!gh auth git-credential' push origin HEAD:refs/heads/main
+          echo "已推送 $(git rev-parse HEAD) 到 main。" >> "$GITHUB_STEP_SUMMARY"
+
+  # GITHUB_TOKEN 的推送不会触发 push 工作流。单独的任务允许仅重试发布请求。
+  publish:
+    needs: push
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Trigger the Pages workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run main.yml --ref main --repo "$GITHUB_REPOSITORY"

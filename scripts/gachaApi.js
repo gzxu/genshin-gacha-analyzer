@@ -66,10 +66,15 @@ function readUp(detail, rank, items, rows, expectedType) {
   const up = detail[`r${rank}_up_items`] ?? marked;
   if (!Array.isArray(up) || (expectedType && !up.length)) throw new Error(`${rank} 星 UP 列表异常`);
   const names = new Set();
-  for (const { item_name: name, item_img: icon } of up) {
+  for (const { item_name: name, item_img: icon, item_type, item_type_cn, rank: star } of up) {
     const item = items.get(name);
     if (!item || item.rarity !== rank || (expectedType && item.type !== expectedType) || names.has(name)) {
       throw new Error(`UP 物品异常，${name}`);
+    }
+    const expectedLabel = item.type === 'character' ? '角色' : '武器';
+    if ((star != null && Number(star) !== rank) ||
+        [item_type, item_type_cn].some(label => label != null && label !== expectedLabel)) {
+      throw new Error(`UP 物品类型或星级冲突，${name}`);
     }
     names.add(name);
     if (icon) {

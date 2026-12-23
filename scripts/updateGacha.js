@@ -9,12 +9,31 @@ const poolTypes = { 200: '常驻', 301: '角色', 400: '角色活动-2', 302: '�
 const compare = (a, b) => a < b ? -1 : a > b ? 1 : 0;
 const familyOf = type => type === 302 ? 'weapon' : [301, 400].includes(type) ? 'character' : null;
 
+function indexUnique(rows, key) {
+  const result = new Map();
+  for (const row of rows) {
+    const value = row[key];
+    if (typeof value !== 'string' || !value.trim() || result.has(value)) {
+      throw new Error(`${key === 'id' ? '卡池 ID' : '物品名'}为空或重复，${value}`);
+    }
+    result.set(value, row);
+  }
+  return result;
+}
+
 function mergePools(archive, incoming, report) {
-  const saved = new Map(archive.map(p => [p.id, p]));
-  for (const pool of incoming) {
+  const saved = indexUnique(archive, 'id');
+  for (const pool of indexUnique(incoming, 'id').values()) {
     const old = saved.get(pool.id);
     if (old && (old.type !== pool.type || day(old.from) !== day(pool.from))) {
       throw new Error(`卡池 ID 对应多个档期，${pool.id}`);
+    }
+    // 上游只返回现有卡池。对同一个 ID 允许新增或调整顺序，移除物品需人工核实。
+    if (old) {
+      for (const field of ['five', 'four', 'inventory']) {
+        const missing = old[field].filter(name => !pool[field].includes(name));
+        if (missing.length) throw new Error(`卡池 ${pool.id} 缺少已收录物品，${missing.join('、')}`);
+      }
     }
     // 保留国服日期，不经过运行环境的本地时区。同日换池的两个闭区间在 18 点交接。
     const family = familyOf(pool.type);
@@ -38,10 +57,10 @@ function mergePools(archive, incoming, report) {
 }
 
 function mergeItems(archive, incoming, known, report) {
-  const saved = new Map(archive.map(item => [item.name, item]));
+  const saved = indexUnique(archive, 'name');
   const additions = [];
   const pictures = [];
-  for (const item of incoming) {
+  for (const item of indexUnique(incoming, 'name').values()) {
     const old = saved.get(item.name);
     if (old && (old.type !== item.type || old.rarity !== item.rarity)) {
       throw new Error(`物品类型或星级发生变化，${item.name}`);
@@ -92,20 +111,21 @@ async function sync({ dryRun = false, fetchImpl = fetch, paths = files } = {}) {
   return { changes, report };
 }
 
-function summary(lines) {
+function summary(lines, exitCode) {
   const markdown = '## 国服祈愿同步\n\n' +
     lines.map(line => '- ' + line.replace(/[\r\n]/g, ' ').replace(/[<>@]/g, '')).join('\n') + '\n';
-  console.log(markdown);
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, markdown);
   if (process.env.GACHA_REPORT_PATH) fs.writeFileSync(process.env.GACHA_REPORT_PATH, markdown);
+  // 头像请求超时后，代理连接可能仍在等待响应。文件已同步写完，等控制台输出完成即可退出。
+  process.stdout.write(markdown, () => process.exit(exitCode));
 }
 
 module.exports = { sync, mergePools, mergeItems };
 
 if (require.main === module) {
   http.setGlobalProxyFromEnv?.();
-  sync({ dryRun: process.argv.includes('--dry-run') }).then(({ report }) => summary(report)).catch(error => {
-    summary([`同步失败，${error.message}`]);
-    process.exitCode = 1;
-  });
+  sync({ dryRun: process.argv.includes('--dry-run') }).then(
+    ({ report }) => summary(report, 0),
+    error => summary([`同步失败，${error.message}`], 1),
+  );
 }

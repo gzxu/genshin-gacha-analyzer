@@ -53,9 +53,11 @@ For the full suite, stop the preview server, install Chromium once with `yarn pl
 
 The [weekly workflow](../.github/workflows/update-gacha.yml) runs on Wednesdays at 12:00 UTC+8. To retry, select `main` under **Actions → Update gacha data → Run workflow**. It reads the [public mainland China banner list](https://operation-webstatic.mihoyo.com/gacha_info/hk4e/cn_gf01/gacha/list.json) without a game account or wish history URL.
 
-When data changes and tests pass, the workflow opens or updates a single PR from `automation/update-gacha` to `main`. Each run carries forward pending snapshots from the open PR. Review the summary and diff, then merge manually to trigger the Pages deployment.
+When data changes, the workflow checks banner history, items and rarities against the current commit. It builds the site and runs the tests with real icons. After all checks pass, the bot pushes only the banner and item snapshots, character portrait list and `public/pools-v2.js` directly to `main`, then triggers the Pages workflow. Unchanged data skips both the push and deployment.
 
-Enable **Allow GitHub Actions to create and approve pull requests** under **Settings → Actions → General → Workflow permissions**. Only the PR job requests `contents: write` and `pull-requests: write`. The workflow never approves or merges PRs. If the PR shows **Approve workflows to run**, review the changes before approving the checks.
+Repository rules must allow GitHub Actions to push directly to `main`. Only the push job requests `contents: write`. If `main` advances during the sync, start a new run on the latest `main`. The workflow never force-pushes.
+
+Pushes made with `GITHUB_TOKEN` do not trigger downstream `push` workflows. The separate `publish` job requests `actions: write` to dispatch `main.yml`. If dispatch fails after a successful push, retry just `publish`. For build or deployment failures, retry the failed jobs in **Build and deploy to GitHub Pages**.
 
 | Command | Purpose |
 | --- | --- |

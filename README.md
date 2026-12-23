@@ -61,9 +61,11 @@ yarn start
 
 [每周同步](.github/workflows/update-gacha.yml)定于北京时间周三 12:00 运行，也可在 **Actions → Update gacha data → Run workflow** 选择 `main` 补跑。任务读取[国服公开卡池](https://operation-webstatic.mihoyo.com/gacha_info/hk4e/cn_gf01/gacha/list.json)，无需登录或提供祈愿记录链接。
 
-有变化且测试通过时，任务从 `automation/update-gacha` 向 `main` 创建或更新一个 PR。后续同步会保留该 PR 中尚未合并的快照。请检查摘要和差异，手动合并后由 Pages 工作流发布。
+有变化时，任务对照当前提交检查历史卡池、物品和星级，再用真实图标构建并运行测试。全部通过后，机器人只将卡池快照、物品快照、角色头像列表和 `public/pools-v2.js` 直接推送到 `main`，随后触发 Pages 发布。没有变化时跳过提交和发布。
 
-首次启用时，在 **Settings → Actions → General → Workflow permissions** 允许 GitHub Actions 创建和批准 PR。只有提交 PR 的任务需要 `contents: write` 和 `pull-requests: write`。工作流不会自动批准或合并。若 PR 提示 **Approve workflows to run**，请先确认变更再批准检查。
+仓库规则须允许 GitHub Actions 向 `main` 直接推送。只有推送任务请求 `contents: write`。若同步期间 `main` 已更新，任务会中止，请从最新的 `main` 重新运行同步。工作流不会强制推送。
+
+通过 `GITHUB_TOKEN` 推送不会触发另一个工作流的 `push` 事件，因此 `publish` 任务单独请求 `actions: write` 并触发 `main.yml`。若推送已成功而触发失败，可单独重试 `publish`。若构建或部署失败，请在 **Build and deploy to GitHub Pages** 中重试失败的任务。
 
 | 命令 | 用途 |
 | --- | --- |
