@@ -56,6 +56,70 @@ test('同一地址下载一次，最多并发 24 个，保留无图标物品和�
   assert.deepEqual(await readFile(path.join(files.buildDir, info.item0.icon)), png);
 });
 
+test('优先使用主图，主图缺失时才下载祈愿图，发布数据只保留本地地址', async (t) => {
+  const icon = 'https://example.com/primary.png';
+  const gachaIcon = 'https://example.com/gacha.png';
+  const files = await fixture(t, {
+    available: { icon, gachaIcon: 'https://example.com/unused.png' },
+    missing: { type: 'weapon', gachaIcon },
+    alias: { icon: gachaIcon },
+    unknown: { type: 'character' },
+  });
+  const requests = [];
+  await downloadIcons({
+    ...files,
+    async fetchIcon(url) {
+      requests.push(url);
+      return new Response(png);
+    },
+  });
+  assert.deepEqual(requests.sort(), [gachaIcon, icon]);
+  const output = await readFile(files.pools, 'utf8');
+  assert.deepEqual(JSON.parse(output.slice(prefix.length, -suffix.length)), {
+    available: { icon: './icons/available.png' },
+    missing: { type: 'weapon', icon: './icons/missing.png' },
+    alias: { icon: './icons/missing.png' },
+    unknown: { type: 'character' },
+  });
+  assert.deepEqual(await readFile(path.join(files.buildDir, 'icons/missing.png')), png);
+});
+
+test('共享主图校验和重试均失败时按备用地址去重，下次发布仍优先获取主图', async (t) => {
+  const icon = 'https://example.com/primary.png';
+  const gachaIcon = 'https://example.com/gacha.png';
+  const files = await fixture(t, {
+    first: { icon, gachaIcon },
+    second: { icon, gachaIcon },
+  });
+  const requests = [];
+  await downloadIcons({
+    ...files,
+    async fetchIcon(url) {
+      requests.push(url);
+      return new Response(url === icon ? 'invalid PNG' : png);
+    },
+  });
+  assert.deepEqual(requests, [icon, icon, icon, icon, gachaIcon]);
+  const source = await readFile(files.pools, 'utf8');
+  const info = JSON.parse(source.slice(prefix.length, -suffix.length));
+  assert.equal(info.first.icon, info.second.icon);
+  assert.deepEqual(await readFile(path.join(files.buildDir, info.first.icon)), png);
+  assert.equal((await readdir(files.cacheDir)).length, 1);
+
+  // 备用图片只能写到自己的缓存，主图恢复后自动切回。
+  await writeFile(files.pools, files.source);
+  requests.length = 0;
+  await downloadIcons({
+    ...files,
+    async fetchIcon(url) {
+      requests.push(url);
+      return new Response(png);
+    },
+  });
+  assert.deepEqual(requests, [icon]);
+  assert.equal((await readdir(files.cacheDir)).length, 2);
+});
+
 test('按原始 URL 复用已验证的缓存，损坏的缓存重新下载，HTTP 错误和截断的 PNG 会重试', async (t) => {
   const icon = 'https://example.com/old.png';
   const files = await fixture(t, { old: { icon } });
@@ -92,22 +156,28 @@ test('按原始 URL 复用已验证的缓存，损坏的缓存重新下载，HTT
   assert.deepEqual(await readFile(cache), png);
 });
 
-test('无有效缓存时重试三次仍失败则命令退出，构建脚本不被改写', async (t) => {
-  let calls = 0;
+test('主图和备用图都不可用时命令退出，构建脚本不被改写', async (t) => {
+  const calls = [];
   const server = createServer((req, res) => {
-    calls++;
+    calls.push(req.url);
     res.end('not a PNG');
   });
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   t.after(() => server.close());
-  const icon = `http://127.0.0.1:${server.address().port}/broken.png`;
-  const files = await fixture(t, { broken: { icon } });
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const icon = `${base}/broken.png`;
+  const gachaIcon = `${base}/fallback.png`;
+  const files = await fixture(t, {
+    broken: { icon, gachaIcon },
+    noFallback: { icon },
+    fallbackOnly: { gachaIcon },
+  });
   await assert.rejects(
     promisify(execFile)(process.execPath, [require.resolve('./downloadIcons')], {
       cwd: files.root,
     }),
-    { code: 1, stderr: /Failed to download.*broken.png/ },
+    { code: 1, stderr: /Failed to prepare 3 icons:[\s\S]*broken\.png: Failed to download.*broken\.png.*fallback\.png/ },
   );
-  assert.equal(calls, 4);
+  assert.deepEqual(calls.sort(), [...Array(4).fill('/broken.png'), ...Array(4).fill('/fallback.png')]);
   assert.equal(await readFile(files.pools, 'utf8'), files.source);
 });

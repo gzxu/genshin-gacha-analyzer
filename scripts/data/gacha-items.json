@@ -1,0 +1,544 @@
+[
+  {
+    "name": "七七",
+    "type": "character",
+    "rarity": 5
+  },
+  {
+    "name": "丽莎",
+    "type": "character",
+    "rarity": 4
+  },
+  {
+    "name": "久岐忍",
+    "type": "character",
+    "rarity": 4
+  },
+  {
+    "name": "九条裟罗",
+    "type": "character",
+    "rarity": 4
+  },
+  {
+    "name": "云堇",
+    "type": "character",
+    "rarity": 4
+  },
+  {
+    "name": "五郎",
+    "type": "character",
+    "rarity": 4
+  },
+  {
+    "name": "以理服人",
+    "type": "weapon",
+    "rarity": 3
+  },
+  {
+    "name": "伊安珊",
+    "type": "character",
+    "rarity": 4
+  },
+  {
+    "name": "伊法",
+    "type": "character",
+    "rarity": 4
+  },
+  {
+    "name": "冷刃",
+    "type": "weapon",
+    "rarity": 3
+  },
+  {
+    "name": "凝光",
+    "type": "character",
+    "rarity": 4
+  },
+  {
+    "name": "凯亚",
+    "type": "character",
+    "rarity": 4
+  },
+  {
+    "name": "刻晴",
+    "type": "character",
+    "rarity": 5
+  },
+  {
+    "name": "北斗",
+    "type": "character",
+    "rarity": 4
+  },
+  {
+    "name": "匣里灭辰",
+    "type": "weapon",
+    "rarity": 4
+  },
+  {
+    "name": "匣里龙吟",
+    "type": "weapon",
+    "rarity": 4,
+    "gachaIcon": "https://operation-webstatic.mihoyo.com/gacha_info/hk4e/_pic_source_/nEIrEfOxVNZFQSHIci1t_6PpcFmQSOm.png"
+  },
+  {
+    "name": "卡维",
+    "type": "character",
+    "rarity": 4
+  },
+  {
+    "name": "卡齐娜",
+    "type": "character",
+    "rarity": 4
+  },
+  {
+    "name": "叶洛亚",
+    "type": "character",
+    "rarity": 4
+  },
+  {
+    "name": "和璞鸢",
+    "type": "weapon",
+    "rarity": 5
+  },
+  {
+    "name": "嘉明",
+    "type": "character",
+    "rarity": 4
+  },
+  {
+    "name": "四风原典",
+    "type": "weapon",
+    "rarity": 5
+  },
+  {
+    "name": "坎蒂丝",
+    "type": "character",
+    "rarity": 4
+  },
+  {
+    "name": "塔利雅",
+    "type": "character",
+    "rarity": 4
+  },
+  {
+    "name": "夏沃蕾",
+    "type": "character",
+    "rarity": 4
+  },
+  {
+    "name": "夏洛蒂",
+    "type": "character",
+    "rarity": 4
+  },
+  {
+    "name": "多莉",
+    "type": "character",
+    "rarity": 4
+  },
+  {
+    "name": "天空之傲",
+    "type": "weapon",
+    "rarity": 5
+  },
+  {
+    "name": "天空之刃",
+    "type": "weapon",
+    "rarity": 5
+  },
+  {
+    "name": "天空之卷",
+    "type": "weapon",
+    "rarity": 5
+  },
+  {
+    "name": "天空之翼",
+    "type": "weapon",
+    "rarity": 5
+  },
+  {
+    "name": "天空之脊",
+    "type": "weapon",
+    "rarity": 5
+  },
+  {
+    "name": "安娜丝塔夏",
+    "type": "character",
+    "rarity": 5,
+    "gachaIcon": "https://operation-webstatic.mihoyo.com/gacha_info/hk4e/_pic_source_/eyYArnjrRwy7vgUy9DmH_YdO4lCoP0j.png"
+  },
+  {
+    "name": "安柏",
+    "type": "character",
+    "rarity": 4
+  },
+  {
+    "name": "布伦妮",
+    "type": "character",
+    "rarity": 4
+  },
+  {
+    "name": "弓藏",
+    "type": "weapon",
+    "rarity": 4
+  },
+  {
+    "name": "弹弓",
+    "type": "weapon",
+    "rarity": 3
+  },
+  {
+    "name": "托马",
+    "type": "character",
+    "rarity": 4
+  },
+  {
+    "name": "提纳里",
+    "type": "character",
+    "rarity": 5
+  },
+  {
+    "name": "早柚",
+    "type": "character",
+    "rarity": 4
+  },
+  {
+    "name": "春潮",
+    "type": "weapon",
+    "rarity": 5,
+    "gachaIcon": "https://operation-webstatic.mihoyo.com/gacha_info/hk4e/_pic_source_/0PzHDMMZLKukeFVGitVm_zBBiPjDvr6.png"
+  },
+  {
+    "name": "昭心",
+    "type": "weapon",
+    "rarity": 4
+  },
+  {
+    "name": "柔风游弦",
+    "type": "weapon",
+    "rarity": 4,
+    "gachaIcon": "https://operation-webstatic.mihoyo.com/gacha_info/hk4e/_pic_source_/kenydCtTHr5qyVDZmzYR_EXgAXtcHlS.png"
+  },
+  {
+    "name": "柯莱",
+    "type": "character",
+    "rarity": 4
+  },
+  {
+    "name": "梦见月瑞希",
+    "type": "character",
+    "rarity": 5
+  },
+  {
+    "name": "欧洛伦",
+    "type": "character",
+    "rarity": 4
+  },
+  {
+    "name": "沐浴龙血的剑",
+    "type": "weapon",
+    "rarity": 3
+  },
+  {
+    "name": "流浪乐章",
+    "type": "weapon",
+    "rarity": 4
+  },
+  {
+    "name": "烟绯",
+    "type": "character",
+    "rarity": 4
+  },
+  {
+    "name": "爱诺",
+    "type": "character",
+    "rarity": 4
+  },
+  {
+    "name": "狼的末路",
+    "type": "weapon",
+    "rarity": 5
+  },
+  {
+    "name": "珐露珊",
+    "type": "character",
+    "rarity": 4
+  },
+  {
+    "name": "班尼特",
+    "type": "character",
+    "rarity": 4
+  },
+  {
+    "name": "琳妮特",
+    "type": "character",
+    "rarity": 4
+  },
+  {
+    "name": "琴",
+    "type": "character",
+    "rarity": 5
+  },
+  {
+    "name": "瑶瑶",
+    "type": "character",
+    "rarity": 4
+  },
+  {
+    "name": "瓦列里",
+    "type": "character",
+    "rarity": 4
+  },
+  {
+    "name": "砂糖",
+    "type": "character",
+    "rarity": 4,
+    "gachaIcon": "https://operation-webstatic.mihoyo.com/gacha_info/hk4e/_pic_source_/EbUNZ099P8jUY3PTYFq4_iWTCGeP5zJ.png"
+  },
+  {
+    "name": "神射手之誓",
+    "type": "weapon",
+    "rarity": 3
+  },
+  {
+    "name": "祭礼剑",
+    "type": "weapon",
+    "rarity": 4
+  },
+  {
+    "name": "祭礼大剑",
+    "type": "weapon",
+    "rarity": 4
+  },
+  {
+    "name": "祭礼弓",
+    "type": "weapon",
+    "rarity": 4
+  },
+  {
+    "name": "祭礼残章",
+    "type": "weapon",
+    "rarity": 4,
+    "gachaIcon": "https://operation-webstatic.mihoyo.com/gacha_info/hk4e/_pic_source_/KRb8XoiyZpfAgQLOnTJy_ltVZkqHHRL.png"
+  },
+  {
+    "name": "笛剑",
+    "type": "weapon",
+    "rarity": 4
+  },
+  {
+    "name": "米卡",
+    "type": "character",
+    "rarity": 4
+  },
+  {
+    "name": "绝弦",
+    "type": "weapon",
+    "rarity": 4
+  },
+  {
+    "name": "绮良良",
+    "type": "character",
+    "rarity": 4
+  },
+  {
+    "name": "罗莎莉亚",
+    "type": "character",
+    "rarity": 4
+  },
+  {
+    "name": "翡玉法球",
+    "type": "weapon",
+    "rarity": 3
+  },
+  {
+    "name": "芭芭拉",
+    "type": "character",
+    "rarity": 4
+  },
+  {
+    "name": "莫娜",
+    "type": "character",
+    "rarity": 5
+  },
+  {
+    "name": "莱依拉",
+    "type": "character",
+    "rarity": 4,
+    "gachaIcon": "https://operation-webstatic.mihoyo.com/gacha_info/hk4e/_pic_source_/Y7QY5S1PbEqr6s899iaL_sRXyOi0Z28.png"
+  },
+  {
+    "name": "菲米尼",
+    "type": "character",
+    "rarity": 4
+  },
+  {
+    "name": "菲谢尔",
+    "type": "character",
+    "rarity": 4
+  },
+  {
+    "name": "蓝砚",
+    "type": "character",
+    "rarity": 4
+  },
+  {
+    "name": "行秋",
+    "type": "character",
+    "rarity": 4
+  },
+  {
+    "name": "西风剑",
+    "type": "weapon",
+    "rarity": 4
+  },
+  {
+    "name": "西风大剑",
+    "type": "weapon",
+    "rarity": 4
+  },
+  {
+    "name": "西风猎弓",
+    "type": "weapon",
+    "rarity": 4
+  },
+  {
+    "name": "西风秘典",
+    "type": "weapon",
+    "rarity": 4
+  },
+  {
+    "name": "西风长枪",
+    "type": "weapon",
+    "rarity": 4,
+    "gachaIcon": "https://operation-webstatic.mihoyo.com/gacha_info/hk4e/_pic_source_/GlQEkoIB5vbX7FTH6s3y_CJQBsOveof.png"
+  },
+  {
+    "name": "讨龙英杰谭",
+    "type": "weapon",
+    "rarity": 3
+  },
+  {
+    "name": "诺艾尔",
+    "type": "character",
+    "rarity": 4
+  },
+  {
+    "name": "赛索斯",
+    "type": "character",
+    "rarity": 4
+  },
+  {
+    "name": "辛焱",
+    "type": "character",
+    "rarity": 4
+  },
+  {
+    "name": "达妮卡",
+    "type": "character",
+    "rarity": 5,
+    "gachaIcon": "https://operation-webstatic.mihoyo.com/gacha_info/hk4e/_pic_source_/OBFaMLviu7Ee9g851kRt_J3pEkIZhpw.png"
+  },
+  {
+    "name": "迪卢克",
+    "type": "character",
+    "rarity": 5
+  },
+  {
+    "name": "迪奥娜",
+    "type": "character",
+    "rarity": 4
+  },
+  {
+    "name": "迪希雅",
+    "type": "character",
+    "rarity": 5
+  },
+  {
+    "name": "重云",
+    "type": "character",
+    "rarity": 4
+  },
+  {
+    "name": "钟剑",
+    "type": "weapon",
+    "rarity": 4
+  },
+  {
+    "name": "铁影阔剑",
+    "type": "weapon",
+    "rarity": 3
+  },
+  {
+    "name": "银昼",
+    "type": "weapon",
+    "rarity": 5,
+    "gachaIcon": "https://operation-webstatic.mihoyo.com/gacha_info/hk4e/_pic_source_/Iyck4RGb6qs3T1NzxM3i_E8c4FIk8R5.png"
+  },
+  {
+    "name": "阿罗夏",
+    "type": "character",
+    "rarity": 4,
+    "gachaIcon": "https://operation-webstatic.mihoyo.com/gacha_info/hk4e/_pic_source_/vxvbKMdJBHknkRK18PS6_6uSdttfUtT.png"
+  },
+  {
+    "name": "阿莫斯之弓",
+    "type": "weapon",
+    "rarity": 5
+  },
+  {
+    "name": "雅珂达",
+    "type": "character",
+    "rarity": 4
+  },
+  {
+    "name": "雨裁",
+    "type": "weapon",
+    "rarity": 4,
+    "gachaIcon": "https://operation-webstatic.mihoyo.com/gacha_info/hk4e/_pic_source_/6QlGaL5mm6ArwyDjucX9_QJYW9kuEvJ.png"
+  },
+  {
+    "name": "雷泽",
+    "type": "character",
+    "rarity": 4
+  },
+  {
+    "name": "风鹰剑",
+    "type": "weapon",
+    "rarity": 5
+  },
+  {
+    "name": "飞天御剑",
+    "type": "weapon",
+    "rarity": 3
+  },
+  {
+    "name": "香菱",
+    "type": "character",
+    "rarity": 4
+  },
+  {
+    "name": "魔导绪论",
+    "type": "weapon",
+    "rarity": 3
+  },
+  {
+    "name": "鸦羽弓",
+    "type": "weapon",
+    "rarity": 3
+  },
+  {
+    "name": "鹿野院平藏",
+    "type": "character",
+    "rarity": 4
+  },
+  {
+    "name": "黎明神剑",
+    "type": "weapon",
+    "rarity": 3
+  },
+  {
+    "name": "黑缨枪",
+    "type": "weapon",
+    "rarity": 3
+  }
+]

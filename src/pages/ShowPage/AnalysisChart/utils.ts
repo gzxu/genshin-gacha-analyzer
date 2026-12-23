@@ -6,7 +6,7 @@ export const percent = (num: number, total: number) => {
   return `${Math.round((num / total) * 10000) / 100}%`;
 };
 
-var percentColors = [
+const percentColors = [
   { pct: 0.0, color: { r: 46, g: 200, b: 5 } },
   { pct: 0.77, color: { r: 67, g: 93, b: 250 } },
   { pct: 1.0, color: { r: 0xff, g: 0, b: 0 } },
@@ -32,3 +32,8 @@ export var getColorByPercent = function (pct: number) {
   return 'rgb(' + [color.r, color.g, color.b].join(',') + ')';
   // or output as hex if preferred
 };
+
+export const wishColorStops = percentColors.map(({ pct }) => ({
+  pct,
+  color: getColorByPercent(pct),
+}));

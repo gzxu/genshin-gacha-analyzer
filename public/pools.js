@@ -1,4 +1,6 @@
-window.CHARACTER_POOLS = [
+// 手工维护的历史档期，供离线生成脚本和旧版页面共用。
+const manualPools = typeof window === 'undefined' ? module.exports : window;
+manualPools.CHARACTER_POOLS = [
   {
     from: '2020-9-28 06:00:00',
     to: '2020-10-18 17:59:59',
@@ -770,7 +772,7 @@ window.CHARACTER_POOLS = [
     name: '极夜初晓时|奉星执仪',
   },
 ]
-window.WEAPON_POOLS = [
+manualPools.WEAPON_POOLS = [
   {
     from: '2020-10-20 18:00:00',
     to: '2020-11-10 14:59:59',

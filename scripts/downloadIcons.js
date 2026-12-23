@@ -59,39 +59,58 @@ async function downloadIcons({
   const match = source.match(assignment);
   if (!match) throw new Error(`Missing window.DATA_INFO in ${pools}`);
   const info = JSON.parse(match[1]);
-  const icons = new Map();
+  const jobs = [];
   for (const [key, item] of Object.entries(info)) {
-    if (!item.icon) continue;
+    const urls = [...new Set([item.icon, item.gachaIcon].filter(Boolean))];
+    delete item.gachaIcon;
+    if (!urls.length) continue;
     if (!/^[\w-]+$/.test(key)) throw new Error(`Invalid item key: ${key}`);
-    const url = item.icon;
-    if (!/^https?:\/\//.test(url))
-      throw new Error(`Invalid icon URL for ${key}. Run yarn build first.`);
-    if (!icons.has(url)) icons.set(url, `${key}.png`);
-    item.icon = `./icons/${icons.get(url)}`;
+    jobs.push({ key, item, urls });
   }
 
   const output = path.join(buildDir, 'icons');
   await mkdir(output, { recursive: true });
   await mkdir(cacheDir, { recursive: true });
-  const queue = icons.entries();
+  const queue = jobs.values();
+  const downloads = new Map();
   let cached = 0;
+  let prepared = 0;
+  let fallbacks = 0;
   const failures = [];
+
+  async function prepare(url, key) {
+    if (!/^https?:\/\//.test(url))
+      throw new Error(`Invalid icon URL for ${key}. Run yarn build first.`);
+    const hash = createHash('sha256').update(url).digest('hex');
+    const cacheFile = path.join(cacheDir, `${hash}.png`);
+    let bytes = await readCache(cacheFile);
+    if (bytes) {
+      cached++;
+    } else {
+      bytes = await download(url, fetchIcon);
+      await writeFile(cacheFile, bytes);
+    }
+    await writeFile(path.join(output, `${key}.png`), bytes);
+    prepared++;
+    return `./icons/${key}.png`;
+  }
+
   async function worker() {
-    for (const [url, filename] of queue) {
-      try {
-        const hash = createHash('sha256').update(url).digest('hex');
-        const cacheFile = path.join(cacheDir, `${hash}.png`);
-        let bytes = await readCache(cacheFile);
-        if (bytes) {
-          cached++;
-        } else {
-          bytes = await download(url, fetchIcon);
-          await writeFile(cacheFile, bytes);
+    for (const { key, item, urls } of queue) {
+      const errors = [];
+      for (const url of urls) {
+        // 同一地址共用下载、重试及校验结果。仅在主图不可用时尝试祈愿图。
+        if (!downloads.has(url)) downloads.set(url, prepare(url, key));
+        try {
+          const localIcon = await downloads.get(url);
+          if (url !== item.icon) fallbacks++;
+          item.icon = localIcon;
+          break;
+        } catch (error) {
+          errors.push(`${error.message} (${error.cause?.message ?? url})`);
         }
-        await writeFile(path.join(output, filename), bytes);
-      } catch (error) {
-        failures.push(`${filename}: ${error.message} (${error.cause?.message ?? url})`);
       }
+      if (errors.length === urls.length) failures.push(`${key}.png: ${errors.join(', ')}`);
     }
   }
   await Promise.all(Array.from({ length: concurrency }, worker));
@@ -103,7 +122,7 @@ async function downloadIcons({
     () => `window.DATA_INFO = ${JSON.stringify(info, null, '\t')};`,
   );
   await writeFile(pools, updated);
-  console.log(`Prepared ${icons.size} icons (${cached} cached) in ${output}`);
+  console.log(`Prepared ${prepared} icons (${cached} cached, ${fallbacks} items using gacha icons) in ${output}`);
 }
 
 module.exports = { downloadIcons };

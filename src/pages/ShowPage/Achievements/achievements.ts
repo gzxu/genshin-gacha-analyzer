@@ -3,7 +3,7 @@ import maxBy from 'lodash/maxBy';
 import minBy from 'lodash/minBy';
 import max from 'lodash/max';
 import { AchievementCardProps } from 'components/AchievementCard';
-import { CHARACTER_POOLS, DATA_INFO } from 'const';
+import { isCharacterUp } from 'utils/characterUp';
 import { isWeapon } from 'utils';
 
 /**
@@ -147,10 +147,7 @@ export const achievements: Array<
     const data = pools.character.filter((data) => data.rarity === 5);
     if (!data.length) return;
     // 缺少物品或档期时，无法判断是否命中 UP，也无法推断后续保底。
-    const hits = data.map(({ date, key }) => {
-      const pool = CHARACTER_POOLS.find((pool) => date >= pool.from && date <= pool.to);
-      return DATA_INFO[key] ? pool?.five.includes(key) : undefined;
-    });
+    const hits = data.map(isCharacterUp);
     if (hits.includes(undefined)) return;
     let notHitCount = 0,
       hitCount = 0;

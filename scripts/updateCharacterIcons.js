@@ -1,6 +1,7 @@
 const fs = require('node:fs');
 const http = require('node:http');
 const path = require('node:path');
+const { setTimeout: delay } = require('node:timers/promises');
 
 // 两个官网的角色页都按地区展示数据，详情频道汇总了所有地区的角色。
 const sources = {
@@ -19,7 +20,20 @@ const sources = {
 };
 const output = path.join(__dirname, 'character-icons.json');
 
-async function fetchIcons({ endpoint, params, domain }) {
+async function getPage(url, fetchImpl) {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const response = await fetchImpl(url, { signal: AbortSignal.timeout(20000) });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return await response.json();
+    } catch (error) {
+      if (attempt === 2) throw error;
+      await delay(500 * 2 ** attempt);
+    }
+  }
+}
+
+async function fetchIcons({ endpoint, params, domain }, fetchImpl) {
   const icons = new Map();
   let total;
   for (let page = 1; ; page++) {
@@ -27,9 +41,7 @@ async function fetchIcons({ endpoint, params, domain }) {
     url.search = new URLSearchParams({
       ...params, iPageSize: '50', iPage: String(page), iOrder: '6',
     });
-    const response = await fetch(url, { signal: AbortSignal.timeout(20000) });
-    if (!response.ok) throw new Error(`第 ${page} 页请求失败，HTTP ${response.status}`);
-    const { retcode, data, message } = await response.json();
+    const { retcode, data, message } = await getPage(url, fetchImpl);
     if (retcode !== 0 || !Array.isArray(data?.list) || !data.list.length) {
       throw new Error(`第 ${page} 页未返回角色数据，${message || '请检查官网接口'}`);
     }
@@ -51,25 +63,29 @@ async function fetchIcons({ endpoint, params, domain }) {
   }
 }
 
-async function main() {
-  const server = process.argv[2] ?? 'cn';
+async function refreshPortraits(server, previous, fetchImpl = fetch) {
   if (!Object.hasOwn(sources, server)) throw new Error('请选择 cn 或 os');
-  http.setGlobalProxyFromEnv?.();
   const source = sources[server];
-  const icons = await fetchIcons(source);
-  if (fs.existsSync(output)) {
-    const previous = JSON.parse(fs.readFileSync(output, 'utf8'));
-    if (previous.locale === source.locale) {
-      const missing = Object.keys(previous.icons).filter((name) => !icons.has(name));
-      if (missing.length) throw new Error(`官网列表缺少已有角色，保留原文件。缺少 ${missing.join('、')}`);
-    }
+  const icons = await fetchIcons(source, fetchImpl);
+  if (previous?.locale === source.locale) {
+    const missing = Object.keys(previous.icons).filter((name) => !icons.has(name));
+    if (missing.length) throw new Error(`官网列表缺少已有角色，保留原文件。缺少 ${missing.join('、')}`);
   }
-  const snapshot = { locale: source.locale, icons: Object.fromEntries(icons) };
-  fs.writeFileSync(output, JSON.stringify(snapshot, null, 2) + '\n');
-  console.log(`已从原神官网（${server}）获取 ${icons.size} 个角色头像地址`);
+  return { locale: source.locale, icons: Object.fromEntries(icons) };
 }
 
-main().catch((error) => {
+async function main() {
+  http.setGlobalProxyFromEnv?.();
+  const server = process.argv[2] ?? 'cn';
+  const previous = fs.existsSync(output) && JSON.parse(fs.readFileSync(output, 'utf8'));
+  const snapshot = await refreshPortraits(server, previous);
+  fs.writeFileSync(output, JSON.stringify(snapshot, null, 2) + '\n');
+  console.log(`已从原神官网（${server}）获取 ${Object.keys(snapshot.icons).length} 个角色头像地址`);
+}
+
+module.exports = { refreshPortraits };
+
+if (require.main === module) main().catch((error) => {
   console.error('更新角色头像失败', error);
   process.exitCode = 1;
 });

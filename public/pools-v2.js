@@ -686,7 +686,6 @@ window.WEAPON_POOLS = [
     five: ['summitshaper', 'skywardatlas'],
     four: ['favoniussword', 'favoniusgreatsword', 'favoniuslance', 'sacrificialfragments', 'thestringless'],
   },
-
   {
     from: '2021-01-12 18:00:00',
     to: '2021-02-02 14:59:59',
@@ -6344,7 +6343,8 @@ window.DATA_INFO = {
 	"alyosha": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/165469/5f8d8ba1068e3eb3a875464875b45c0d_4727096501856370212.png"
+		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/165469/5f8d8ba1068e3eb3a875464875b45c0d_4727096501856370212.png",
+		"gachaIcon": "https://operation-webstatic.mihoyo.com/gacha_info/hk4e/_pic_source_/vxvbKMdJBHknkRK18PS6_6uSdttfUtT.png"
 	},
 	"amber": {
 		"type": "character",
@@ -6354,7 +6354,8 @@ window.DATA_INFO = {
 	"anastasya": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/167556/527db5e2a2a3808373ea71034f54a942_9215258931045006198.png"
+		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/167556/527db5e2a2a3808373ea71034f54a942_9215258931045006198.png",
+		"gachaIcon": "https://operation-webstatic.mihoyo.com/gacha_info/hk4e/_pic_source_/eyYArnjrRwy7vgUy9DmH_YdO4lCoP0j.png"
 	},
 	"aratakiitto": {
 		"type": "character",
@@ -6449,7 +6450,8 @@ window.DATA_INFO = {
 	"danica": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/167551/27199bdcb7187b0ca623397ef5542f2a_6882809374571829195.png"
+		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/167551/27199bdcb7187b0ca623397ef5542f2a_6882809374571829195.png",
+		"gachaIcon": "https://operation-webstatic.mihoyo.com/gacha_info/hk4e/_pic_source_/OBFaMLviu7Ee9g851kRt_J3pEkIZhpw.png"
 	},
 	"dehya": {
 		"type": "character",
@@ -6639,7 +6641,8 @@ window.DATA_INFO = {
 	"layla": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://webstatic.mihoyo.com/upload/contentweb/2022/10/20/f5b95c8f39180f0bf83303c6316439c4_2737625808068154153.png"
+		"icon": "https://webstatic.mihoyo.com/upload/contentweb/2022/10/20/f5b95c8f39180f0bf83303c6316439c4_2737625808068154153.png",
+		"gachaIcon": "https://operation-webstatic.mihoyo.com/gacha_info/hk4e/_pic_source_/Y7QY5S1PbEqr6s899iaL_sRXyOi0Z28.png"
 	},
 	"linnea": {
 		"type": "character",
@@ -6809,7 +6812,8 @@ window.DATA_INFO = {
 	"sucrose": {
 		"type": "character",
 		"rarity": 4,
-		"icon": "https://uploadstatic.mihoyo.com/contentweb/20200724/2020072414340926231.png"
+		"icon": "https://uploadstatic.mihoyo.com/contentweb/20200724/2020072414340926231.png",
+		"gachaIcon": "https://operation-webstatic.mihoyo.com/gacha_info/hk4e/_pic_source_/EbUNZ099P8jUY3PTYFq4_iWTCGeP5zJ.png"
 	},
 	"tartaglia": {
 		"type": "character",
@@ -7104,7 +7108,8 @@ window.DATA_INFO = {
 	"breezebornerefrain": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_Windtalker.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_Windtalker.png",
+		"gachaIcon": "https://operation-webstatic.mihoyo.com/gacha_info/hk4e/_pic_source_/kenydCtTHr5qyVDZmzYR_EXgAXtcHlS.png"
 	},
 	"calamityofeshu": {
 		"type": "weapon",
@@ -7299,7 +7304,8 @@ window.DATA_INFO = {
 	"favoniuslance": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://enka.network/ui/UI_EquipIcon_Pole_Zephyrus.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Pole_Zephyrus.png",
+		"gachaIcon": "https://operation-webstatic.mihoyo.com/gacha_info/hk4e/_pic_source_/GlQEkoIB5vbX7FTH6s3y_CJQBsOveof.png"
 	},
 	"favoniussword": {
 		"type": "weapon",
@@ -7524,7 +7530,8 @@ window.DATA_INFO = {
 	"lionsroar": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_Rockkiller.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Sword_Rockkiller.png",
+		"gachaIcon": "https://operation-webstatic.mihoyo.com/gacha_info/hk4e/_pic_source_/nEIrEfOxVNZFQSHIci1t_6PpcFmQSOm.png"
 	},
 	"lithicblade": {
 		"type": "weapon",
@@ -7744,7 +7751,8 @@ window.DATA_INFO = {
 	"rainslasher": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://enka.network/ui/UI_EquipIcon_Claymore_Perdue.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Claymore_Perdue.png",
+		"gachaIcon": "https://operation-webstatic.mihoyo.com/gacha_info/hk4e/_pic_source_/6QlGaL5mm6ArwyDjucX9_QJYW9kuEvJ.png"
 	},
 	"rangegauge": {
 		"type": "weapon",
@@ -7824,7 +7832,8 @@ window.DATA_INFO = {
 	"sacrificialfragments": {
 		"type": "weapon",
 		"rarity": 4,
-		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_Fossil.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Catalyst_Fossil.png",
+		"gachaIcon": "https://operation-webstatic.mihoyo.com/gacha_info/hk4e/_pic_source_/KRb8XoiyZpfAgQLOnTJy_ltVZkqHHRL.png"
 	},
 	"sacrificialgreatsword": {
 		"type": "weapon",
@@ -7879,7 +7888,8 @@ window.DATA_INFO = {
 	"silverdawn": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_Ullr.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Bow_Ullr.png",
+		"gachaIcon": "https://operation-webstatic.mihoyo.com/gacha_info/hk4e/_pic_source_/Iyck4RGb6qs3T1NzxM3i_E8c4FIk8R5.png"
 	},
 	"silverlight": {
 		"type": "weapon",
@@ -8119,7 +8129,8 @@ window.DATA_INFO = {
 	"torrentsofspring": {
 		"type": "weapon",
 		"rarity": 5,
-		"icon": "https://enka.network/ui/UI_EquipIcon_Claymore_Anchor.png"
+		"icon": "https://enka.network/ui/UI_EquipIcon_Claymore_Anchor.png",
+		"gachaIcon": "https://operation-webstatic.mihoyo.com/gacha_info/hk4e/_pic_source_/0PzHDMMZLKukeFVGitVm_zBBiPjDvr6.png"
 	},
 	"toukaboushigure": {
 		"type": "weapon",

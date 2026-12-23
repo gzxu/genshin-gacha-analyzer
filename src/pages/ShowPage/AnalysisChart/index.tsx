@@ -12,6 +12,7 @@ import { useGlobalContext } from 'context/GlobalContext';
 import { IconButton } from 'components/IconButton';
 import { FriendLinks } from 'components/FriendLinks';
 import WordCloudCharts from './WordCloudCharts';
+import { CharacterHistory } from './CharacterHistory';
 import renderPngTip from 'utils/renderPngTip';
 import downloadCanvas from 'utils/downloadCanvas';
 import { DataActions } from 'components/DataActions';
@@ -106,6 +107,7 @@ export const AnalysisChart: FC<AnalysisChartProps> = ({}) => {
         </Button>
       </div>
       <WordCloudCharts />
+      <CharacterHistory wishes={parsedData.character} />
       <FriendLinks mode='bottom' />
     </div>
   );

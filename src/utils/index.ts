@@ -24,8 +24,11 @@ export function getItemTypeName(type: DataItem['type']) {
   return i18n`未知`;
 }
 
-export function getItemImageSrc(key: string) {
-  return DATA_INFO[key]?.icon || "";
+export function getItemImageSrc(key: string, target: "canvas" | "img" = "canvas") {
+  const item = DATA_INFO[key];
+  if (item?.icon) return item.icon;
+  // 祈愿 CDN 未开放跨域画布读取。Pages 发布时会把选中的图标写入本地 icon。
+  return target === "img" ? item?.gachaIcon ?? "" : "";
 }
 
 function drawRoundRectPath(

@@ -23,8 +23,6 @@ The analyzer supports Chronicled Wish (500). For items missing from the catalog,
 
 Only merge files from the same account. The analyzer matches wishes by ID within each banner type and exports IDs as text in Excel. For records without IDs, it keeps the highest count of each item at each timestamp across files. This can only approximate how many identical items you pulled in the same second.
 
-GitHub Pages serves the banner data and item icons from this site. Character portraits come from the selected official Genshin Impact website and weapon icons come from [Enka Network](https://enka.network/). Items without an icon URL have no image. The site icon uses gzxu’s GitHub avatar.
-
 ## Screenshots
 
 ![Wish counts, rarity distribution, and five-star pulls by banner](./charts_en.png)
@@ -47,15 +45,38 @@ yarn start
 
 Open [localhost:3000](http://localhost:3000). Run `yarn build` to type-check the app and produce a static site in `build/`. Both commands use the original icon URLs. To simulate a Pages release, run `yarn downloadIcons` after `yarn build`, then `yarn preview`. The downloader writes to `build/icons/` and rewrites only the built catalog.
 
-After updating `genshin-db`, run `yarn generateData` to refresh [public/pools-v2.js](../public/pools-v2.js) offline. The generator uses the local [character portrait list](../scripts/character-icons.json) and builds Enka URLs from the weapon icon filenames in `genshin-db`. It excludes Aether, Lumine, Manekin, and Manekina from the wish catalog in all languages.
+Run `yarn test:gacha` for offline sync and recovery tests. When both character and weapon banners are active, `yarn test:gacha:live` removes them from a temporary copy, restores them through the weekly command, and checks that a second sync leaves the data unchanged.
 
-To run the downloader and browser tests, stop the preview server, install Chromium once with `yarn playwright install chromium --only-shell`, and run `yarn test` after building.
+For the full suite, stop the preview server, install Chromium once with `yarn playwright install chromium --only-shell`, and run `yarn test` after building. This runs the offline tests, icon downloader tests, and browser checks.
+
+## Updating banners and items
+
+The [weekly workflow](../.github/workflows/update-gacha.yml) runs on Wednesdays at 12:00 UTC+8. To retry, select `main` under **Actions → Update gacha data → Run workflow**. It reads the [public mainland China banner list](https://operation-webstatic.mihoyo.com/gacha_info/hk4e/cn_gf01/gacha/list.json) without a game account or wish history URL.
+
+When data changes and tests pass, the workflow opens or updates a single PR from `automation/update-gacha` to `main`. Each run carries forward pending snapshots from the open PR. Review the summary and diff, then merge manually to trigger the Pages deployment.
+
+Enable **Allow GitHub Actions to create and approve pull requests** under **Settings → Actions → General → Workflow permissions**. Only the PR job requests `contents: write` and `pull-requests: write`. The workflow never approves or merges PRs. If the PR shows **Approve workflows to run**, review the changes before approving the checks.
+
+| Command | Purpose |
+| --- | --- |
+| `yarn updateGacha --dry-run` | Fetch live data and preview changes and warnings without updating the data files. |
+| `yarn updateGacha` | Refresh banner and item snapshots, update character portraits, and regenerate the catalog. |
+| `yarn generateData` | Rebuild [public/pools-v2.js](../public/pools-v2.js) offline from local snapshots, historical banners, and `genshin-db`. |
+| `yarn updateCharacterIcons` or `yarn updateCharacterIcons:os` | Refresh portraits from the mainland China or international site, respectively, and regenerate the catalog. |
+
+The sync writes its summary to `GITHUB_STEP_SUMMARY` when available. Set `GACHA_REPORT_PATH` to save a Markdown copy. For local updates, review and commit the changed [snapshots](../scripts/data/), [portrait list](../scripts/character-icons.json), and generated catalog together.
+
+The API lists current banners only. Fill in missed past periods manually. The generator groups concurrent character banners (301 and 400) and appends character and weapon (302) periods to the history in [public/pools.js](../public/pools.js). New periods start at 06:00, or 18:00 for same-day transitions, and end at 17:59:59 in mainland China time. The sync archives item lists for Standard (200) and Chronicled (500) Wishes when available and excludes them from featured character calculations.
+
+Banner details supply new item types and rarities. Missing translations fall back to Simplified Chinese. The sync uses the last selected portrait source and keeps the previous list if the refresh fails. After upgrading `genshin-db`, run `yarn generateData` to refresh the base catalog. It excludes Aether, Lumine, Manekin, and Manekina in all languages.
 
 ## GitHub Pages
 
 Set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. The [workflow](../.github/workflows/main.yml) tests pull requests targeting `main` with a local PNG so the checks can run without the image hosts.
 
-Pushes and manual runs on `main` build the site and restore PNGs from `.cache/icons/` by URL hash. The downloader fetches missing or invalid files with up to 24 concurrent requests, a 20-second timeout per request, and up to three retries. Once all PNGs pass validation, it rewrites the icon URLs to `./icons/` paths. Only a successful download and browser test run can replace the current Pages deployment.
+Pushes and manual runs on `main` build the site and cache PNGs by URL in `.cache/icons/`. The downloader prefers `icon` without a background, using official character portraits and [Enka Network](https://enka.network/) weapon icons. If the primary URL is missing or the image fails to download or validate, it tries `gachaIcon`, an official image available for some featured items that may include a background. Items without either URL have no image. If all available URLs fail, the current site stays online.
+
+The downloader uses up to 24 concurrent requests, a 20-second timeout per request, and up to three retries. Pages serves the selected images locally. In development and regular builds, canvas exports skip remote gacha images because the image host restricts cross-origin access. The site icon uses gzxu’s GitHub avatar.
 
 ## Roadmap
 

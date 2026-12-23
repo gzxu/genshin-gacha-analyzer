@@ -51,25 +51,33 @@ yarn start
 | `yarn build` | 通过类型检查后使用 Vite 生成静态文件到 `build/` |
 | `yarn downloadIcons` | 在 `yarn build` 后预下载图标并改写构建产物，模拟 Pages 发布 |
 | `yarn preview` | 在 [localhost:4173](http://localhost:4173) 预览已构建的网站 |
-| `yarn test` | 测试图标下载脚本，再用 Chromium 在仓库子路径下测试已构建的网站 |
+| `yarn test:gacha` | 离线测试卡池同步、历史档期恢复和数据生成 |
+| `yarn test:gacha:live` | 角色池和武器池同时开放时，在临时副本中删除当期数据，联网验证恢复和重复同步 |
+| `yarn test` | 运行图标下载和卡池离线测试，再用 Chromium 测试已构建的网站 |
 
-运行测试前先执行 `yarn build`。首次运行还需执行 `yarn playwright install chromium --only-shell`。测试会启动自己的预览服务器，请先关闭占用 4173 端口的进程。
+运行 `yarn test` 前先执行 `yarn build`。首次运行还需执行 `yarn playwright install chromium --only-shell`。测试会启动自己的预览服务器，请先关闭占用 4173 端口的进程。
 
 ## 更新角色与卡池
 
-编辑 [public/pools.js](public/pools.js) 更新卡池记录。新增角色时同步更新 `genshin-db`，它提供角色名称、星级和武器数据。
+[每周同步](.github/workflows/update-gacha.yml)定于北京时间周三 12:00 运行，也可在 **Actions → Update gacha data → Run workflow** 选择 `main` 补跑。任务读取[国服公开卡池](https://operation-webstatic.mihoyo.com/gacha_info/hk4e/cn_gf01/gacha/list.json)，无需登录或提供祈愿记录链接。
+
+有变化且测试通过时，任务从 `automation/update-gacha` 向 `main` 创建或更新一个 PR。后续同步会保留该 PR 中尚未合并的快照。请检查摘要和差异，手动合并后由 Pages 工作流发布。
+
+首次启用时，在 **Settings → Actions → General → Workflow permissions** 允许 GitHub Actions 创建和批准 PR。只有提交 PR 的任务需要 `contents: write` 和 `pull-requests: write`。工作流不会自动批准或合并。若 PR 提示 **Approve workflows to run**，请先确认变更再批准检查。
 
 | 命令 | 用途 |
 | --- | --- |
-| `yarn generateData` | 使用本地[角色头像列表](scripts/character-icons.json)和 `genshin-db` 的武器图标文件名离线生成卡池数据 |
+| `yarn updateGacha --dry-run` | 联网预览本次变更和警告，保留现有数据文件 |
+| `yarn updateGacha` | 更新卡池和物品快照，刷新官网头像，生成前端数据 |
+| `yarn generateData` | 用本地快照、历史档期和 `genshin-db` 离线生成 [public/pools-v2.js](public/pools-v2.js) |
 | `yarn updateCharacterIcons` | 从[国服官网](https://ys.mihoyo.com/main/character)刷新头像列表并生成卡池数据（默认） |
 | `yarn updateCharacterIcons:os` | 从[国际服官网](https://genshin.hoyoverse.com/en/character/liyue?char=0)刷新头像列表并生成卡池数据 |
 
-每次刷新只请求所选官网。脚本分页获取角色名和头像地址，覆盖本地列表。后续离线生成沿用上次选择的来源，官网未收录的角色不设置头像。检查并提交 [public/pools-v2.js](public/pools-v2.js) 和有变动的头像列表。
+工作流把同步摘要写入 `GITHUB_STEP_SUMMARY`。本地可设置 `GACHA_REPORT_PATH` 保存 Markdown 报告。更新后检查并一起提交变动的[快照](scripts/data/)、[头像列表](scripts/character-icons.json)和生成文件。
 
-生成脚本会从所有语言的祈愿物品库中排除空、荧、奇偶·男性和奇偶·女性。角色头像来自所选官网，武器图标来自 [Enka Network](https://enka.network/)。更新 `genshin-db` 后运行 `yarn generateData` 即可刷新武器图标地址。
+接口只列出当前档期，漏掉的往期记录需手动补录。生成脚本保留 [public/pools.js](public/pools.js) 中的历史，追加角色和武器（302）档期，并将同期的两个角色池（301、400）合为一期。新增档期按国服时间 06:00 开始，同日换池时从 18:00 开始，结束时间统一为 17:59:59。常驻（200）和集录（500）在接口列出时归档物品清单，不参与角色 UP 判断。
 
-开发服务器和普通构建直接使用原始地址。Pages 发布版从本站的 `./icons/` 加载角色和武器图标。未配置图标的物品仍不显示图片，网站图标仍使用 gzxu 的 GitHub 头像。
+新物品的类型和星级来自卡池详情，缺少译名时使用简体中文。同步沿用上次选择的头像来源，刷新失败时保留原列表。更新 `genshin-db` 后运行 `yarn generateData` 即可刷新基础物品库，所有语言均排除空、荧、奇偶·男性和奇偶·女性。
 
 ## 发布到 GitHub Pages
 
@@ -77,7 +85,9 @@ yarn start
 2. 将代码推送到 `main`，或在 **Actions → Build and deploy to GitHub Pages → Run workflow** 选择 `main` 手动运行。
 3. 在工作流的 `deploy` 任务中查看发布地址。此仓库的默认地址为 `https://gzxu.github.io/genshin-gacha-analyzer/`。
 
-[工作流](.github/workflows/main.yml) 在构建后恢复 `.cache/icons/` 中按原始 URL 缓存的 PNG，以最多 24 个并发请求补齐缺少或损坏的图片。每次请求限时 20 秒，失败后最多重试 3 次。所有图标通过校验后才会改写 `build/pools-v2.js` 并运行浏览器测试。下载或测试失败时保留线上版本。
+[发布工作流](.github/workflows/main.yml) 优先使用无背景的 `icon`（官网角色头像或 [Enka Network](https://enka.network/) 武器图标）。缺少地址、下载失败或 PNG 校验失败时，尝试官方祈愿图 `gachaIcon`（可能带背景，仅部分 UP 物品提供）。两种地址都缺失时不显示图片。有地址但均不可用时停止发布，保留线上版本。
+
+下载器按原始 URL 在 `.cache/icons/` 缓存 PNG，最多并发 24 个请求，每次限时 20 秒，失败后最多重试 3 次。选中的图片写入 `build/icons/`，只改写 `build/pools-v2.js`。开发和普通构建直接使用远程地址，画布导出会跳过不支持跨域读取的远程祈愿图。网站图标仍使用 gzxu 的 GitHub 头像。
 
 发往 `main` 的 Pull Request 使用本地 PNG 测试同一套下载和改写流程。只有 `main` 分支的推送或手动运行才会发布构建产物。详见 [GitHub Pages 自定义工作流文档](https://docs.github.com/zh/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)。
 

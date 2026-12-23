@@ -47,6 +47,7 @@ export const DATA_INFO = (window as any).DATA_INFO as {
     type: 'weapon' | 'character';
     rarity: number;
     icon?: string;
+    gachaIcon?: string;
   };
 };
 

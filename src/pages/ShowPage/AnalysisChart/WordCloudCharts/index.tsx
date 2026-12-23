@@ -8,7 +8,7 @@ import { FC, useCallback, useRef } from 'react';
 import DownloadOutlined from '@ant-design/icons/DownloadOutlined';
 import { getItemNameByKey } from 'utils';
 import { useGlobalContext } from 'context/GlobalContext';
-import { WordCloudChart, WordCloudItem } from './WordCloudChart';
+import { WordCloudChart, WordCloudFrame, WordCloudItem } from './WordCloudChart';
 import renderPngTip from 'utils/renderPngTip';
 import downloadCanvas from 'utils/downloadCanvas';
 
@@ -85,7 +85,11 @@ const WordCloudCharts: FC<WordCloudChartsProps> = () => {
       `}
     >
       <Divider>抽取数目展示图</Divider>
-      <LazyLoad height={450} scrollContainer={'.ant-layout-content'} overflow={true}>
+      <LazyLoad
+        scrollContainer='.ant-layout-content'
+        overflow
+        placeholder={<><WordCloudFrame /><WordCloudFrame /></>}
+      >
         <WordCloudChart type='character' dataSource={wordCloudData.characterList} />
         <WordCloudChart type='weapon' dataSource={wordCloudData.weaponList} />
       </LazyLoad>
