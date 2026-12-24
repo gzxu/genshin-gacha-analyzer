@@ -46,6 +46,7 @@ export const DATA_INFO = (window as any).DATA_INFO as {
   [key in TItemKeys]: {
     type: 'weapon' | 'character';
     rarity: number;
+    permanent?: boolean;
     icon?: string;
     gachaIcon?: string;
   };

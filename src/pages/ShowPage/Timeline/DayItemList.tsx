@@ -32,7 +32,7 @@ export const DayItemList: FC<DayItemListProps> = function ({ day }) {
         style={{
           top: 0,
           margin: 'auto',
-          width: '800px',
+          maxWidth: '800px',
           backgroundColor: '#fcfcfc',
           paddingTop: 12,
         }}
@@ -40,7 +40,7 @@ export const DayItemList: FC<DayItemListProps> = function ({ day }) {
       >
         {day + ' 数据'}
       </Typography.Title>
-      <ItemList dataSource={getData(day)} isShowPoolType={true} headerStickyTop={44} />
+      <ItemList dataSource={getData(day)} isShowPoolType showDebutMarker headerStickyTop={44} />
     </div>
   );
 };

@@ -1,11 +1,12 @@
 import { DataItem } from 'types';
-import { isCharacterUp } from 'utils/characterUp';
+import { isCharacterDebut, isCharacterUp } from 'utils/characterUp';
 import { getColorByPercent, wishColorStops } from '../utils';
 
 export type HistoryRow = {
   items: DataItem[];
   total: number;
   status: 'up' | 'pending' | 'unknown' | 'unpaired';
+  debut?: boolean;
 };
 
 export const statusText = {
@@ -28,9 +29,9 @@ export function getCharacterHistory(wishes: DataItem[]) {
     if (up === undefined) {
       rows.push({ items: [item], total: item.pity, status: 'unknown' });
     } else if (up) {
-      rows.push({ items: [item], total: item.pity, status: 'up' });
+      rows.push({ items: [item], total: item.pity, status: 'up', debut: isCharacterDebut(item) });
     } else if (next?.type === 'character' && isCharacterUp(next)) {
-      rows.push({ items: [item, next], total: item.pity + next.pity, status: 'up' });
+      rows.push({ items: [item, next], total: item.pity + next.pity, status: 'up', debut: isCharacterDebut(next) });
       i++;
     } else {
       rows.push({ items: [item], total: item.pity, status: next ? 'unpaired' : 'pending' });
@@ -50,8 +51,12 @@ export function getCharacterHistory(wishes: DataItem[]) {
 
 export type CharacterHistoryData = ReturnType<typeof getCharacterHistory>;
 
-// 以整行 180 抽为基准，90 抽处到达最后一个色标，后半段延续该颜色。
-export const gradientStops = wishColorStops.map(({ pct, color }) => ({ offset: pct / 2, color }));
+// 仅色条混入 25% 白色，提示框圆点仍取原色。整行 180 抽，90 抽后保持最后一个颜色。
+const mixWhite = (channel: number) => Math.round(channel * 0.75 + 255 * 0.25);
+export const gradientStops = wishColorStops.map(({ pct, color: { r, g, b } }) => ({
+  offset: pct / 2,
+  color: `rgb(${[r, g, b].map(mixWhite).join(',')})`,
+}));
 
 // 页面与导出共用同一比例。短条放不下数字时，将剩余数字按头像顺序放在条尾。
 export function layoutBars(row: HistoryRow, width: number) {
@@ -66,8 +71,7 @@ export function layoutBars(row: HistoryRow, width: number) {
     if (!inside) outside.push(pity);
     return {
       width: size,
-      color: getColorByPercent(position),
-      textColor: position > 0.56 && position < 0.98 ? '#fff' : '#000',
+      dotColor: getColorByPercent(position),
       label: inside ? String(pity) : '',
     };
   });

@@ -1,6 +1,7 @@
 import { DATA_INFO } from "const";
 import { DataItem, TPoolType } from "types";
 import { i18n } from "./i18n";
+import { siteRoot } from "./site";
 
 export { getItemNameByKey, getItemKeyFromName } from "parser/utils";
 
@@ -26,9 +27,9 @@ export function getItemTypeName(type: DataItem['type']) {
 
 export function getItemImageSrc(key: string, target: "canvas" | "img" = "canvas") {
   const item = DATA_INFO[key];
-  if (item?.icon) return item.icon;
   // 祈愿 CDN 未开放跨域画布读取。Pages 发布时会把选中的图标写入本地 icon。
-  return target === "img" ? item?.gachaIcon ?? "" : "";
+  const src = item?.icon || (target === "img" ? item?.gachaIcon : "");
+  return src?.startsWith("./") ? new URL(src, siteRoot).href : src || "";
 }
 
 function drawRoundRectPath(

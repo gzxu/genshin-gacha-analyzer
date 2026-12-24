@@ -6456,12 +6456,14 @@ window.DATA_INFO = {
 	"dehya": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://webstatic.mihoyo.com/upload/contentweb/2023/02/03/2926f9b9e00ac8443a660bab7333e996_1234439353888963053.png"
+		"icon": "https://webstatic.mihoyo.com/upload/contentweb/2023/02/03/2926f9b9e00ac8443a660bab7333e996_1234439353888963053.png",
+		"permanent": true
 	},
 	"diluc": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://uploadstatic.mihoyo.com/contentweb/20200306/2020030617015669833.png"
+		"icon": "https://uploadstatic.mihoyo.com/contentweb/20200306/2020030617015669833.png",
+		"permanent": true
 	},
 	"diona": {
 		"type": "character",
@@ -6566,7 +6568,8 @@ window.DATA_INFO = {
 	"jean": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://uploadstatic.mihoyo.com/contentweb/20220127/2022012718344593599.png"
+		"icon": "https://uploadstatic.mihoyo.com/contentweb/20220127/2022012718344593599.png",
+		"permanent": true
 	},
 	"kachina": {
 		"type": "character",
@@ -6601,7 +6604,8 @@ window.DATA_INFO = {
 	"keqing": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://uploadstatic.mihoyo.com/contentweb/20200828/2020082814015644368.png"
+		"icon": "https://uploadstatic.mihoyo.com/contentweb/20200828/2020082814015644368.png",
+		"permanent": true
 	},
 	"kinich": {
 		"type": "character",
@@ -6687,7 +6691,8 @@ window.DATA_INFO = {
 	"mona": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://uploadstatic.mihoyo.com/contentweb/20220127/2022012718352334387.png"
+		"icon": "https://uploadstatic.mihoyo.com/contentweb/20220127/2022012718352334387.png",
+		"permanent": true
 	},
 	"mualani": {
 		"type": "character",
@@ -6752,7 +6757,8 @@ window.DATA_INFO = {
 	"qiqi": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://uploadstatic.mihoyo.com/contentweb/20200828/2020082814265912018.png"
+		"icon": "https://uploadstatic.mihoyo.com/contentweb/20200828/2020082814265912018.png",
+		"permanent": true
 	},
 	"raidenshogun": {
 		"type": "character",
@@ -6828,7 +6834,8 @@ window.DATA_INFO = {
 	"tighnari": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://webstatic.mihoyo.com/upload/contentweb/2022/08/15/1f88bdae2e99307e68a0bbfedf6cc74f_2882938237707913291.png"
+		"icon": "https://webstatic.mihoyo.com/upload/contentweb/2022/08/15/1f88bdae2e99307e68a0bbfedf6cc74f_2882938237707913291.png",
+		"permanent": true
 	},
 	"valeriy": {
 		"type": "character",
@@ -6928,7 +6935,8 @@ window.DATA_INFO = {
 	"yumemizukimizuki": {
 		"type": "character",
 		"rarity": 5,
-		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/129667/f2d25033c05685ef81ead5d61f8f3748_5477665563261234894.png"
+		"icon": "https://fastcdn.mihoyo.com/content-v2/hk4e/129667/f2d25033c05685ef81ead5d61f8f3748_5477665563261234894.png",
+		"permanent": true
 	},
 	"yunjin": {
 		"type": "character",

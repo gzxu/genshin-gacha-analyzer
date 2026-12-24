@@ -55,7 +55,7 @@ test.beforeEach(async ({ page }) => {
   await page.goto('./');
 });
 
-test('Pages 子路径只加载本地脚本，首页使用统一导入区并指向本仓库', async ({ page }) => {
+test('Pages 子路径只加载本地脚本，首页使用统一导入区并指向本仓库', async ({ page, baseURL }) => {
   await expect(page).toHaveTitle('原神祈愿分析');
   await expect(page.locator('link[rel="icon"]')).toHaveAttribute(
     'href', 'https://avatars.githubusercontent.com/u/37564520?s=64&v=4',
@@ -66,7 +66,7 @@ test('Pages 子路径只加载本地脚本，首页使用统一导入区并指�
   ))).toBe(true);
   const guide = page.getByRole('link', { name: /如何获取祈愿历史记录/ });
   await expect(guide).toBeVisible();
-  await expect(guide).toHaveAttribute('href', './export.html');
+  await expect(guide).toHaveAttribute('href', new URL('export.html', baseURL).href);
   await expect(guide).toHaveAttribute('target', '_blank');
   const link = page.getByRole('link', { name: 'GitHub 仓库' });
   await expect(link).toHaveAttribute('href', repo);
@@ -94,15 +94,21 @@ test('祈愿物品库排除旅行者和奇偶，武器主图来自 Enka', async 
   expect(gachaIcons.every((url) => url.startsWith(base))).toBe(true);
 });
 
-test('赛索斯使用所选官网的角色头像', async ({ page }) => {
+test('赛索斯使用所选官网的角色头像，刷新分析页后仍能解码', async ({ page, baseURL }) => {
   const { locale, icons } = JSON.parse(await readFile('scripts/character-icons.json', 'utf8'));
   const expected = icons[locale === 'English' ? 'Sethos' : '赛索斯'];
   expect(new URL(expected).hostname).toMatch(locale === 'English' ? /\.hoyoverse\.com$/ : /\.mihoyo\.com$/);
   await page.locator('input[type=file]').setInputFiles(wishes('sethos.json', [
     { name: '赛索斯', time: '2024-06-06 12:00:00', gacha_type: '301' },
   ]));
-  await page.getByText('原数据', { exact: true }).click();
-  await expect(page.getByAltText('赛索斯')).toHaveAttribute('src', localIcons ? './icons/sethos.png' : expected);
+  const src = localIcons ? new URL('icons/sethos.png', baseURL).href : expected;
+  for (const reload of [false, true]) {
+    if (reload) await page.reload();
+    await page.getByText('原数据', { exact: true }).click();
+    const image = page.getByAltText('赛索斯');
+    await expect(image).toHaveAttribute('src', src);
+    await image.evaluate((el: HTMLImageElement) => el.decode());
+  }
   expect((await sourceItems()).sethos.icon).toBe(expected);
 });
 
@@ -158,13 +164,16 @@ test('合并后导出 Excel，再从首页导入', async ({ page }) => {
   const file = await download;
   await page.getByRole('button', { name: '继续分析' }).click();
   await expect(page.getByText('未收录甲[2]')).toBeVisible();
-  expect(new URL(page.url()).hash).toBe('');
+  await expect(page).toHaveURL('./analyze/');
   await page.getByRole('button', { name: '更新数据' }).click();
+  await expect(page).toHaveURL('./');
   await page.locator('input[type=file]').setInputFiles({
     name: file.suggestedFilename(),
     mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
     buffer: await readFile(await file.path()),
   });
+  await expect(page).toHaveURL('./analyze/');
+  await page.reload();
   await expect(page.getByText('钟离[1]')).toBeVisible();
   await expect(page.getByText('未收录甲[2]')).toBeVisible();
   await expect(page.getByText('未收录乙[1]')).toBeVisible();
@@ -256,9 +265,13 @@ async function exportPng(page: Page, button: Locator, filename: string) {
   return [png.readUInt32BE(16), png.readUInt32BE(20)];
 }
 
-test('导入 JSON 后可导出分析图、词云和成就图片', async ({ page }) => {
+test('导入 JSON 后刷新分析页，字体、分析图、词云和成就图片正常加载和导出', async ({ page }) => {
   await page.locator('input[type=file]').setInputFiles(records);
+  await expect(page).toHaveURL('./analyze/');
+  await page.reload();
   await expect(page.getByText('钟离[1]')).toBeVisible();
+  const fonts = await page.evaluate(async () => (await document.fonts.load('16px HYWenHei-65W')).length);
+  expect(fonts).toBeGreaterThan(0);
   const corner = page.locator('a.github-corner');
   await expect(corner).toHaveAttribute('href', repo);
   await expect(corner.locator('svg')).toBeVisible();
@@ -273,16 +286,35 @@ test('导入 JSON 后可导出分析图、词云和成就图片', async ({ page 
   expect(achievementWidth).toBe(750);
 });
 
-test('导入记录仅保存在内存，刷新回到首页', async ({ page }) => {
-  const url = page.url();
+test('JSON 进入独立分析页，刷新恢复统计，清除后无法再恢复', async ({ page }) => {
   await page.locator('input[type=file]').setInputFiles(records);
+  await expect(page).toHaveURL('./analyze/');
   await expect(page.getByRole('button', { name: '更新数据' })).toBeVisible();
   await expect(page.getByRole('button', { name: '导出为 Excel 文件' })).toBeVisible();
   await expect(page.getByRole('button', { name: '复制链接' })).toHaveCount(0);
-  await expect(page).toHaveURL(url);
+  await expect(page.getByText('钟离[1]')).toBeVisible();
+  await page.reload();
+  await expect(page).toHaveURL('./analyze/');
+  await expect(page.getByText('钟离[1]')).toBeVisible();
+  await expect(page.locator('#main-container canvas').first()).toBeVisible();
+  await page.getByRole('button', { name: '清除本地数据' }).click();
+  await page.getByRole('button', { name: '确认清除' }).click();
+  await expect(page).toHaveURL('./');
   await page.reload();
   await expect(page.getByRole('button', { name: /点击选择抽卡记录/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: '继续上次分析' })).toHaveCount(0);
   await expect(page.getByText('钟离[1]')).toHaveCount(0);
+});
+
+test('没有本地记录时直接访问分析页会替换当前历史并提示导入', async ({ page, baseURL }) => {
+  const before = await page.evaluate(() => history.length);
+  await page.goto('./analyze/?locale=English');
+  await expect(page).toHaveURL('./?locale=English');
+  await expect(page.getByText(/请导入抽卡记录/)).toBeVisible();
+  await expect(page.getByRole('button', { name: /点击选择抽卡记录/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /如何获取祈愿历史记录/ }))
+    .toHaveAttribute('href', new URL('export.html', baseURL).href);
+  expect(await page.evaluate(() => history.length)).toBe(before + 1);
 });
 
 test('分析图绘制后等到空闲才预加载其他页面，切页复用脚本和粗体字体', async ({ page }) => {
@@ -543,6 +575,96 @@ test('缺少当期卡池时不把已收录的角色判定为歪', async ({ page 
   await expect(page.getByText('小保底歪的概率')).toHaveCount(0);
 });
 
+test.describe('祈愿明细的首次 UP 标记', () => {
+  test('排除全部开服四星，保留同档期的新角色和首次 UP 的常驻五星', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 1500 });
+    const groups: [string, string[]][] = [
+      ['2020-09-28', ['安柏', '凯亚', '丽莎', '芭芭拉', '菲谢尔', '香菱', '温迪']],
+      ['2020-10-21', ['行秋', '诺艾尔', '砂糖']],
+      ['2020-11-12', ['北斗', '凝光', '迪奥娜']],
+      ['2020-12-02', ['雷泽', '重云']],
+      ['2020-12-24', ['班尼特']],
+      ['2021-02-18', ['刻晴']],
+      ['2022-08-25', ['提纳里']],
+      ['2023-03-02', ['迪希雅']],
+      ['2025-02-13', ['梦见月瑞希', '刻晴']],
+    ];
+    const list = groups.flatMap(([day, names]) => names.map(name => ({
+      name, time: day + ' 12:00:00', gacha_type: 301,
+    })));
+    await page.locator('input[type=file]').setInputFiles(wishes('launch.json', list));
+    await page.getByText('原数据', { exact: true }).click();
+    const rows = page.locator('.ant-list-item');
+    await expect(rows).toHaveCount(list.length);
+    await expect(rows.filter({ has: page.locator('.debut-icon') }))
+      .toContainText(['温迪', '迪奥娜', '刻晴', '提纳里', '迪希雅', '梦见月瑞希']);
+    await expect(rows.locator('.debut-icon')).toHaveCount(6);
+  });
+
+  test('首期包含起止时刻，复刻、武器及未收录角色不标记，滚动和排序保留标记', async ({ page }) => {
+    const list = [
+      { name: '嘉明', time: '2024-01-31 05:59:59', gacha_type: 301 },
+      { name: 'Gaming', time: '2024-01-31 06:00:00', gacha_type: 400 },
+      { name: '未收录角色', time: '2024-02-01 12:00:00', gacha_type: 301, item_type: '角色', rank_type: 4 },
+      ...Array.from({ length: 40 }, () => ({ name: '弓藏', time: '2024-02-02 12:00:00', gacha_type: 301 })),
+      { name: '嘉明', time: '2024-02-20 17:59:59', gacha_type: 301 },
+      { name: '嘉明', time: '2024-02-20 18:00:00', gacha_type: 400 },
+      { name: '嘉明', time: '2024-07-01 12:00:00', gacha_type: 400 },
+    ];
+    await page.locator('input[type=file]').setInputFiles(wishes('dates.json', list));
+    await page.getByText('原数据', { exact: true }).click();
+    const marked = page.locator('.ant-list-item').filter({ has: page.locator('.debut-icon') });
+    await expect(marked).toContainText('Gaming');
+    await page.locator('#main-container').evaluate(el => el.scrollTop = el.scrollHeight);
+    await expect(marked).toContainText('2024-02-20 17:59:59');
+    await page.locator('.list-table-header').getByText('时间').click();
+    await expect(marked).toContainText('Gaming');
+    await page.getByRole('button', { name: /筛选/ }).click();
+    await page.getByPlaceholder('搜索名称请输入...').fill('嘉明');
+    await page.getByRole('button', { name: /确\s*认/ }).click();
+    await expect(marked).toContainText('2024-02-20 17:59:59');
+  });
+
+  test('原数据和时间轴共用无标题透明原石列，窄屏与宽屏都与头像对齐', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 1150 });
+    const list = ['嘉明', '闲云', '纳西妲', '弓藏', '嘉明', '闲云', '嘉明'].map((name, i) => ({
+      name, time: '2024-02-01 12:00:0' + i, gacha_type: [301, 400, 301, 302, 200, 500, 100][i],
+    }));
+    await page.locator('input[type=file]').setInputFiles(wishes('details.json', list));
+    const rows = page.locator('.ant-list-item');
+    const marked = rows.filter({ has: page.getByRole('img', { name: '首次 UP 期间获得' }) });
+    await page.getByText('时间轴', { exact: true }).click();
+    await expect(page.getByText(/点击图中数据/)).toBeVisible();
+    await page.locator('#main-container canvas').first().click();
+    await expect(rows).toHaveCount(7);
+    await expect(marked).toHaveCount(2);
+    await expect(marked).toContainText(['嘉明', '闲云']);
+
+    await page.getByText('原数据', { exact: true }).click();
+    const header = page.locator('.list-table-header > div');
+    await expect(header).toHaveText(['', '时间', '', '名称', '', '类别', '星级', '保底内']);
+    await expect(marked).toHaveCount(2);
+    await page.getByRole('tab', { name: '武器活动祈愿' }).click();
+    await expect(header.nth(2)).toHaveText('名称');
+    await page.getByRole('tab', { name: '全部' }).click();
+    await expect(rows).toHaveCount(7);
+    await expect(marked).toHaveCount(2);
+    const icon = marked.first().locator('.debut-icon');
+    await expect(icon).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+    await expect(icon).toHaveCSS('background-image', /primogem/);
+    for (const width of [1280, 600, 375, 320]) {
+      await page.setViewportSize({ width, height: 800 });
+      await expect(header.nth(2)).toHaveCSS('width', width >= 600 ? '30px' : '24px');
+      await expect(icon).toHaveCSS('width', width >= 600 ? '18px' : '16px');
+      const cells = await page.locator('.list-table-row').evaluateAll(elements => elements.map(row => ({
+        avatar: row.children[3].getBoundingClientRect().left,
+        overflow: row.scrollWidth - row.clientWidth,
+      })));
+      expect(cells).toEqual(Array(8).fill({ avatar: cells[0].avatar, overflow: 0 }));
+    }
+  });
+});
+
 test.describe('五星角色抽取记录', () => {
   async function importHistory(page: Page, pulls: [string, string, number, number][]) {
     let id = 0;
@@ -575,8 +697,18 @@ test.describe('五星角色抽取记录', () => {
     await expect(rows.first()).toContainText('等待大保底');
     await expect(rows.nth(1).getByAltText('闲云')).toBeVisible();
     await expect(rows.last().getByAltText('刻晴')).toBeVisible();
+    // 首期内直接抽到和歪后抽到的闲云都标记，刻晴首次 UP 也标记。
+    await expect(chart.locator('.ant-divider')).toHaveText('五星角色抽取记录');
+    await expect(chart.locator('.ant-divider .debut-icon')).toHaveCount(0);
+    const legend = chart.locator('ol + .legend');
+    await expect(legend).toHaveText('首次 UP 期间获得');
+    await expect(legend.locator('.debut-icon')).toBeVisible();
+    expect(await rows.evaluateAll(items => items.map(el => !!el.querySelector('.debut-icon'))))
+      .toEqual([false, true, true, true]);
 
     const pair = rows.nth(2);
+    await expect(pair.locator('.debut-icon')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+    await expect(pair.locator('.debut-icon')).toHaveCSS('background-image', /primogem/);
     await expect(pair.locator('img').first()).toHaveAttribute('alt', '七七');
     await expect(pair.locator('img').last()).toHaveAttribute('alt', '闲云');
     await expect(pair.locator('.bar')).toHaveText(['76', '63']);
@@ -588,22 +720,50 @@ test.describe('五星角色抽取记录', () => {
     const gap = both[1].left - both[0].right;
     expect(gap).toBeGreaterThan(0);
     expect(both[1].top - single[0].bottom).toBe(gap);
+    const marker = await pair.locator('.debut-icon').boundingBox();
+    const track = await pair.locator('.track').boundingBox();
+    expect(marker!.x).toBeGreaterThan(both[1].right);
+    expect(marker!.x + marker!.width).toBeLessThan(track!.x);
     await pair.hover();
-    await expect(page.getByRole('tooltip')).toContainText('2024-01-15');
-    await expect(page.getByRole('tooltip')).toContainText('2024-02-04');
+    const tooltip = page.getByRole('tooltip');
+    await expect(tooltip).toContainText('2024-01-15');
+    await expect(tooltip).toContainText('2024-02-04');
+    await expect(tooltip).not.toContainText(/首次|复刻/);
+    await expect(tooltip.locator('i').first()).toHaveCSS('background-color', 'rgb(57, 141, 139)');
+    await expect(tooltip.locator('i').last()).toHaveCSS('background-color', 'rgb(255, 0, 0)');
     const button = chart.getByRole('button', { name: '生成五星角色抽取记录图片' });
     const [width, height] = await exportPng(page, button, 'characterHistory.png');
     expect(width).toBeGreaterThan(800);
     expect(height).toBeGreaterThan(400);
   });
 
-  test('两段共享同一渐变，累计 90 抽之后保持红色', async ({ page }) => {
+  test('按每个角色的完整卡池历史判断首期，同期复刻和账号首次获得不触发标记', async ({ page }) => {
+    const chart = await importHistory(page, [
+      ['2024-02-01', '纳西妲', 66, 301],
+      ['2024-02-05', 'Xianyun', 37, 400],
+      ['2025-03-28', '闲云', 55, 400],
+      ['2025-03-29', '瓦雷莎', 42, 301],
+    ]);
+    const rows = chart.getByRole('listitem');
+    await expect(rows).toHaveCount(4);
+    await expect(rows.nth(0).locator('.debut-icon')).toBeVisible();
+    await expect(rows.nth(1).locator('.debut-icon')).toHaveCount(0);
+    await expect(rows.nth(2).locator('.debut-icon')).toBeVisible();
+    await expect(rows.nth(3).locator('.debut-icon')).toHaveCount(0);
+    const starts = await chart.locator('.track').evaluateAll(els => els.map(el => el.getBoundingClientRect().left));
+    expect(new Set(starts).size).toBe(1);
+  });
+
+  test('两段共享混入 25% 白色的渐变，全程黑字，累计 90 抽之后保持同一红色', async ({ page }) => {
     const chart = await importHistory(page, [
       ['2024-01-12', '琴', 45, 301],
       ['2024-01-13', '宵宫', 89, 400],
     ]);
     const track = chart.locator('.track');
     await expect(track.locator('.bar')).toHaveText(['45', '89']);
+    await expect(track.locator('.bar').first()).toHaveCSS('color', 'rgb(0, 0, 0)');
+    await expect(track.locator('.bar').last()).toHaveCSS('color', 'rgb(0, 0, 0)');
+    await expect(track.locator('.fill')).toHaveCSS('background-image', /rgb\(98, 214, 68\).*rgb\(114, 134, 251\)/);
     const { PNG } = require('pngjs');
     const { width, data } = PNG.sync.read(await track.screenshot());
     // 从数字上方采样，检查第二段没有重启渐变，且 90 抽之后不再变色。
@@ -613,8 +773,8 @@ test.describe('五星角色抽取记录', () => {
     }
     expect(rgb(5)[1]).toBeGreaterThan(170);
     expect(rgb(69)[2]).toBeGreaterThan(230);
-    expect(rgb(85)[2]).toBeLessThan(100);
-    expect(rgb(92)).toEqual([255, 0, 0]);
+    expect(rgb(85)[2]).toBeLessThan(120);
+    expect(rgb(92)).toEqual([255, 64, 64]);
     expect(rgb(128)).toEqual(rgb(92));
   });
 
@@ -628,6 +788,7 @@ test.describe('五星角色抽取记录', () => {
     ]));
     const chart = page.getByRole('region', { name: '五星角色抽取记录' });
     await expect(chart.locator('.status')).toHaveText(['UP 未知', 'UP 未知', '未配对']);
+    await expect(chart.locator('.row .debut-icon')).toHaveCount(0);
     await expect(chart.locator('dd')).toHaveText(['1次', '2.0抽', '2抽', '2抽']);
   });
 

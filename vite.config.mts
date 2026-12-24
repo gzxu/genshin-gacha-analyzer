@@ -25,6 +25,6 @@ export default defineConfig({
   server: { port: 3000 },
   build: {
     outDir: 'build',
-    rolldownOptions: { input: ['index.html', 'export.html', 'export-en.html'] },
+    rolldownOptions: { input: ['index.html', 'analyze/index.html', 'export.html', 'export-en.html'] },
   },
 });

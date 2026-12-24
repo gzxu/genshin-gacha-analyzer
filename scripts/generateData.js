@@ -127,6 +127,14 @@ function periods(pools, type, history = manual[type]) {
 
 function generateData({ pools, items, portraits }) {
   const { byName, dataInfo, localesData } = catalog(items, portraits);
+  // 常驻属性只描述物品库，角色首次 UP 按角色活动祈愿历史判断。
+  for (const pool of pools) {
+    if (pool.type !== 200) continue;
+    for (const name of pool.inventory) {
+      const item = dataInfo[byName.get(name)];
+      if (item?.type === 'character' && item.rarity === 5) item.permanent = true;
+    }
+  }
   function keys(list) {
     return list.map(name => {
       const key = byName.get(name);

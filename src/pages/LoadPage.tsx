@@ -1,6 +1,6 @@
 /** @jsxImportSource @emotion/react */
 import { css } from '@emotion/react';
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Alert, Button, message, Spin } from 'antd';
 import DeleteOutlined from '@ant-design/icons/DeleteOutlined';
 import DownloadOutlined from '@ant-design/icons/DownloadOutlined';
@@ -9,13 +9,14 @@ import PieChartOutlined from '@ant-design/icons/PieChartOutlined';
 import QuestionCircleOutlined from '@ant-design/icons/QuestionCircleOutlined';
 import dayjs from 'dayjs';
 import { useGlobalContext } from 'context/GlobalContext';
-import { clearGlobalCache } from 'context/CacheContext';
+import { ClearDataButton } from 'components/ClearDataButton';
 import { FriendLinks } from 'components/FriendLinks';
 import { REPOSITORY_URL } from 'const';
 import { parseExcel, parseJson } from 'parser';
 import mergeData from 'parser/mergeData';
 import { TParsedData } from 'types';
 import downloadExcel from 'utils/downloadExcel';
+import { siteRoot } from 'utils/site';
 
 type ParsedFile =
   | { name: string; status: 'success'; data: TParsedData }
@@ -55,7 +56,7 @@ function summary({ all }: TParsedData) {
           white-space: nowrap;
         `}
       >
-        （共 {all.length} 抽）
+        （共 {all.length.toLocaleString('zh-CN')} 抽）
       </span>
     </>
   );
@@ -75,6 +76,7 @@ const uploadStyle = css`
   display: grid;
   gap: 8px;
   justify-items: center;
+  text-wrap: balance;
   padding: 32px 16px;
   border: 1px dashed #bfbfbf;
   border-radius: 6px;
@@ -99,16 +101,17 @@ export function LoadPage() {
   const [files, setFiles] = useState<FileEntry[]>([]);
   const [error, setError] = useState('');
   const [downloading, setDownloading] = useState(false);
-  const { updateParsedData, updatePage } = useGlobalContext();
+  const { analyze, saved, resume, storageError, busy: saving } = useGlobalContext();
   const parsing = files.some((file) => file.status === 'pending');
-  const busy = parsing || downloading;
+  const busy = parsing || downloading || saving;
   const result = useMemo(() => mergeFiles(files), [files]);
 
-  function analyze(data: TParsedData) {
-    clearGlobalCache();
-    updateParsedData(data);
-    updatePage('show');
-  }
+  // 浏览器前进或后退离开导入页后，忽略尚未解析完的文件。
+  const mounted = useRef(true);
+  useEffect(() => {
+    mounted.current = true;
+    return () => { mounted.current = false; };
+  }, []);
 
   async function addFiles(batch: File[]) {
     if (busy || !batch.length) return;
@@ -116,6 +119,7 @@ export function LoadPage() {
     setFiles([...files, ...batch.map(({ name }) => ({ name, status: 'pending' as const }))]);
     // 按选择顺序一起提交整批结果，避免先解析完的文件单独进入分析页。
     const parsed = await Promise.all(batch.map(parseFile));
+    if (!mounted.current) return;
     if (!files.length && parsed.length === 1) {
       const [file] = parsed;
       if (file.status === 'success') return analyze(file.data);
@@ -164,6 +168,46 @@ export function LoadPage() {
       >
         原神祈愿分析
       </h1>
+      {saved && (
+        <section
+          aria-label='上次分析记录'
+          css={css`
+            padding: 16px 20px;
+            border: 1px solid #c9dff5;
+            border-radius: 6px;
+            background: #f5faff;
+            color: #253348;
+            h2 {
+              font-size: 16px;
+              margin: 0 0 4px;
+            }
+            p {
+              margin: 0;
+            }
+            small {
+              color: #586c82;
+              font-size: 13px;
+            }
+            footer {
+              display: flex;
+              flex-wrap: wrap;
+              gap: 8px;
+              margin-top: 12px;
+            }
+          `}
+        >
+          <h2>上次分析记录</h2>
+          <p>{summary(saved.data)}</p>
+          <small>上次更新于 <time>{dayjs(saved.updatedAt).format('YYYY-MM-DD HH:mm')}</time></small>
+          <footer>
+            <Button type='primary' disabled={busy} onClick={resume}>继续上次分析</Button>
+            <ClearDataButton disabled={busy} />
+          </footer>
+        </section>
+      )}
+      {storageError && (
+        <Alert type='warning' showIcon message={storageError} action={<ClearDataButton disabled={busy} />} />
+      )}
       <input
         ref={input}
         type='file'
@@ -209,7 +253,7 @@ export function LoadPage() {
           color: #1465bb;
           font-size: 16px;
         `}
-        href='./export.html'
+        href={new URL('export.html', siteRoot).href}
         target='_blank'
         rel='noopener noreferrer'
       >
@@ -279,7 +323,7 @@ export function LoadPage() {
             <Button
               type='primary'
               icon={<DownloadOutlined />}
-              disabled={!result}
+              disabled={!result || saving}
               loading={downloading}
               onClick={exportExcel}
             >
@@ -299,7 +343,7 @@ export function LoadPage() {
       <Alert
         message={
           <>
-            抽卡记录仅在浏览器内存中解析，文件不会上传。刷新页面后需重新导入。
+            抽卡记录仅在本地浏览器中解析和保存，文件不会上传。导入新数据后将覆盖上次分析记录，你可以随时清除本地数据。请妥善保留原始文件。
             <Button type='link' href={REPOSITORY_URL} target='_blank' rel='noopener noreferrer'>
               GitHub 仓库
             </Button>

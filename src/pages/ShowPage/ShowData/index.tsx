@@ -121,7 +121,12 @@ export const ShowData: FC<ShowDataProps> = function () {
           />
         </div>
       )}
-      <ItemList dataSource={data} isShowPoolType={activeKey === 'all'} headerStickyTop={64} />
+      <ItemList
+        dataSource={data}
+        isShowPoolType={activeKey === 'all'}
+        showDebutMarker={activeKey === 'character' || activeKey === 'all'}
+        headerStickyTop={64}
+      />
     </div>
   );
 };

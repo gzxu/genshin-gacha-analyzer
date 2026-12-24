@@ -1,6 +1,7 @@
 import { css } from '@emotion/react';
 import DownloadOutlined from '@ant-design/icons/DownloadOutlined';
 import { Button, Divider, Tooltip } from 'antd';
+import { DebutMarker, debutMarker } from 'components/DebutMarker';
 import { ISMOBILE } from 'const';
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { DataItem } from 'types';
@@ -14,14 +15,18 @@ const style = css`
   --portrait: 40px;
   --portrait-gap: 4px;
   --portrait-column: calc(2 * var(--portrait) + var(--portrait-gap));
-  --gap: 16px;
-  --total: 70px;
+  --marker-column: ${debutMarker.columnWidth}px;
+  --total-column: 64px;
   max-width: 840px;
   padding: 0 20px;
   margin: 44px auto 32px;
   color: #253348;
   text-align: center;
 
+  .marker-slot {
+    display: grid;
+    place-items: center;
+  }
   dl {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -30,7 +35,7 @@ const style = css`
   dl > div + div {
     border-left: 1px solid #e3e7ec;
   }
-  dt, .total {
+  dt, .total, .legend {
     font-size: 13px;
     color: #68768a;
   }
@@ -45,8 +50,7 @@ const style = css`
   }
   .row {
     display: grid;
-    grid-template-columns: var(--portrait-column) minmax(0, 1fr) var(--total);
-    gap: var(--gap);
+    grid-template-columns: var(--portrait-column) var(--marker-column) minmax(0, 1fr) var(--total-column);
     align-items: center;
     text-align: left;
   }
@@ -54,12 +58,19 @@ const style = css`
     position: relative;
     list-style: none;
     padding: 0;
-    margin: 0 0 24px;
+    margin: 0;
+  }
+  .legend {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin: 12px 0 20px;
   }
   ol::before {
     content: '';
     position: absolute;
-    left: calc(50% + (var(--portrait-column) - var(--total)) / 2);
+    left: calc(50% + (var(--portrait-column) + var(--marker-column) - var(--total-column)) / 2);
     inset-block: 0;
     border-left: 1px dashed #c7d0da;
     pointer-events: none;
@@ -102,6 +113,7 @@ const style = css`
     border-radius: 5px;
     white-space: nowrap;
     font-size: 14px;
+    color: #000;
   }
   .fill {
     display: flex;
@@ -131,18 +143,18 @@ const style = css`
   }
   .total {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-end;
+    gap: 2px;
     align-items: baseline;
     white-space: nowrap;
   }
   .total span {
     color: #253348;
-    font-size: 16px;
   }
-  @media (max-width: 600px) {
+  @media (max-width: 599px) {
     --portrait: 32px;
-    --gap: 8px;
-    --total: 60px;
+    --marker-column: ${debutMarker.compactColumnWidth}px;
+    --total-column: 54px;
     padding: 0 12px;
     dl {
       margin: 18px 0;
@@ -150,10 +162,10 @@ const style = css`
     dd {
       font-size: 18px;
     }
-    .total span {
-      font-size: 14px;
+    .total {
+      gap: 1px;
     }
-    dt, dd small, .total, .track {
+    dt, dd small, .total, .track, .legend {
       font-size: 12px;
     }
     .bar {
@@ -214,7 +226,7 @@ function WishRow({ row, width }: { row: HistoryRow; width: number }) {
           <div css={detailStyle}>
             {row.items.map((item, i) => (
               <div key={item.total}>
-                <i style={{ backgroundColor: bars[i].color }} />
+                <i style={{ backgroundColor: bars[i].dotColor }} />
                 <span>{item.name}</span>
                 <time>{item.time.slice(0, 10)}</time>
                 <span>{item.pity} 抽</span>
@@ -226,15 +238,18 @@ function WishRow({ row, width }: { row: HistoryRow; width: number }) {
         <button
           type='button'
           className='row'
-          aria-label={`${details.join('，')}，总 ${row.total} 抽${status && '，' + status}`}
+          aria-label={`${details.join('，')}，总 ${row.total} 抽${status && '，' + status}${row.debut ? '，' + debutMarker.label : ''}`}
         >
           <span className={row.status === 'pending' ? 'portraits pending' : 'portraits'}>
             {row.items.map(item => <Portrait key={item.total} item={item} />)}
           </span>
+          <span className='marker-slot' aria-hidden='true'>
+            {row.debut && <DebutMarker />}
+          </span>
           <span className='track'>
             <span className='fill' style={{ backgroundSize: `${width}px 100%` }}>
               {bars.map((bar, i) => (
-                <span className='bar' key={i} style={{ width: bar.width, color: bar.textColor }}>
+                <span className='bar' key={i} style={{ width: bar.width }}>
                   {bar.label}
                 </span>
               ))}
@@ -285,6 +300,10 @@ export function CharacterHistory({ wishes }: { wishes: DataItem[] }) {
       <ol ref={list}>
         {history.rows.map(row => <WishRow key={row.items[0].total} row={row} width={width} />)}
       </ol>
+      <p className='legend'>
+        <span aria-hidden='true'><DebutMarker /></span>
+        {debutMarker.label}
+      </p>
       <Button
         type='primary'
         aria-label='生成五星角色抽取记录图片'

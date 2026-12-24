@@ -6,17 +6,18 @@ import RollbackOutlined from '@ant-design/icons/RollbackOutlined';
 import DownloadOutlined from '@ant-design/icons/DownloadOutlined';
 import downloadExcel from 'utils/downloadExcel';
 import { useGlobalContext } from 'context/GlobalContext';
+import { ClearDataButton } from './ClearDataButton';
 
 const wrapperStyle = css`
-  text-align: center;
-`;
-
-const buttonStyle = css`
-  margin: 0 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
 `;
 
 export const DataActions: FC = function () {
-  const { isVertical, updatePage, parsedData } = useGlobalContext();
+  const { isVertical, returnHome, parsedData, busy } = useGlobalContext();
   const handleExport = useCallback(() => {
     Modal.confirm({
       title: '是否导出为 Excel 文件？',
@@ -47,12 +48,13 @@ export const DataActions: FC = function () {
         margin: isVertical ? '16px auto 8px' : '24px auto 16px',
       }}
     >
-      <Button css={buttonStyle} onClick={() => updatePage('load')} icon={<RollbackOutlined />}>
+      <Button disabled={busy} onClick={returnHome} icon={<RollbackOutlined />}>
         更新数据
       </Button>
       <Tooltip title='导出为 Excel 文件'>
         <Button aria-label='导出为 Excel 文件' icon={<DownloadOutlined />} onClick={handleExport} />
       </Tooltip>
+      <ClearDataButton />
     </div>
   );
 };

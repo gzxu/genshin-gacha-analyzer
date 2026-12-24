@@ -12,7 +12,15 @@ Need a wish history file? Follow the [English guide to exporting wish history to
 2. To merge records from the same account, select or drop several files at once. You can mix Excel and JSON. The page shows the date range, wish count, and number of duplicates removed. Adding or removing files updates the result automatically. Remove any files that failed to parse before choosing **导出 Excel** (export to Excel) or **继续分析** (continue to analysis). Some mobile browsers may not support Excel downloads.
 3. Open **成就表** (achievements) and select **生成图片** (save image). On desktop, use **编辑成就** (edit achievements) to hide entries before saving.
 
-**Keep a copy of your files.** The app parses them in browser memory without uploading them. Reloading the page clears the records.
+A Primogem between the time and portrait marks each copy of a character pulled during their first featured Character Event Wish on the recorded mainland China schedule. Look for it under **原数据** (Character Event Wishes or All), in the daily details under **时间轴**, and in the five-star history under **分析图** and its exported image. Reruns and the 14 four-star characters available at launch are excluded. Five-star characters on the standard banner also qualify during their first featured event, including Keqing.
+
+### Saving and resuming an analysis
+
+The app processes and saves wish records locally in your browser. Your files are never uploaded. Starting a new analysis replaces the last saved records. **Keep a copy of your original files.**
+
+- Refresh or reopen the [analysis page](https://gzxu.github.io/genshin-gacha-analyzer/analyze/) in the same browser to restore your records. Choose **更新数据** to return home, where you can review the summary, resume with **继续上次分析**, or import new files.
+- IndexedDB stores the latest set of parsed wishes by banner. The app keeps no original files and never merges saved records into new imports automatically. Failed imports, merge previews, and Excel exports alone leave the saved analysis intact.
+- To delete the saved records, select **清除本地数据** on the home page or above the charts and confirm. If browser storage is unavailable or a write fails, you can still analyze the new records until you reload or close the page.
 
 ## Supported file formats
 

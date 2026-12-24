@@ -1,13 +1,15 @@
 /** @jsxImportSource @emotion/react */
 import { css } from '@emotion/react';
-import React, { FC, useCallback, useEffect, useRef, useState } from 'react';
+import React, { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import UpOutlined from '@ant-design/icons/UpOutlined';
 import DownOutlined from '@ant-design/icons/DownOutlined';
+import { DebutMarker, debutMarker } from 'components/DebutMarker';
 import { IconButton } from 'components/IconButton';
 import ListTable, { TListTableColumns } from 'components/ListTable';
 import { COLOR } from 'const';
 import { TParsedItem } from 'types';
 import { getItemTypeName, getPoolName } from 'utils';
+import { isCharacterDebut } from 'utils/characterUp';
 import { i18n } from 'utils/i18n';
 import ItemImage from 'components/ItemImage';
 
@@ -28,7 +30,20 @@ const scrollTopDownCss = css`
 
 const nameCss = css`
   margin: 0 8px;
+  @media (max-width: 700px) {
+    margin: 0 4px 0 6px;
+    overflow-wrap: anywhere;
+    line-height: 18px;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+  }
 `;
+
+function fixedWidth(width: number) {
+  return { width, minWidth: width, maxWidth: width };
+}
 
 const columns: TListTableColumns<TParsedItem> = [
   {
@@ -45,16 +60,20 @@ const columns: TListTableColumns<TParsedItem> = [
     title: '时间',
     dataIndex: 'time',
     width: 200,
-    minWidth: 150,
+    minWidth: 96,
     sorter: (item) => item.date,
     sorterList: ['desc', 'asc'],
   },
   {
+    title: '',
+    dataIndex: 'debut',
+    ...fixedWidth(debutMarker.columnWidth),
+    render: (_, item) => isCharacterDebut(item) ? <DebutMarker /> : null,
+  },
+  {
     title: '名称',
     dataIndex: 'image',
-    width: 48,
-    maxWidth: 48,
-    minWidth: 48,
+    ...fixedWidth(48),
     render(value, item) {
       return <ItemImage item={item} />;
     },
@@ -63,9 +82,9 @@ const columns: TListTableColumns<TParsedItem> = [
     title: '',
     dataIndex: 'name',
     width: 160,
-    minWidth: 110,
+    minWidth: 70,
     render(value) {
-      return <div css={nameCss}>{value}</div>;
+      return <div css={nameCss} title={value}>{value}</div>;
     },
   },
   {
@@ -82,7 +101,7 @@ const columns: TListTableColumns<TParsedItem> = [
     dataIndex: 'rarity',
     width: 80,
     maxWidth: 120,
-    minWidth: 40,
+    minWidth: 52,
     render: (value) => value ?? i18n`未知`,
     sorter: (item) => item.rarity ?? 0,
     sorterList: ['', 'desc', 'asc'],
@@ -97,8 +116,9 @@ const columns: TListTableColumns<TParsedItem> = [
 ];
 
 const shortColumns: TListTableColumns<TParsedItem> = columns
-  .filter((column) => ['lineNum', 'time', 'image', 'name', 'pity'].includes(column.dataIndex))
+  .filter((column) => ['lineNum', 'time', 'debut', 'image', 'name', 'pity'].includes(column.dataIndex))
   .map((item) => {
+    if (item.dataIndex === 'debut') return { ...item, ...fixedWidth(debutMarker.compactColumnWidth) };
     if (item.dataIndex === 'image')
       return {
         ...item,
@@ -111,9 +131,7 @@ const shortColumns: TListTableColumns<TParsedItem> = columns
 const allColumns = [...columns].concat({
   title: '来源',
   dataIndex: 'poolType',
-  width: 100,
-  maxWidth: 100,
-  minWidth: 100,
+  ...fixedWidth(100),
   render(value, item) {
     return getPoolName(item.poolType as any);
   },
@@ -135,14 +153,20 @@ export const useIsClientWidthMoreThan = (boundary: number) => {
 export interface IItemListProps {
   dataSource: TParsedItem[];
   isShowPoolType?: boolean;
+  showDebutMarker?: boolean;
   headerStickyTop?: number;
 }
 const ItemList: FC<IItemListProps> = function ({
   dataSource,
   isShowPoolType = false,
+  showDebutMarker = false,
   headerStickyTop = 0,
 }) {
   const isWidthEnough = useIsClientWidthMoreThan(600);
+  const visibleColumns = useMemo(() => {
+    const layout = isWidthEnough ? (isShowPoolType ? allColumns : columns) : shortColumns;
+    return showDebutMarker ? layout : layout.filter(column => column.dataIndex !== 'debut');
+  }, [isWidthEnough, isShowPoolType, showDebutMarker]);
 
   const listRef = useRef<{
     scrollTo: typeof window['scrollTo'];
@@ -209,7 +233,7 @@ const ItemList: FC<IItemListProps> = function ({
           </div>
         </div>
       )}
-      columns={isWidthEnough ? (isShowPoolType ? allColumns : columns) : shortColumns}
+      columns={visibleColumns}
       dataSource={dataSource}
       itemKey='total'
       renderItem={(content, item) => {
